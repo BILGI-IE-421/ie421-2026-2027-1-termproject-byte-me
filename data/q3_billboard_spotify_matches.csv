@@ -1,0 +1,432 @@
+song,artist,debut_year,total_weeks,peak,peak_tier,spotify_countries,spotify_versions,holiday,song_key
+Blinding Lights,The Weeknd,2019,90,1,Top 10,15,1,False,blinding lights|the weeknd
+Radioactive,Imagine Dragons,2012,87,3,Top 10,3,3,False,radioactive|imagine dragons
+Counting Stars,OneRepublic,2013,68,2,Top 10,5,1,False,counting stars|onerepublic
+Ho Hey,The Lumineers,2012,62,3,Top 10,1,1,False,ho hey|the lumineers
+Circles,Post Malone,2019,61,1,Top 10,3,1,False,circles|post malone
+Demons,Imagine Dragons,2013,61,6,Top 10,3,4,False,demons|imagine dragons
+All Of Me,John Legend,2013,59,1,Top 10,1,1,False,all of me|john legend
+Shape Of You,Ed Sheeran,2017,58,1,Top 10,5,1,False,shape of you|ed sheeran
+How To Save A Life,The Fray,2006,58,3,Top 10,1,1,False,how to save a life|the fray
+Thinking Out Loud,Ed Sheeran,2014,58,2,Top 10,4,2,False,thinking out loud|ed sheeran
+Use Somebody,Kings Of Leon,2008,57,4,Top 10,1,1,False,use somebody|kings of leon
+Perfect,Ed Sheeran,2017,56,1,Top 10,6,1,False,perfect|ed sheeran
+Uptown Funk!,Mark Ronson Featuring Bruno Mars,2014,56,1,Top 10,1,1,False,uptown funk|mark ronson
+Wake Me Up!,Avicii,2013,54,4,Top 10,10,2,False,wake me up|avicii
+Someone You Loved,Lewis Capaldi,2019,54,1,Top 10,11,2,False,someone you loved|lewis capaldi
+Stay With Me,Sam Smith,2014,54,2,Top 10,1,1,False,stay with me|sam smith
+Shut Up And Dance,WALK THE MOON,2014,53,4,Top 10,1,1,False,shut up and dance|walk the moon
+Sunflower (Spider-Man: Into The Spider-Verse),Post Malone & Swae Lee,2018,53,1,Top 10,3,1,False,sunflower|post malone
+Stressed Out,twenty one pilots,2015,52,2,Top 10,2,1,False,stressed out|twenty one pilots
+Can't Stop The Feeling!,Justin Timberlake,2016,52,1,Top 10,2,1,False,can t stop the feeling|justin timberlake
+Trap Queen,Fetty Wap,2015,52,2,Top 10,1,2,False,trap queen|fetty wap
+Say You Won't Let Go,James Arthur,2016,52,11,11-50,3,1,False,say you won t let go|james arthur
+Don't Start Now,Dua Lipa,2019,52,2,Top 10,1,1,False,don t start now|dua lipa
+Thunder,Imagine Dragons,2017,51,4,Top 10,3,1,False,thunder|imagine dragons
+Viva La Vida,Coldplay,2008,51,1,Top 10,33,4,False,viva la vida|coldplay
+That's What I Like,Bruno Mars,2016,51,1,Top 10,9,1,False,that s what i like|bruno mars
+Believer,Imagine Dragons,2017,51,4,Top 10,3,1,False,believer|imagine dragons
+You Belong With Me,Taylor Swift,2008,50,2,Top 10,3,1,False,you belong with me|taylor swift
+Shake It Off,Taylor Swift,2014,50,1,Top 10,37,2,False,shake it off|taylor swift
+Love Story,Taylor Swift,2008,49,4,Top 10,4,1,False,love story|taylor swift
+Just Dance,Lady Gaga Featuring Colby O'Donis,2008,49,1,Top 10,2,2,False,just dance|lady gaga
+Lucid Dreams,Juice WRLD,2018,48,2,Top 10,1,1,False,lucid dreams|juice wrld
+Just The Way You Are,Bruno Mars,2010,48,1,Top 10,7,3,False,just the way you are|bruno mars
+It's Time,Imagine Dragons,2012,47,15,11-50,1,2,False,it s time|imagine dragons
+Give Me Everything,"Pitbull Featuring Ne-Yo, Afrojack & Nayer",2011,45,1,Top 10,12,1,False,give me everything|pitbull
+Feel Good Inc,Gorillaz,2005,45,14,11-50,2,1,False,feel good inc|gorillaz
+Yeah!,Usher Featuring Lil Jon & Ludacris,2004,45,1,Top 10,4,1,False,yeah|usher
+Shallow,Lady Gaga & Bradley Cooper,2018,45,1,Top 10,2,1,False,shallow|lady gaga
+I Wanna Know,Joe,2000,44,4,Top 10,1,1,False,i wanna know|joe
+Riptide,Vance Joy,2014,44,30,11-50,20,4,False,riptide|vance joy
+Bohemian Rhapsody,Queen,1976,44,2,Top 10,1,1,False,bohemian rhapsody|queen
+We Belong Together,Mariah Carey,2005,43,1,Top 10,1,3,False,we belong together|mariah carey
+Set Fire To The Rain,Adele,2011,43,1,Top 10,3,3,False,set fire to the rain|adele
+All I Want For Christmas Is You,Mariah Carey,2000,43,1,Top 10,63,1,True,all i want for christmas is you|mariah carey
+Breakeven,The Script,2009,43,12,11-50,2,2,False,breakeven|the script
+Mirrors,Justin Timberlake,2013,42,2,Top 10,2,1,False,mirrors|justin timberlake
+Unwritten,Natasha Bedingfield,2005,42,5,Top 10,27,1,False,unwritten|natasha bedingfield
+Take Me To Church,Hozier,2014,41,2,Top 10,6,3,False,take me to church|hozier
+Unforgettable,French Montana Featuring Swae Lee,2017,41,3,Top 10,2,1,False,unforgettable|french montana
+24K Magic,Bruno Mars,2016,41,4,Top 10,2,1,False,24k magic|bruno mars
+We Found Love,Rihanna Featuring Calvin Harris,2011,41,1,Top 10,23,2,False,we found love|rihanna
+I Like Me Better,Lauv,2018,41,27,11-50,5,2,False,i like me better|lauv
+If I Ain't Got You,Alicia Keys,2004,40,4,Top 10,1,1,False,if i ain t got you|alicia keys
+Low,Flo Rida Featuring T-Pain,2007,40,1,Top 10,1,1,False,low|flo rida
+Poker Face,Lady Gaga,2009,40,1,Top 10,6,2,False,poker face|lady gaga
+Attention,Charlie Puth,2017,39,5,Top 10,2,1,False,attention|charlie puth
+In The End,Linkin Park,2001,39,2,Top 10,8,2,False,in the end|linkin park
+Firework,Katy Perry,2010,39,1,Top 10,2,1,False,firework|katy perry
+Someone Like You,Adele,2011,39,1,Top 10,3,3,False,someone like you|adele
+Can't Hold Us,Macklemore & Ryan Lewis Featuring Ray Dalton,2013,39,1,Top 10,13,1,False,can t hold us|macklemore
+Timber,Pitbull Featuring Ke$ha,2013,39,1,Top 10,4,1,False,timber|pitbull
+Something Just Like This,The Chainsmokers & Coldplay,2017,39,3,Top 10,13,1,False,something just like this|the chainsmokers
+Rockin' Around The Christmas Tree,Brenda Lee,1960,38,2,Top 10,56,2,True,rockin around the christmas tree|brenda lee
+Mr. Brightside,The Killers,2005,38,10,Top 10,12,1,False,mr brightside|the killers
+Humble.,Kendrick Lamar,2017,37,1,Top 10,25,1,False,humble|kendrick lamar
+Sweater Weather,The Neighbourhood,2013,37,14,11-50,27,2,False,sweater weather|the neighbourhood
+Disturbia,Rihanna,2008,37,1,Top 10,4,2,False,disturbia|rihanna
+One Dance,Drake Featuring WizKid & Kyla,2016,36,1,Top 10,3,1,False,one dance|drake
+I Knew You Were Trouble.,Taylor Swift,2012,36,2,Top 10,2,1,False,i knew you were trouble|taylor swift
+Don't,Ed Sheeran,2014,36,9,Top 10,1,2,False,don t|ed sheeran
+Let Me Love You,Mario,2004,36,1,Top 10,1,2,False,let me love you|mario
+Grenade,Bruno Mars,2010,36,1,Top 10,2,2,False,grenade|bruno mars
+Who Knew,P!nk,2007,36,9,Top 10,1,1,False,who knew|p nk
+Blank Space,Taylor Swift,2014,36,1,Top 10,54,2,False,blank space|taylor swift
+Locked Out Of Heaven,Bruno Mars,2012,36,1,Top 10,9,2,False,locked out of heaven|bruno mars
+7 Years,Lukas Graham,2016,36,2,Top 10,1,1,False,7 years|lukas graham
+SexyBack,Justin Timberlake,2006,36,1,Top 10,2,1,False,sexyback|justin timberlake
+Just Give Me A Reason,P!nk Featuring Nate Ruess,2013,36,1,Top 10,3,1,False,just give me a reason|p nk
+Delicate,Taylor Swift,2018,35,12,11-50,2,1,False,delicate|taylor swift
+Sweet But Psycho,Ava Max,2018,35,10,Top 10,1,1,False,sweet but psycho|ava max
+Jingle Bell Rock,Bobby Helms,1958,35,3,Top 10,57,2,True,jingle bell rock|bobby helms
+Goosebumps,Travis Scott,2016,35,32,11-50,3,1,False,goosebumps|travis scott
+Low Life,Future Featuring The Weeknd,2016,35,18,11-50,3,1,False,low life|future
+Bad Romance,Lady Gaga,2009,35,2,Top 10,2,1,False,bad romance|lady gaga
+When I Was Your Man,Bruno Mars,2012,35,1,Top 10,8,2,False,when i was your man|bruno mars
+Don't,Bryson Tiller,2015,34,13,11-50,1,1,False,don t|bryson tiller
+Exchange,Bryson Tiller,2015,34,26,11-50,1,1,False,exchange|bryson tiller
+What Makes You Beautiful,One Direction,2012,34,4,Top 10,4,1,False,what makes you beautiful|one direction
+DJ Got Us Fallin' In Love,Usher Featuring Pitbull,2010,34,4,Top 10,4,1,False,dj got us fallin in love|usher
+Numb,Linkin Park,2003,33,11,11-50,15,1,False,numb|linkin park
+The A Team,Ed Sheeran,2012,33,16,11-50,2,1,False,the a team|ed sheeran
+Adorn,Miguel,2012,33,17,11-50,1,3,False,adorn|miguel
+Castle On The Hill,Ed Sheeran,2017,33,6,Top 10,4,1,False,castle on the hill|ed sheeran
+Jealous,Nick Jonas,2014,32,7,Top 10,1,1,False,jealous|nick jonas
+Style,Taylor Swift,2014,32,6,Top 10,60,2,False,style|taylor swift
+This Is What You Came For,Calvin Harris Featuring Rihanna,2016,32,3,Top 10,1,1,False,this is what you came for|calvin harris
+Hey Ya!,OutKast,2003,32,1,Top 10,5,1,False,hey ya|outkast
+When The Party's Over,Billie Eilish,2018,32,29,11-50,1,1,False,when the party s over|billie eilish
+Paradise,Coldplay,2011,32,15,11-50,11,2,False,paradise|coldplay
+"Young, Wild & Free",Snoop Dogg & Wiz Khalifa Featuring Bruno Mars,2011,32,7,Top 10,1,1,False,young wild free|snoop dogg
+Bring Me To Life,Evanescence Featuring Paul McCoy,2003,32,5,Top 10,1,1,False,bring me to life|evanescence
+Dynamite,BTS,2020,32,1,Top 10,8,1,False,dynamite|bts
+Story Of My Life,One Direction,2013,32,6,Top 10,26,1,False,story of my life|one direction
+Beautiful Crazy,Luke Combs,2018,31,21,11-50,2,1,False,beautiful crazy|luke combs
+So What,P!nk,2008,31,1,Top 10,1,1,False,so what|p nk
+Halo,Beyonce,2009,31,5,Top 10,2,2,False,halo|beyonce
+Hips Don't Lie,Shakira Featuring Wyclef Jean,2006,31,1,Top 10,2,1,False,hips don t lie|shakira
+Hey Baby (Drop It To The Floor),Pitbull Featuring T-Pain,2010,31,7,Top 10,1,1,False,hey baby|pitbull
+Starboy,The Weeknd Featuring Daft Punk,2016,30,1,Top 10,11,1,False,starboy|the weeknd
+Ric Flair Drip,Offset & Metro Boomin,2017,30,13,11-50,1,1,False,ric flair drip|offset
+Photograph,Ed Sheeran,2015,30,10,Top 10,5,2,False,photograph|ed sheeran
+Raise Your Glass,P!nk,2010,30,1,Top 10,2,1,False,raise your glass|p nk
+Heartless,Kanye West,2008,30,2,Top 10,12,1,False,heartless|kanye west
+In Da Club,50 Cent,2003,30,1,Top 10,3,1,False,in da club|50 cent
+My Love,Justin Timberlake Featuring T.I.,2006,29,1,Top 10,2,1,False,my love|justin timberlake
+Total Eclipse Of The Heart,Bonnie Tyler,1983,29,1,Top 10,2,1,False,total eclipse of the heart|bonnie tyler
+Scar Tissue,Red Hot Chili Peppers,1999,29,9,Top 10,2,1,False,scar tissue|red hot chili peppers
+Swimming Pools (Drank),Kendrick Lamar,2012,29,17,11-50,2,1,False,swimming pools|kendrick lamar
+It Will Rain,Bruno Mars,2011,29,3,Top 10,5,3,False,it will rain|bruno mars
+Nothin' On You,B.o.B Featuring Bruno Mars,2010,28,1,Top 10,1,1,False,nothin on you|b o b
+Party In The U.S.A.,Miley Cyrus,2009,28,2,Top 10,10,2,False,party in the u s a|miley cyrus
+No Scrubs,TLC,1999,28,1,Top 10,1,1,False,no scrubs|tlc
+Thinkin Bout You,Frank Ocean,2012,28,32,11-50,1,1,False,thinkin bout you|frank ocean
+Stereo Love,Edward Maya & Vika Jigulina,2010,28,16,11-50,2,1,False,stereo love|edward maya
+Just A Dream,Nelly,2010,28,3,Top 10,1,1,False,just a dream|nelly
+Strip That Down,Liam Payne Featuring Quavo,2017,28,10,Top 10,1,1,False,strip that down|liam payne
+Whatever It Takes,Imagine Dragons,2017,27,12,11-50,3,1,False,whatever it takes|imagine dragons
+On Bended Knee,Boyz II Men,1994,27,1,Top 10,1,2,False,on bended knee|boyz ii men
+Pop Out,Polo G Featuring Lil Tjay,2019,27,11,11-50,1,1,False,pop out|polo g
+Hide Away,Daya,2015,27,23,11-50,5,1,False,hide away|daya
+Wildest Dreams,Taylor Swift,2014,27,5,Top 10,32,1,False,wildest dreams|taylor swift
+Crazy In Love,Beyonce Featuring Jay Z,2003,27,1,Top 10,4,2,False,crazy in love|beyonce
+Natural,Imagine Dragons,2018,27,13,11-50,1,1,False,natural|imagine dragons
+Billionaire,Travie McCoy Featuring Bruno Mars,2010,27,4,Top 10,1,1,False,billionaire|travie mccoy
+Time Of Our Lives,Pitbull & Ne-Yo,2014,27,9,Top 10,3,1,False,time of our lives|pitbull
+Only Girl (In The World),Rihanna,2010,27,1,Top 10,1,1,False,only girl|rihanna
+Paparazzi,Lady Gaga,2009,27,6,Top 10,2,2,False,paparazzi|lady gaga
+Take On Me,a-ha,1985,27,1,Top 10,6,1,False,take on me|a ha
+Wide Awake,Katy Perry,2012,26,2,Top 10,2,1,False,wide awake|katy perry
+Diamonds,Rihanna,2012,26,1,Top 10,1,1,False,diamonds|rihanna
+Sweet Dreams (Are Made Of This),Eurythmics,1983,26,1,Top 10,3,1,False,sweet dreams|eurythmics
+International Love,Pitbull Featuring Chris Brown,2011,26,13,11-50,3,1,False,international love|pitbull
+Dani California,Red Hot Chili Peppers,2006,26,6,Top 10,1,1,False,dani california|red hot chili peppers
+Under The Bridge,Red Hot Chili Peppers,1992,26,2,Top 10,2,1,False,under the bridge|red hot chili peppers
+9 To 5,Dolly Parton,1980,26,1,Top 10,1,1,False,9 to 5|dolly parton
+The Christmas Song (Merry Christmas To You),Nat King Cole,1960,26,11,11-50,31,2,True,the christmas song|nat king cole
+Summer,Calvin Harris,2014,26,7,Top 10,2,1,False,summer|calvin harris
+Again,Fetty Wap,2015,26,33,11-50,4,3,False,again|fetty wap
+Give It To Me,Timbaland Featuring Nelly Furtado & Justin Timberlake,2007,26,1,Top 10,1,1,False,give it to me|timbaland
+A Sky Full Of Stars,Coldplay,2014,26,10,Top 10,15,1,False,a sky full of stars|coldplay
+Wake Up In The Sky,Gucci Mane X Bruno Mars X Kodak Black,2018,26,11,11-50,1,1,False,wake up in the sky|gucci mane
+Feel So Close,Calvin Harris,2012,26,12,11-50,2,1,False,feel so close|calvin harris
+Down Under,Men At Work,1982,25,1,Top 10,1,1,False,down under|men at work
+No Role Modelz,J. Cole,2014,25,36,11-50,9,1,False,no role modelz|j cole
+If Ever You're In My Arms Again,Peabo Bryson,1984,25,10,Top 10,1,1,False,if ever you re in my arms again|peabo bryson
+Love In This Club,Usher Featuring Young Jeezy,2008,25,1,Top 10,1,1,False,love in this club|usher
+Chicken Fried,Zac Brown Band,2008,25,20,11-50,1,1,False,chicken fried|zac brown band
+Beat It,Michael Jackson,1983,25,1,Top 10,1,1,False,beat it|michael jackson
+Bad Blood,Taylor Swift Featuring Kendrick Lamar,2014,25,1,Top 10,31,2,False,bad blood|taylor swift
+Hall Of Fame,The Script Featuring will.i.am,2012,25,25,11-50,1,1,False,hall of fame|the script
+Stolen Dance,Milky Chance,2014,25,39,11-50,2,2,False,stolen dance|milky chance
+What Goes Around...Comes Around,Justin Timberlake,2006,25,1,Top 10,2,1,False,what goes around comes around|justin timberlake
+Billie Jean,Michael Jackson,1983,25,1,Top 10,1,1,False,billie jean|michael jackson
+I'll Be,Edwin McCain,1998,24,5,Top 10,1,1,False,i ll be|edwin mccain
+Linger,The Cranberries,1993,24,8,Top 10,3,1,False,linger|the cranberries
+Vogue,Madonna,1990,24,1,Top 10,1,1,False,vogue|madonna
+We Don't Talk Anymore,Charlie Puth Featuring Selena Gomez,2016,24,9,Top 10,3,2,False,we don t talk anymore|charlie puth
+We Are Never Ever Getting Back Together,Taylor Swift,2012,24,1,Top 10,1,1,False,we are never ever getting back together|taylor swift
+Try,P!nk,2012,24,9,Top 10,2,1,False,try|p nk
+Everybody Wants To Rule The World,Tears For Fears,1985,24,1,Top 10,1,1,False,everybody wants to rule the world|tears for fears
+Feel This Moment,Pitbull Featuring Christina Aguilera,2013,24,8,Top 10,2,1,False,feel this moment|pitbull
+Super Freak (Part I),Rick James,1981,24,16,11-50,4,1,False,super freak|rick james
+Get The Party Started,P!nk,2001,24,4,Top 10,1,1,False,get the party started|p nk
+Don't Dream It's Over,Crowded House,1987,24,2,Top 10,4,2,False,don t dream it s over|crowded house
+Rock With You,Michael Jackson,1979,24,1,Top 10,1,1,False,rock with you|michael jackson
+Alejandro,Lady Gaga,2010,23,5,Top 10,2,2,False,alejandro|lady gaga
+Finesse,Bruno Mars & Cardi B,2018,23,3,Top 10,1,1,False,finesse|bruno mars
+Treasure,Bruno Mars,2013,23,5,Top 10,2,2,False,treasure|bruno mars
+When I See U,Fantasia,2007,23,32,11-50,1,3,False,when i see u|fantasia
+Summertime Sadness,Lana Del Rey & Cedric Gervais,2013,23,6,Top 10,1,3,False,summertime sadness|lana del rey
+Hymn For The Weekend,Coldplay,2016,23,25,11-50,12,1,False,hymn for the weekend|coldplay
+Sure Thing,Miguel,2011,23,36,11-50,3,1,False,sure thing|miguel
+Never Tear Us Apart,INXS,1988,23,7,Top 10,1,2,False,never tear us apart|inxs
+Dreams,Fleetwood Mac,1977,23,1,Top 10,9,2,False,dreams|fleetwood mac
+Too Good At Goodbyes,Sam Smith,2017,23,4,Top 10,1,1,False,too good at goodbyes|sam smith
+Hotel Room Service,Pitbull,2009,23,8,Top 10,3,3,False,hotel room service|pitbull
+Lose Yourself,Eminem,2002,23,1,Top 10,2,1,False,lose yourself|eminem
+She Got The Best Of Me,Luke Combs,2018,23,31,11-50,1,1,False,she got the best of me|luke combs
+Butterfly Effect,Travis Scott,2017,23,50,11-50,3,2,False,butterfly effect|travis scott
+Hate It Or Love It,The Game Featuring 50 Cent,2005,23,2,Top 10,3,1,False,hate it or love it|the game
+Father Stretch My Hands Pt. 1,Kanye West,2016,23,37,11-50,7,1,False,father stretch my hands pt 1|kanye west
+Everybody [Backstreet's Back],Backstreet Boys,1998,22,4,Top 10,1,2,False,everybody|backstreet boys
+This Town,Niall Horan,2016,22,20,11-50,1,1,False,this town|niall horan
+Every Breath You Take,The Police,1983,22,1,Top 10,15,1,False,every breath you take|the police
+I Bet My Life,Imagine Dragons,2014,22,28,11-50,1,1,False,i bet my life|imagine dragons
+Major Tom (Coming Home),Peter Schilling,1983,22,14,11-50,2,1,False,major tom|peter schilling
+HIGHEST IN THE ROOM,Travis Scott,2019,22,1,Top 10,9,1,False,highest in the room|travis scott
+Dancing Queen,ABBA,1976,22,1,Top 10,14,1,False,dancing queen|abba
+Lovely,Billie Eilish & Khalid,2018,22,64,51-100,3,1,False,lovely|billie eilish
+Little Lion Man,Mumford & Sons,2010,22,45,11-50,1,3,False,little lion man|mumford
+Lover,Taylor Swift,2019,22,10,Top 10,13,1,False,lover|taylor swift
+Clocks,Coldplay,2003,22,29,11-50,8,1,False,clocks|coldplay
+Rock Your Body,Justin Timberlake,2003,22,5,Top 10,2,1,False,rock your body|justin timberlake
+Otherside,Red Hot Chili Peppers,2000,22,14,11-50,1,1,False,otherside|red hot chili peppers
+All The Stars,Kendrick Lamar & SZA,2018,21,7,Top 10,44,1,False,all the stars|kendrick lamar
+Tusa,Karol G & Nicki Minaj,2019,21,42,11-50,1,1,False,tusa|karol g
+Hey Daddy (Daddy's Home),Usher Featuring Plies,2010,21,24,11-50,2,1,False,hey daddy|usher
+One Kiss,Calvin Harris & Dua Lipa,2018,21,26,11-50,1,1,False,one kiss|calvin harris
+Fast Car,Tracy Chapman,1988,21,6,Top 10,4,1,False,fast car|tracy chapman
+You Need To Calm Down,Taylor Swift,2019,21,2,Top 10,3,1,False,you need to calm down|taylor swift
+Africa,Toto,1982,21,1,Top 10,6,1,False,africa|toto
+Ghostbusters,Ray Parker Jr.,1984,21,1,Top 10,18,3,False,ghostbusters|ray parker jr
+Crazy For You,Madonna,1985,21,1,Top 10,1,1,False,crazy for you|madonna
+Best Song Ever,One Direction,2013,21,2,Top 10,2,1,False,best song ever|one direction
+Dancing In The Dark,Bruce Springsteen,1984,21,2,Top 10,3,1,False,dancing in the dark|bruce springsteen
+Hold The Line,Toto,1978,21,5,Top 10,1,1,False,hold the line|toto
+Hawai,Maluma & The Weeknd,2020,21,12,11-50,1,1,False,hawai|maluma
+She Will,Lil Wayne Featuring Drake,2011,21,3,Top 10,2,2,False,she will|lil wayne
+(Don't Fear) The Reaper,Blue Oyster Cult,1976,20,12,11-50,2,1,False,the reaper|blue oyster cult
+I Wanna Dance With Somebody (Who Loves Me),Whitney Houston,1987,20,1,Top 10,17,1,False,i wanna dance with somebody|whitney houston
+Toxic,Britney Spears,2004,20,9,Top 10,2,1,False,toxic|britney spears
+Fireball,Pitbull Featuring John Ryan,2014,20,23,11-50,2,1,False,fireball|pitbull
+One Last Time,Ariana Grande,2015,20,13,11-50,1,1,False,one last time|ariana grande
+La La La,Naughty Boy Featuring Sam Smith,2014,20,19,11-50,21,2,False,la la la|naughty boy
+Flashing Lights,Kanye West Featuring Dwele,2007,20,29,11-50,5,1,False,flashing lights|kanye west
+It's The Most Wonderful Time Of The Year,Andy Williams,2017,20,5,Top 10,51,2,True,it s the most wonderful time of the year|andy williams
+The Sound Of Silence,Disturbed,2016,20,42,11-50,18,3,False,the sound of silence|disturbed
+Frozen,Madonna,1998,20,2,Top 10,1,1,False,frozen|madonna
+Creep,Radiohead,1993,20,34,11-50,1,1,False,creep|radiohead
+"Courtesy Of The Red, White And Blue (The Angry American)",Toby Keith,2002,20,25,11-50,1,1,False,courtesy of the red white and blue|toby keith
+Just Like A Pill,P!nk,2002,20,8,Top 10,1,1,False,just like a pill|p nk
+How Do You Like Me Now?!,Toby Keith,2000,20,31,11-50,1,1,False,how do you like me now|toby keith
+22,Taylor Swift,2012,20,20,11-50,1,1,False,22|taylor swift
+How Deep Is Your Love,Calvin Harris & Disciples,2015,20,27,11-50,1,1,False,how deep is your love|calvin harris
+Cry Me A River,Justin Timberlake,2002,20,3,Top 10,2,1,False,cry me a river|justin timberlake
+Perfect,One Direction,2015,20,10,Top 10,5,1,False,perfect|one direction
+Summer Love,Justin Timberlake,2007,20,6,Top 10,2,1,False,summer love|justin timberlake
+Do I Wanna Know?,Arctic Monkeys,2013,20,70,51-100,2,1,False,do i wanna know|arctic monkeys
+Thriller,Michael Jackson,1984,20,4,Top 10,15,2,False,thriller|michael jackson
+Mockingbird,Eminem,2005,20,11,11-50,9,1,False,mockingbird|eminem
+4 Minutes,Madonna Featuring Justin Timberlake & Timbaland,2008,20,3,Top 10,1,1,False,4 minutes|madonna
+When It Rains It Pours,Luke Combs,2017,20,33,11-50,4,1,False,when it rains it pours|luke combs
+Smells Like Teen Spirit,Nirvana,1991,20,6,Top 10,1,1,False,smells like teen spirit|nirvana
+Willow,Taylor Swift,2020,20,1,Top 10,2,1,False,willow|taylor swift
+American Kids,Kenny Chesney,2014,20,23,11-50,1,1,False,american kids|kenny chesney
+Night Changes,One Direction,2014,20,31,11-50,30,1,False,night changes|one direction
+Like I Love You,Justin Timberlake,2002,20,11,11-50,1,1,False,like i love you|justin timberlake
+Without Me,Eminem,2002,20,2,Top 10,10,1,False,without me|eminem
+Dreams,The Cranberries,1994,20,42,11-50,1,1,False,dreams|the cranberries
+Ayo Technology,50 Cent Featuring Justin Timberlake & Timbaland,2007,20,5,Top 10,1,1,False,ayo technology|50 cent
+As Good As I Once Was,Toby Keith,2005,20,28,11-50,1,1,False,as good as i once was|toby keith
+White Christmas,Bing Crosby,1958,20,12,11-50,23,2,True,white christmas|bing crosby
+So Into You,Tamia,1998,20,30,11-50,1,1,False,so into you|tamia
+Snow ((Hey Oh)),Red Hot Chili Peppers,2006,20,22,11-50,1,1,False,snow|red hot chili peppers
+Drag Me Down,One Direction,2015,20,3,Top 10,1,1,False,drag me down|one direction
+Sex On Fire,Kings Of Leon,2008,20,56,51-100,5,2,False,sex on fire|kings of leon
+By The Way,Red Hot Chili Peppers,2002,20,34,11-50,1,1,False,by the way|red hot chili peppers
+Can't Stop,Red Hot Chili Peppers,2003,20,57,51-100,1,1,False,can t stop|red hot chili peppers
+Hung Up,Madonna,2005,20,7,Top 10,1,1,False,hung up|madonna
+Adventure Of A Lifetime,Coldplay,2015,20,13,11-50,9,1,False,adventure of a lifetime|coldplay
+Dog Days Are Over,Florence + The Machine,2010,20,21,11-50,2,2,False,dog days are over|florence
+Please Me,Cardi B & Bruno Mars,2019,20,3,Top 10,1,1,False,please me|cardi b
+Skyfall,Adele,2012,20,8,Top 10,1,1,False,skyfall|adele
+Bitter Sweet Symphony,The Verve,1998,20,12,11-50,1,1,False,bitter sweet symphony|the verve
+Levels,Avicii,2011,20,60,51-100,1,1,False,levels|avicii
+Faint,Linkin Park,2003,20,48,11-50,10,1,False,faint|linkin park
+Wonderwall,Oasis,1996,20,8,Top 10,24,3,False,wonderwall|oasis
+I Love This Bar,Toby Keith,2003,20,26,11-50,1,1,False,i love this bar|toby keith
+Yellow,Coldplay,2001,20,48,11-50,24,1,False,yellow|coldplay
+Godzilla,Eminem Featuring Juice WRLD,2020,20,3,Top 10,9,1,False,godzilla|eminem
+All Girls Are The Same,Juice WRLD,2018,20,41,11-50,1,1,False,all girls are the same|juice wrld
+Born This Way,Lady Gaga,2011,20,1,Top 10,1,2,False,born this way|lady gaga
+A Holly Jolly Christmas,Burl Ives,2017,19,4,Top 10,23,2,True,a holly jolly christmas|burl ives
+Dirty Cash (Money Talks),The Adventures Of Stevie V,1990,19,25,11-50,1,1,False,dirty cash|the adventures of stevie v
+American Pie (Parts I & II),Don McLean,1971,19,1,Top 10,1,1,False,american pie|don mclean
+Look What You Made Me Do,Taylor Swift,2017,19,1,Top 10,2,1,False,look what you made me do|taylor swift
+The Real Slim Shady,Eminem,2000,19,4,Top 10,8,1,False,the real slim shady|eminem
+Somebody's Watching Me,Rockwell,1984,19,2,Top 10,9,1,False,somebody s watching me|rockwell
+Californication,Red Hot Chili Peppers,2000,19,69,51-100,1,1,False,californication|red hot chili peppers
+Best Part,Daniel Caesar Featuring H.E.R.,2018,19,75,51-100,2,2,False,best part|daniel caesar
+Hotel California,Eagles,1977,19,1,Top 10,1,1,False,hotel california|eagles
+...Ready For It?,Taylor Swift,2017,19,4,Top 10,3,1,False,ready for it|taylor swift
+Steal My Girl,One Direction,2014,18,13,11-50,2,1,False,steal my girl|one direction
+Everywhere,Fleetwood Mac,1987,18,14,11-50,3,1,False,everywhere|fleetwood mac
+Last Christmas,Wham!,2017,18,9,Top 10,60,2,True,last christmas|wham
+The Final Countdown,Europe,1987,18,8,Top 10,2,1,False,the final countdown|europe
+Every Teardrop Is A Waterfall,Coldplay,2011,18,14,11-50,1,1,False,every teardrop is a waterfall|coldplay
+Forever Young,Alphaville,1985,18,65,51-100,6,1,False,forever young|alphaville
+The Way You Make Me Feel,Michael Jackson,1987,18,1,Top 10,1,1,False,the way you make me feel|michael jackson
+Memories,David Guetta Featuring Kid Cudi,2010,18,46,11-50,9,2,False,memories|david guetta
+Material Girl,Madonna,1985,17,2,Top 10,1,1,False,material girl|madonna
+The Boys Are Back In Town,Thin Lizzy,1976,17,12,11-50,1,1,False,the boys are back in town|thin lizzy
+La Isla Bonita,Madonna,1987,17,4,Top 10,1,1,False,la isla bonita|madonna
+Summer Of '69,Bryan Adams,1985,17,5,Top 10,1,1,False,summer of 69|bryan adams
+One Step Closer,Linkin Park,2001,17,75,51-100,1,1,False,one step closer|linkin park
+September,"Earth, Wind & Fire",1978,17,8,Top 10,6,1,False,september|earth
+Sweet Home Alabama,Lynyrd Skynyrd,1974,17,8,Top 10,1,1,False,sweet home alabama|lynyrd skynyrd
+Senorita,Justin Timberlake,2003,17,27,11-50,1,1,False,senorita|justin timberlake
+Say Something,Justin Timberlake Featuring Chris Stapleton,2018,16,9,Top 10,2,1,False,say something|justin timberlake
+July,Noah Cyrus & Leon Bridges,2020,16,85,51-100,2,1,False,july|noah cyrus
+Superman,Eminem,2003,16,15,11-50,3,1,False,superman|eminem
+Like A Prayer,Madonna,1989,16,1,Top 10,1,1,False,like a prayer|madonna
+Ain't No Sunshine,Bill Withers,1971,16,3,Top 10,9,1,False,ain t no sunshine|bill withers
+Don't Stop Believin',Journey,1981,16,9,Top 10,12,1,False,don t stop believin|journey
+You Shook Me All Night Long,AC/DC,1980,16,35,11-50,4,1,False,you shook me all night long|ac
+Brown Eyed Girl,Van Morrison,1967,16,10,Top 10,6,3,False,brown eyed girl|van morrison
+(Sittin' On) The Dock Of The Bay,Otis Redding,1968,16,1,Top 10,4,1,False,the dock of the bay|otis redding
+Go Your Own Way,Fleetwood Mac,1977,15,10,Top 10,2,1,False,go your own way|fleetwood mac
+Sugar,Robin Schulz Featuring Francesco Yates,2016,15,44,11-50,1,1,False,sugar|robin schulz
+Sultans Of Swing,Dire Straits,1979,15,4,Top 10,2,2,False,sultans of swing|dire straits
+Fearless,Taylor Swift,2008,15,9,Top 10,2,1,False,fearless|taylor swift
+Heather,Conan Gray,2020,15,46,11-50,25,1,False,heather|conan gray
+Smooth Criminal,Michael Jackson,1988,15,7,Top 10,1,1,False,smooth criminal|michael jackson
+"For What It's Worth (Stop, Hey What's That Sound)",Buffalo Springfield,1967,15,7,Top 10,1,1,False,for what it s worth|buffalo springfield
+Back In Black,AC/DC,1980,15,37,11-50,2,1,False,back in black|ac
+Sweet Caroline (Good Times Never Seemed So Good),Neil Diamond,1969,14,4,Top 10,1,1,False,sweet caroline|neil diamond
+Feliz Navidad,Jose Feliciano,2017,14,6,Top 10,48,3,True,feliz navidad|jose feliciano
+Alright,Kendrick Lamar,2015,14,81,51-100,1,1,False,alright|kendrick lamar
+Love Me Do,The Beatles,1964,14,1,Top 10,1,1,False,love me do|the beatles
+Piano Man,Billy Joel,1974,14,25,11-50,1,1,False,piano man|billy joel
+Don't Look Back In Anger,Oasis,1996,14,55,51-100,10,3,False,don t look back in anger|oasis
+"Let It Snow, Let It Snow, Let It Snow",Dean Martin,2018,14,8,Top 10,47,1,True,let it snow let it snow let it snow|dean martin
+Versace On The Floor,Bruno Mars,2016,14,33,11-50,2,1,False,versace on the floor|bruno mars
+Cardigan,Taylor Swift,2020,14,1,Top 10,6,1,False,cardigan|taylor swift
+Bichota,Karol G,2020,13,72,51-100,1,1,False,bichota|karol g
+Listen To The Music,The Doobie Brothers,1972,13,11,11-50,1,1,False,listen to the music|the doobie brothers
+Can You Stand The Rain,New Edition,1989,13,44,11-50,1,1,False,can you stand the rain|new edition
+Runaway,Kanye West Featuring Pusha T,2010,13,12,11-50,7,1,False,runaway|kanye west
+Ain't No Mountain High Enough,Marvin Gaye & Tammi Terrell,1967,12,19,11-50,2,1,False,ain t no mountain high enough|marvin gaye
+Somewhere Only We Know,Keane,2005,12,50,11-50,1,1,False,somewhere only we know|keane
+Ophelia,The Lumineers,2016,12,66,51-100,2,1,False,ophelia|the lumineers
+Falling Down,Lil Peep & XXXTENTACION,2018,11,13,11-50,4,1,False,falling down|lil peep
+Odio,Romeo Santos Featuring Drake,2014,11,45,11-50,3,1,False,odio|romeo santos
+You & I,One Direction,2014,11,68,51-100,2,1,False,you i|one direction
+Hallelujah,Pentatonix,2016,11,23,11-50,22,2,False,hallelujah|pentatonix
+Sleigh Ride,The Ronettes,2018,11,13,11-50,39,1,True,sleigh ride|the ronettes
+Highway To Hell,AC/DC,1979,10,47,11-50,2,1,False,highway to hell|ac
+Out Of The Woods,Taylor Swift,2014,10,18,11-50,44,1,False,out of the woods|taylor swift
+Here Comes Santa Claus (Right Down Santa Claus Lane),Gene Autry,2018,10,26,11-50,8,1,True,here comes santa claus|gene autry
+Mistletoe,Justin Bieber,2011,10,11,11-50,38,3,True,mistletoe|justin bieber
+Underneath The Tree,Kelly Clarkson,2013,10,12,11-50,48,2,True,underneath the tree|kelly clarkson
+Marry You,Bruno Mars,2010,9,85,51-100,2,2,False,marry you|bruno mars
+Bad Liar,Imagine Dragons,2018,9,56,51-100,2,1,False,bad liar|imagine dragons
+Always Remember Us This Way,Lady Gaga,2018,9,41,11-50,1,1,False,always remember us this way|lady gaga
+Run Rudolph Run,Chuck Berry,1958,9,10,Top 10,17,1,True,run rudolph run|chuck berry
+Please Come Home For Christmas,Eagles,1978,9,18,11-50,19,2,True,please come home for christmas|eagles
+Do They Know It's Christmas?,Band-Aid,1984,9,13,11-50,26,1,True,do they know it s christmas|band aid
+Higher Love,Kygo X Whitney Houston,2019,9,63,51-100,2,1,False,higher love|kygo
+Praise The Lord (Da Shine),A$AP Rocky Featuring Skepta,2018,8,45,11-50,1,1,False,praise the lord|a ap rocky
+The Man,Taylor Swift,2019,8,23,11-50,3,1,False,the man|taylor swift
+LoveHate Thing,Wale Featuring Sam Dew,2013,8,89,51-100,12,2,False,lovehate thing|wale
+Santa Tell Me,Ariana Grande,2014,8,17,11-50,50,2,True,santa tell me|ariana grande
+Judas,Lady Gaga,2011,8,10,Top 10,3,2,False,judas|lady gaga
+Boy With Luv,BTS Featuring Halsey,2019,8,8,Top 10,3,1,False,boy with luv|bts
+New Romantics,Taylor Swift,2015,8,46,11-50,25,1,False,new romantics|taylor swift
+La Cancion,J Balvin & Bad Bunny,2019,8,84,51-100,17,1,False,la cancion|j balvin
+Happy Holiday / The Holiday Season,Andy Williams,2019,8,18,11-50,1,1,True,happy holiday the holiday season|andy williams
+Christmas (Baby Please Come Home),Darlene Love,2018,7,19,11-50,22,1,True,christmas|darlene love
+Homecoming,Kanye West Featuring Chris Martin,2008,7,69,51-100,3,1,False,homecoming|kanye west
+Fix You,Coldplay,2005,7,59,51-100,10,1,False,fix you|coldplay
+Run To Paradise,Choirboys,1989,7,80,51-100,1,1,False,run to paradise|choirboys
+(There's No Place Like) Home For The Holidays,Perry Como,2018,7,22,11-50,1,1,False,home for the holidays|perry como
+Propuesta Indecente,Romeo Santos,2013,7,79,51-100,8,1,False,propuesta indecente|romeo santos
+The Man Who Can't Be Moved,The Script,2010,6,86,51-100,3,2,False,the man who can t be moved|the script
+Get You,Daniel Caesar Featuring Kali Uchis,2018,6,93,51-100,1,2,False,get you|daniel caesar
+History,One Direction,2015,6,65,51-100,1,1,False,history|one direction
+The 1,Taylor Swift,2020,6,4,Top 10,1,1,False,the 1|taylor swift
+Tennessee Whiskey,Chris Stapleton,2015,6,20,11-50,2,1,False,tennessee whiskey|chris stapleton
+Fake Love,BTS,2018,6,10,Top 10,6,1,False,fake love|bts
+Psycho Killer,Talking Heads,1978,5,92,51-100,2,1,False,psycho killer|talking heads
+Mary's Boy Child / Oh My Lord,Boney M.,1978,5,85,51-100,3,2,False,mary s boy child oh my lord|boney m
+It's Beginning To Look A Lot Like Christmas,Michael Buble,2011,5,23,11-50,43,1,True,it s beginning to look a lot like christmas|michael buble
+Cuando Me Enamoro,Enrique Iglesias Featuring Juan Luis Guerra,2010,5,89,51-100,1,1,False,cuando me enamoro|enrique iglesias
+Walking On A Dream,Empire Of The Sun,2016,5,65,51-100,1,1,False,walking on a dream|empire of the sun
+Si Veo A Tu Mama,Bad Bunny,2020,5,32,11-50,7,1,False,si veo a tu mama|bad bunny
+Galway Girl,Ed Sheeran,2017,5,53,51-100,1,1,False,galway girl|ed sheeran
+Danza Kuduro,Don Omar & Lucenzo,2011,5,82,51-100,9,2,False,danza kuduro|don omar
+Vivir Mi Vida,Marc Anthony,2013,5,92,51-100,1,1,False,vivir mi vida|marc anthony
+Greenlight,Pitbull Featuring Flo Rida & LunchMoney Lewis,2016,4,95,51-100,1,1,False,greenlight|pitbull
+The Night We Met,Lord Huron,2017,4,84,51-100,26,3,False,the night we met|lord huron
+Don't Stop Me Now,Queen,1979,4,86,51-100,1,1,False,don t stop me now|queen
+Broken Clocks,SZA,2018,4,82,51-100,1,1,False,broken clocks|sza
+Like It's Christmas,Jonas Brothers,2019,4,44,11-50,11,1,True,like it s christmas|jonas brothers
+Fortunate Son,Creedence Clearwater Revival,1969,4,14,11-50,3,1,False,fortunate son|creedence clearwater revival
+Wonderful Christmastime,Paul McCartney,2018,4,28,11-50,27,1,True,wonderful christmastime|paul mccartney
+Blue Christmas,Elvis Presley,2019,3,33,11-50,22,1,True,blue christmas|elvis presley
+The Archer,Taylor Swift,2019,3,38,11-50,1,1,False,the archer|taylor swift
+Christmas Lights,Coldplay,2010,3,25,11-50,18,1,True,christmas lights|coldplay
+Lush Life,Zara Larsson,2016,3,75,51-100,2,1,False,lush life|zara larsson
+Midnight,Coldplay,2014,3,29,11-50,1,1,False,midnight|coldplay
+Die For You,The Weeknd,2016,3,43,11-50,4,2,False,die for you|the weeknd
+'Tis The Damn Season,Taylor Swift,2020,2,39,11-50,1,1,False,tis the damn season|taylor swift
+My Tears Ricochet,Taylor Swift,2020,2,16,11-50,1,1,False,my tears ricochet|taylor swift
+Like I Can,Sam Smith,2015,2,99,51-100,1,1,False,like i can|sam smith
+Cruel Summer,Taylor Swift,2019,2,29,11-50,41,2,False,cruel summer|taylor swift
+Everyday,A$AP Rocky Featuring Rod Stewart x Miguel x Mark Ronson,2015,2,92,51-100,1,1,False,everyday|a ap rocky
+Cozy Little Christmas,Katy Perry,2018,2,53,51-100,2,1,True,cozy little christmas|katy perry
+Favorite Girl,Justin Bieber,2009,2,26,11-50,1,1,False,favorite girl|justin bieber
+Jingle Bells,Frank Sinatra,2019,2,43,11-50,22,2,True,jingle bells|frank sinatra
+August,Taylor Swift,2020,2,23,11-50,16,1,False,august|taylor swift
+Pride.,Kendrick Lamar,2017,2,37,11-50,1,1,False,pride|kendrick lamar
+Suavemente,Elvis Crespo,1998,2,84,51-100,2,1,False,suavemente|elvis crespo
+Champagne Problems,Taylor Swift,2020,2,21,11-50,1,1,False,champagne problems|taylor swift
+Revenge,XXXTENTACION,2017,2,77,51-100,6,1,False,revenge|xxxtentacion
+Betty,Taylor Swift,2020,2,42,11-50,1,1,False,betty|taylor swift
+Welcome To New York,Taylor Swift,2014,2,48,11-50,42,1,False,welcome to new york|taylor swift
+How You Like That,BLACKPINK,2020,2,33,11-50,1,1,False,how you like that|blackpink
+Should've Been A Cowboy,Toby Keith,1993,2,93,51-100,1,1,False,should ve been a cowboy|toby keith
+Have Yourself A Merry Little Christmas,Sam Smith,2014,1,90,51-100,14,1,True,have yourself a merry little christmas|sam smith
+Shake Up Christmas,Train,2011,1,99,51-100,4,1,True,shake up christmas|train
+Runaway Baby,Bruno Mars,2012,1,50,11-50,1,2,False,runaway baby|bruno mars
+Stargirl Interlude,The Weeknd Featuring Lana Del Rey,2016,1,61,51-100,3,1,False,stargirl interlude|the weeknd
+Baby It's Cold Outside,Dean Martin,2020,1,45,11-50,2,1,False,baby it s cold outside|dean martin
+Imitadora,Romeo Santos,2017,1,91,51-100,2,1,False,imitadora|romeo santos
+Illicit Affairs,Taylor Swift,2020,1,44,11-50,1,1,False,illicit affairs|taylor swift
+Christmas Tree Farm,Taylor Swift,2019,1,59,51-100,5,1,True,christmas tree farm|taylor swift
+Pink + White,Frank Ocean,2016,1,84,51-100,11,1,False,pink white|frank ocean
+Filter,BTS,2020,1,87,51-100,1,1,False,filter|bts
+Tolerate It,Taylor Swift,2020,1,45,11-50,1,1,False,tolerate it|taylor swift
+Wonderland,Taylor Swift,2015,1,51,51-100,16,1,False,wonderland|taylor swift
+All Too Well,Taylor Swift,2012,1,80,51-100,2,1,False,all too well|taylor swift
+Oh Santa!,Mariah Carey,2011,1,100,51-100,1,1,True,oh santa|mariah carey
+Last Christmas,Ariana Grande,2013,1,96,51-100,5,1,True,last christmas|ariana grande
+Enchanted,Taylor Swift,2010,1,75,51-100,2,1,False,enchanted|taylor swift
+Ella Y Yo,Aventura Featuring Don Omar,2005,1,97,51-100,5,1,False,ella y yo|aventura
+You Are In Love,Taylor Swift,2015,1,83,51-100,10,1,False,you are in love|taylor swift
+Daechwita,Agust D,2020,1,76,51-100,1,1,False,daechwita|agust d
+Long Live,Taylor Swift,2010,1,85,51-100,1,1,False,long live|taylor swift
+Do They Know It's Christmas? (2014),Band Aid 30,2014,1,63,51-100,2,3,True,do they know it s christmas|band aid 30
+Miss Americana & The Heartbreak Prince,Taylor Swift,2019,1,49,11-50,4,1,False,miss americana the heartbreak prince|taylor swift
+Marjorie,Taylor Swift,2020,1,75,51-100,1,1,False,marjorie|taylor swift
