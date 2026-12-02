@@ -1,422 +1,167 @@
-"""Clean Billboard and Spotify sources and create analysis-ready tables.
+"""Clean both sources, reshape them, and join them at song level.
 
-Run from the repository root:
-    python scripts/preprocess.py
+Run from the repository root:  python scripts/preprocess.py
 
-Optional paths:
-    python scripts/preprocess.py --billboard data/raw/billboard/charts.csv \
-        --spotify data/raw/spotify/universal_top_spotify_songs.csv
-
-Spotify is staged in SQLite to avoid loading the multi-million-row source into
-memory. The script writes slim CSV outputs needed by Q1, Q2, and Q3.
+Inputs  (made by download_data.py):
+    data/raw/billboard/charts.csv
+    data/raw/spotify/universal_top_spotify_songs.csv
+Outputs (data/processed/, regenerated, not committed):
+    billboard_clean.csv          cleaned weekly Billboard rows (used by eda.ipynb)
+    billboard_songs.csv          one row per Billboard song (Q1)
+    spotify_country_week.csv     each country's Top 50 at the end of every week (Q2)
+    spotify_track_country.csv    which national charts each track entered (Q2, Q3)
+    spotify_tracks.csv           one row per Spotify track on national charts (Q3)
+    billboard_spotify_matches.csv  Billboard songs found again on Spotify 2023-25 (Q3 join)
+    cleaning_log.txt             row counts before and after every cleaning step
 """
-from __future__ import annotations
-
-import argparse
-import json
-import re
-import sqlite3
-import sys
-import unicodedata
-from pathlib import Path
-
-import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import make_song_key, parse_date  # noqa: E402
+from common import (BILLBOARD_CSV, PROC, SPOTIFY_CSV, SPOTIFY_END, SPOTIFY_TOP_N,
+                    make_song_key, parse_date)
 
-RAW_BB_DEFAULT = ROOT / "data/raw/billboard/charts.csv"
-RAW_SP_DEFAULT = ROOT / "data/raw/spotify/universal_top_spotify_songs.csv"
-OUT_DIR = ROOT / "data/processed"
-LOG_PATH = OUT_DIR / "cleaning_log.json"
-
-CHUNK_SIZE = 250_000
-DAYFIRST = False
+LOG = []
 
 
-def find_input(explicit: str | None, default: Path, patterns: list[str]) -> Path:
-    if explicit:
-        path = Path(explicit)
-        if not path.is_absolute():
-            path = ROOT / path
-        if not path.exists():
-            raise FileNotFoundError(path)
-        return path
-    if default.exists():
-        return default
-    raw_root = ROOT / "data/raw"
-    matches = []
-    for pattern in patterns:
-        matches.extend(raw_root.glob(pattern))
-    matches = [p for p in matches if p.is_file()]
-    if len(matches) == 1:
-        return matches[0]
-    if not matches:
-        raise FileNotFoundError(
-            f"Could not find input file. Expected {default} or pass an explicit path."
-        )
-    raise RuntimeError(
-        "Multiple possible input files found; pass an explicit path: "
-        + ", ".join(str(p) for p in matches)
-    )
+def log(message):
+    """Print a cleaning step and keep it for cleaning_log.txt."""
+    print(message)
+    LOG.append(message)
 
 
-def clean_billboard(path: Path, log: dict) -> None:
-    print(f"[Billboard] Reading {path}")
-    df = pd.read_csv(path, low_memory=False)
-    raw_rows = len(df)
-    log["bb_raw_rows"] = int(raw_rows)
-    log["bb_raw_columns"] = int(df.shape[1])
-    log["bb_exact_duplicate_rows_dropped"] = int(df.duplicated().sum())
-    df = df.drop_duplicates().copy()
+# --------------------------------------------------------------------------
+# Billboard Hot 100: weekly rows -> one row per song
+# --------------------------------------------------------------------------
+def clean_billboard():
+    bb = pd.read_csv(BILLBOARD_CSV)
+    log(f"Billboard raw rows: {len(bb):,}")
+    bb = bb.rename(columns={"last-week": "last_week", "peak-rank": "peak_rank",
+                            "weeks-on-board": "weeks_on_board"})
+    bb["date"] = parse_date(bb["date"])
+    bb["song"] = bb["song"].str.strip()
+    bb["artist"] = bb["artist"].str.strip()
+    # last_week is empty for new entries and re-entries: expected, column not used.
 
-    rename = {
-        "peak-rank": "peak_rank",
-        "weeks-on-board": "weeks_on_board",
-        "last-week": "last_week",
-    }
-    df = df.rename(columns=rename)
+    # 13 song-weeks appear twice in the same week (source quirk): keep the better rank.
+    before = len(bb)
+    bb = bb.sort_values("rank").drop_duplicates(["date", "song", "artist"], keep="first")
+    log(f"Billboard duplicate song-weeks removed: {before - len(bb)}")
 
-    required = ["date", "song", "artist", "rank"]
-    missing_cols = [c for c in required if c not in df.columns]
-    if missing_cols:
-        raise ValueError(f"Billboard source is missing required columns: {missing_cols}")
+    # A song is one Billboard credit: exact title + exact artist string.
+    bb["song_id"] = bb["song"] + " | " + bb["artist"]
+    bb.sort_values(["date", "rank"]).to_csv(PROC / "billboard_clean.csv", index=False)
+    songs = (bb.groupby("song_id", as_index=False)
+               .agg(song=("song", "first"), artist=("artist", "first"),
+                    debut_date=("date", "min"), last_date=("date", "max"),
+                    total_weeks=("date", "nunique"),    # lifespan = distinct chart weeks
+                    peak=("rank", "min")))
+    songs["debut_year"] = songs["debut_date"].dt.year
+    songs["peak_tier"] = pd.cut(songs["peak"], bins=[0, 10, 50, 100],
+                                labels=["Top 10", "11-50", "51-100"])
+    songs["song_key"] = [make_song_key(s, a) for s, a in zip(songs["song"], songs["artist"])]
 
-    for col in ["date"]:
-        df[col] = df[col].map(parse_date)
+    # Album drop: 3 or more songs by the same lead artist debut in the same week.
+    songs["lead_artist"] = songs["song_key"].str.split("|").str[1]
+    same_week = songs.groupby(["debut_date", "lead_artist"])["song"].transform("count")
+    songs["album_drop"] = same_week >= 3
 
-    for col in ["rank", "peak_rank", "weeks_on_board"]:
-        if col in df.columns:
-            df[col] = pd.to_numeric(df[col], errors="coerce")
-
-    for col in ["song", "artist"]:
-        df[col] = df[col].astype("string").str.strip()
-        df[col] = df[col].replace("", pd.NA)
-
-    missing_mask = df[["date", "song", "artist", "rank"]].isna().any(axis=1)
-    log["bb_dropped_missing_date_song_artist_or_rank"] = int(missing_mask.sum())
-    df = df.loc[~missing_mask].copy()
-
-    bad_rank = ~df["rank"].between(1, 100)
-    log["bb_dropped_rank_outside_1_100"] = int(bad_rank.sum())
-    df = df.loc[~bad_rank].copy()
-    df["rank"] = df["rank"].astype("int16")
-
-    for col in ["peak_rank", "weeks_on_board"]:
-        if col in df.columns:
-            df[col] = df[col].astype("Int64")
-
-    df["song_id"] = df["song"].astype(str) + " || " + df["artist"].astype(str)
-    duplicate_song_week = df.duplicated(["song_id", "date"], keep=False)
-    # If duplicate credits occur for the same song-week, keep the best chart rank.
-    duplicate_rows = int(df.duplicated(["song_id", "date"]).sum())
-    log["bb_same_song_same_week_dropped"] = duplicate_rows
-    df = (
-        df.sort_values(["song_id", "date", "rank"])
-        .drop_duplicates(["song_id", "date"], keep="first")
-        .copy()
-    )
-
-    keep = ["date", "rank", "song", "artist"]
-    for col in ["peak_rank", "weeks_on_board"]:
-        if col in df.columns:
-            keep.append(col)
-    keep.append("song_id")
-    df = df[keep].sort_values(["date", "rank"]).reset_index(drop=True)
-    df.to_csv(OUT_DIR / "billboard_clean.csv", index=False)
-
-    songs = (
-        df.groupby("song_id", as_index=False)
-        .agg(
-            song=("song", "first"),
-            artist=("artist", "first"),
-            debut_date=("date", "min"),
-            last_date=("date", "max"),
-            total_weeks=("date", "nunique"),
-            peak=("rank", "min"),
-        )
-    )
-    songs["debut_year"] = songs["debut_date"].dt.year.astype("int16")
-    songs["decade"] = (songs["debut_year"] // 10) * 10
-    songs["song_key"] = [
-        make_song_key(title, artist)
-        for title, artist in zip(songs["song"], songs["artist"])
-    ]
-    songs.to_csv(OUT_DIR / "billboard_songs.csv", index=False)
-
-    log["bb_clean_rows"] = int(len(df))
-    log["bb_unique_songs"] = int(len(songs))
-    log["bb_date_min"] = str(df["date"].min().date())
-    log["bb_date_max"] = str(df["date"].max().date())
-    log["bb_tied_rank_observations"] = int(
-        df.duplicated(["date", "rank"], keep=False).sum()
-    )
-    print(f"[Billboard] {len(df):,} weekly rows; {len(songs):,} songs")
+    songs.to_csv(PROC / "billboard_songs.csv", index=False)
+    log(f"Billboard songs: {len(songs):,} (debuts {songs['debut_year'].min()}-{songs['debut_year'].max()})")
+    return songs
 
 
-def create_spotify_database(db_path: Path) -> sqlite3.Connection:
-    if db_path.exists():
-        db_path.unlink()
-    conn = sqlite3.connect(db_path)
-    conn.execute("""
-        CREATE TABLE spotify_rows (
-            spotify_id TEXT NOT NULL,
-            country TEXT NOT NULL,
-            snapshot_date TEXT NOT NULL,
-            daily_rank INTEGER,
-            name TEXT,
-            artists TEXT,
-            popularity REAL,
-            duration_ms REAL,
-            album_release_date TEXT,
-            danceability REAL,
-            energy REAL,
-            valence REAL,
-            song_key TEXT,
-            PRIMARY KEY (spotify_id, country, snapshot_date)
-        )
-    """)
-    conn.execute("CREATE INDEX idx_spotify_country_date ON spotify_rows(country, snapshot_date)")
-    conn.execute("CREATE INDEX idx_spotify_id ON spotify_rows(spotify_id)")
-    return conn
+# --------------------------------------------------------------------------
+# Spotify daily Top 50s: clean, then reshape for Q2 and Q3
+# --------------------------------------------------------------------------
+def clean_spotify():
+    cols = ["spotify_id", "name", "artists", "daily_rank", "country", "snapshot_date"]
+    sp = pd.read_csv(SPOTIFY_CSV, usecols=cols, dtype={"country": "string"})
+    log(f"Spotify raw rows: {len(sp):,}")
+
+    sp["date"] = parse_date(sp["snapshot_date"])
+    sp = sp[sp["date"] <= SPOTIFY_END]                    # freeze the analysed version
+    sp["country"] = sp["country"].fillna("GLOBAL")         # empty country = Global Top 50
+    sp = sp[sp["daily_rank"].between(1, SPOTIFY_TOP_N)]
+    before = len(sp)
+    sp = sp.sort_values("daily_rank").drop_duplicates(["spotify_id", "country", "date"])
+    log(f"Spotify duplicate track-country-days removed: {before - len(sp)}")
+    log(f"Spotify clean rows: {len(sp):,}; {sp['country'].nunique() - 1} countries + GLOBAL; "
+        f"{sp['date'].min().date()} to {sp['date'].max().date()}")
+
+    # Q2 input: every country's chart on the last available day of each week.
+    sp["week"] = sp["date"].dt.to_period("W-SUN").dt.start_time
+    last_day = sp.groupby(["country", "week"])["date"].transform("max")
+    weekly = sp.loc[sp["date"] == last_day, ["country", "week", "spotify_id"]]
+    weekly.to_csv(PROC / "spotify_country_week.csv", index=False)
+    log(f"Weekly snapshots: {weekly['week'].nunique()} weeks, {len(weekly):,} rows")
+
+    # From here on: national charts only (the Global chart is a mix of all markets).
+    nat = sp[sp["country"] != "GLOBAL"]
+    pairs = nat[["spotify_id", "country"]].drop_duplicates()
+    pairs.to_csv(PROC / "spotify_track_country.csv", index=False)
+
+    # Q3 input: one row per track.
+    tracks = (nat.groupby("spotify_id", as_index=False)
+                 .agg(name=("name", "first"), artists=("artists", "first"),
+                      first_date=("date", "min"), last_date=("date", "max"),
+                      n_countries=("country", "nunique"), best_rank=("daily_rank", "min")))
+    nat = nat.merge(tracks[["spotify_id", "first_date"]], on="spotify_id")
+    age = (nat["date"] - nat["first_date"]).dt.days         # days since first appearance
+
+    # Early reach: national charts entered in the first 14 days.
+    early = nat[age < 14].groupby("spotify_id")["country"].nunique().rename("early_countries")
+    # Longevity: days on at least one national chart within 180 days of first appearance.
+    # Every track gets the same 180-day window, so recent tracks are not cut short.
+    days = nat[age < 180].groupby("spotify_id")["date"].nunique().rename("days_180")
+    tracks = tracks.join(early, on="spotify_id").join(days, on="spotify_id")
+
+    start, end = nat["date"].min(), nat["date"].max()
+    # Left-censored: already charting when the data starts, so the real debut is unknown.
+    tracks["left_censored"] = tracks["first_date"] < start + pd.Timedelta(days=14)
+    # Right-censored: fewer than 180 days of data left after the first appearance.
+    tracks["right_censored"] = tracks["first_date"] > end - pd.Timedelta(days=179)
+    tracks["song_key"] = [make_song_key(n, str(a).split(",")[0])
+                          for n, a in zip(tracks["name"], tracks["artists"])]
+    tracks.to_csv(PROC / "spotify_tracks.csv", index=False)
+    usable = ~(tracks["left_censored"] | tracks["right_censored"])
+    log(f"Spotify tracks on national charts: {len(tracks):,}; usable for Q3: {usable.sum():,}")
+    return tracks, pairs
 
 
-def clean_spotify(path: Path, log: dict) -> None:
-    print(f"[Spotify] Reading in chunks: {path}")
-    db_path = OUT_DIR / "spotify_staging.sqlite"
-    conn = create_spotify_database(db_path)
-
-    usecols = [
-        "spotify_id", "name", "artists", "daily_rank", "country",
-        "snapshot_date", "popularity", "duration_ms", "album_release_date",
-        "danceability", "energy", "valence",
-    ]
-    # Some source versions may omit optional audio fields; validate core columns.
-    header = pd.read_csv(path, nrows=0).columns.tolist()
-    core = ["spotify_id", "daily_rank", "country", "snapshot_date", "name", "artists"]
-    missing_core = [c for c in core if c not in header]
-    if missing_core:
-        raise ValueError(f"Spotify source is missing required columns: {missing_core}")
-    available = [c for c in usecols if c in header]
-
-    raw_rows = 0
-    rejected_rows = 0
-    inserted_before = 0
-
-    for chunk_no, chunk in enumerate(
-        pd.read_csv(path, usecols=available, chunksize=CHUNK_SIZE, low_memory=False), start=1
-    ):
-        raw_rows += len(chunk)
-        for col in ["popularity", "duration_ms", "danceability", "energy", "valence", "daily_rank"]:
-            if col in chunk.columns:
-                chunk[col] = pd.to_numeric(chunk[col], errors="coerce")
-        chunk["snapshot_date"] = chunk["snapshot_date"].map(parse_date)
-        if "album_release_date" in chunk.columns:
-            chunk["album_release_date"] = chunk["album_release_date"].map(parse_date)
-        else:
-            chunk["album_release_date"] = pd.NaT
-
-        chunk["spotify_id"] = chunk["spotify_id"].astype("string").str.strip()
-        chunk["country"] = chunk["country"].fillna("GLOBAL").astype("string").str.strip()
-        chunk["name"] = chunk["name"].astype("string").str.strip()
-        chunk["artists"] = chunk["artists"].astype("string").str.strip()
-
-        valid = (
-            chunk["spotify_id"].notna()
-            & chunk["spotify_id"].ne("")
-            & chunk["snapshot_date"].notna()
-            & chunk["daily_rank"].notna()
-        )
-        rejected_rows += int((~valid).sum())
-        chunk = chunk.loc[valid].copy()
-        chunk = chunk.loc[chunk["daily_rank"].between(1, 50)].copy()
-        if chunk.empty:
-            continue
-
-        chunk["daily_rank"] = chunk["daily_rank"].astype("int16")
-        chunk["song_key"] = [
-            make_song_key(title, artist)
-            for title, artist in zip(chunk["name"], chunk["artists"])
-        ]
-
-        columns = [
-            "spotify_id", "country", "snapshot_date", "daily_rank", "name",
-            "artists", "popularity", "duration_ms", "album_release_date",
-            "danceability", "energy", "valence", "song_key",
-        ]
-        for col in columns:
-            if col not in chunk.columns:
-                chunk[col] = np.nan
-        chunk = chunk[columns].copy()
-        chunk["snapshot_date"] = chunk["snapshot_date"].dt.strftime("%Y-%m-%d")
-        chunk["album_release_date"] = pd.to_datetime(
-            chunk["album_release_date"], errors="coerce"
-        ).dt.strftime("%Y-%m-%d")
-
-        rows = []
-        for row in chunk.itertuples(index=False, name=None):
-            rows.append(tuple(None if pd.isna(v) else v for v in row))
-        conn.executemany(
-            """INSERT OR IGNORE INTO spotify_rows
-            (spotify_id, country, snapshot_date, daily_rank, name, artists,
-             popularity, duration_ms, album_release_date, danceability,
-             energy, valence, song_key)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            rows,
-        )
-        conn.commit()
-
-        if chunk_no % 4 == 0:
-            print(f"  processed {raw_rows:,} source rows...")
-    inserted = conn.execute("SELECT COUNT(*) FROM spotify_rows").fetchone()[0]
-
-    log["sp_raw_rows"] = int(raw_rows)
-    log["sp_rows_dropped_missing_or_invalid"] = int(rejected_rows)
-    log["sp_unique_country_track_days"] = int(inserted)
-    log["sp_rows_deduplicated_by_key"] = int(max(0, raw_rows - rejected_rows - inserted))
-    log["sp_note_top50"] = "Only daily_rank 1-50 rows retained for Q2/Q3."
-
-    # Q3: one row per track. chart_days counts distinct dates on which it appeared
-    # in at least one country chart; n_countries excludes GLOBAL.
-    track_sql = """
-        SELECT
-            spotify_id,
-            MIN(name) AS name,
-            MIN(artists) AS artists,
-            MIN(song_key) AS song_key,
-            COUNT(DISTINCT snapshot_date) AS chart_days,
-            MIN(daily_rank) AS best_rank,
-            MAX(popularity) AS popularity_max,
-            COUNT(DISTINCT CASE WHEN country <> 'GLOBAL' THEN country END) AS n_countries,
-            MIN(snapshot_date) AS first_seen,
-            MAX(snapshot_date) AS last_seen,
-            MIN(album_release_date) AS album_release_date,
-            AVG(duration_ms) AS duration_ms,
-            AVG(danceability) AS danceability,
-            AVG(energy) AS energy,
-            AVG(valence) AS valence
-        FROM spotify_rows
-        GROUP BY spotify_id
-    """
-    tracks = pd.read_sql_query(track_sql, conn)
-    tracks.to_csv(OUT_DIR / "spotify_tracks.csv", index=False)
-    log["sp_unique_tracks"] = int(len(tracks))
-    log["sp_tracks_missing_audio_features"] = int(
-        tracks[["danceability", "energy", "valence"]].isna().all(axis=1).sum()
-    )
-
-    # Q2: choose the latest available daily snapshot in each country-week, then
-    # retain its Top-50 set. This creates one representative weekly snapshot.
-    weekly_sql = """
-        WITH dated AS (
-            SELECT *,
-                   date(snapshot_date, '-' || ((CAST(strftime('%w', snapshot_date) AS INTEGER) + 6) % 7) || ' days') AS week_start
-            FROM spotify_rows
-            WHERE country <> 'GLOBAL'
-        ),
-        latest AS (
-            SELECT country, week_start, MAX(snapshot_date) AS selected_date
-            FROM dated
-            GROUP BY country, week_start
-        )
-        SELECT d.country, d.week_start, d.snapshot_date AS selected_snapshot_date,
-               d.spotify_id, d.name, d.artists, d.daily_rank, d.song_key
-        FROM dated d
-        JOIN latest l
-          ON d.country = l.country
-         AND d.week_start = l.week_start
-         AND d.snapshot_date = l.selected_date
-        ORDER BY d.week_start, d.country, d.daily_rank
-    """
-    weekly = pd.read_sql_query(weekly_sql, conn)
-    weekly.to_csv(OUT_DIR / "spotify_country_week.csv", index=False)
-    log["sp_country_week_track_rows"] = int(len(weekly))
-    log["sp_countries"] = int(weekly["country"].nunique()) if len(weekly) else 0
-    log["sp_weeks"] = int(weekly["week_start"].nunique()) if len(weekly) else 0
-
-    # Compact daily presence table supports Q3 diffusion/animation without
-    # copying audio metadata into a second very large file.
-    daily_path = OUT_DIR / "spotify_track_country_day.csv"
-    pd.read_sql_query(
-        """SELECT spotify_id, country, snapshot_date, daily_rank
-           FROM spotify_rows
-           ORDER BY snapshot_date, country, daily_rank""",
-        conn,
-    ).to_csv(daily_path, index=False)
-
-    conn.close()
-    # Keep the SQLite staging database until outputs have been checked; it can
-    # be deleted manually to reclaim disk space after successful regeneration.
-    log["sp_staging_database"] = str(db_path.relative_to(ROOT))
-    print(
-        f"[Spotify] {inserted:,} unique country-track-day rows; "
-        f"{len(tracks):,} tracks; {len(weekly):,} country-week-track rows"
-    )
+# --------------------------------------------------------------------------
+# Join: the two sources share no dates, so we match songs, not weeks
+# --------------------------------------------------------------------------
+# Seasonal songs are flagged by their title, because they return to the charts every December.
+HOLIDAY = (r"christmas|xmas|santa|jingle|sleigh|mistletoe|let it snow|snowman|frosty|rudolph|"
+           r"navidad|winter wonderland|silent night|little drummer|holly|merry|silver bells|"
+           r"underneath the tree|most wonderful time|happy holiday|deck the halls|holy night")
 
 
-def join_sources(log: dict) -> None:
-    """Join Billboard songs (left) with Spotify tracks on the normalised song_key.
+def join_sources(songs, tracks, pairs):
+    # Spotify side: a song can have several Spotify IDs (versions); count countries per song.
+    sp = pairs.merge(tracks[["spotify_id", "song_key"]], on="spotify_id").dropna(subset=["song_key"])
+    sp_songs = sp.groupby("song_key").agg(spotify_countries=("country", "nunique"),
+                                          spotify_versions=("spotify_id", "nunique"))
 
-    The two sources do not overlap in time (Billboard ends Nov 2021, Spotify starts
-    Oct 2023), so this is a song-level join, not a date join.
-    """
-    songs = pd.read_csv(OUT_DIR / "billboard_songs.csv")
-    tracks = pd.read_csv(OUT_DIR / "spotify_tracks.csv")
+    # Billboard side: a key can match several credits (e.g. a re-recording); keep the longest run.
+    bb = (songs.dropna(subset=["song_key"]).sort_values("total_weeks", ascending=False)
+               .drop_duplicates("song_key"))
+    bb = bb[bb["debut_year"] <= 2020]
 
-    # Several Spotify ids can share one song_key (remasters, re-uploads):
-    # keep the most-charted one so the join is many-to-one.
-    sp_one = (tracks.dropna(subset=["song_key"])
-                    .sort_values("chart_days", ascending=False)
-                    .drop_duplicates("song_key"))
-    keep = ["song_key", "spotify_id", "chart_days", "best_rank", "n_countries",
-            "popularity_max", "first_seen", "last_seen"]
-    sp_one = sp_one[keep].rename(columns=lambda c: c if c == "song_key" else f"sp_{c}")
-
-    joined = songs.merge(sp_one, on="song_key", how="left", validate="many_to_one")
-    joined["matched_spotify"] = joined["sp_spotify_id"].notna()
-    joined.to_csv(OUT_DIR / "billboard_songs_joined.csv", index=False)
-
-    log["join_billboard_songs"] = int(len(joined))
-    log["join_billboard_songs_matched_to_spotify"] = int(joined["matched_spotify"].sum())
-    log["join_match_rate"] = round(float(joined["matched_spotify"].mean()), 4)
-    print(f"[Join] {log['join_billboard_songs_matched_to_spotify']:,} of "
-          f"{len(joined):,} Billboard songs matched a Spotify track")
+    matches = bb.merge(sp_songs, left_on="song_key", right_index=True, how="inner")
+    matches["holiday"] = matches["song"].str.lower().str.contains(HOLIDAY)
+    matches = matches[["song", "artist", "debut_year", "total_weeks", "peak", "peak_tier",
+                       "spotify_countries", "spotify_versions", "holiday", "song_key"]]
+    matches.to_csv(PROC / "billboard_spotify_matches.csv", index=False)
+    log(f"Join on song_key: {len(matches):,} Billboard songs (debut <= 2020) "
+        f"also on a national Spotify chart in 2023-25 ({matches['holiday'].sum()} holiday songs)")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Preprocess Billboard and Spotify datasets.")
-    parser.add_argument("--billboard", default=None, help="Path to raw Billboard CSV")
-    parser.add_argument("--spotify", default=None, help="Path to raw Spotify CSV")
-    args = parser.parse_args()
-
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    billboard_path = find_input(
-        args.billboard, RAW_BB_DEFAULT,
-        ["billboard/**/*.csv", "**/charts.csv"]
-    )
-    spotify_path = find_input(
-        args.spotify, RAW_SP_DEFAULT,
-        ["spotify/**/*.csv", "**/universal_top_spotify_songs.csv"]
-    )
-
-    log = {
-        "date_accessed": "2026-11-17",
-        "date_parser": "pandas.to_datetime via scripts/common.py; DAYFIRST=False",
-        "timezone_policy": "Source chart/snapshot dates treated as timezone-naive; no conversion.",
-        "billboard_source_file": str(billboard_path.relative_to(ROOT)) if billboard_path.is_relative_to(ROOT) else str(billboard_path),
-        "spotify_source_file": str(spotify_path.relative_to(ROOT)) if spotify_path.is_relative_to(ROOT) else str(spotify_path),
-    }
-
-    clean_billboard(billboard_path, log)
-    clean_spotify(spotify_path, log)
-    join_sources(log)
-
-    with open(LOG_PATH, "w", encoding="utf-8") as f:
-        json.dump(log, f, indent=2, ensure_ascii=False, default=str)
-
-    print(f"Done. Cleaning log: {LOG_PATH}")
+def main():
+    PROC.mkdir(parents=True, exist_ok=True)
+    songs = clean_billboard()
+    tracks, pairs = clean_spotify()
+    join_sources(songs, tracks, pairs)
+    (PROC / "cleaning_log.txt").write_text("\n".join(LOG) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
