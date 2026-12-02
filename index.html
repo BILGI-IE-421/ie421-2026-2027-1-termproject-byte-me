@@ -3,46 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Disposable Hits, Global Sounds: Music Under Platform Capitalism</title>
+<title>Disposable Hits, Global Sounds: Music Under Platform Capitalism · Team byte-me</title>
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
-  h1 { line-height: 1.2; }
-  figure { margin: 2rem 0; }
-  figure img { width: 100%; height: auto; border: 1px solid #eee; }
-  .takeaway { font-weight: 600; margin-top: .6rem; }
-  .note { color: #555; font-size: .95rem; }
-  footer { margin-top: 3rem; font-size: .9rem; color: #666; }
+  :root { --ink: #1d1d1f; --muted: #555; --line: #e3e3e3; --accent: #0072B2; --warm: #D55E00; --bg: #fafafa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 48px; padding-bottom: 8px; }
+  .kicker { font-family: Arial, sans-serif; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: 38px; line-height: 1.15; margin: 8px 0 12px; }
+  h2 { font-size: 26px; margin: 48px 0 8px; border-top: 1px solid var(--line); padding-top: 32px; }
+  h3 { font-family: Arial, sans-serif; font-size: 16px; margin: 28px 0 6px; }
+  p, li { font-size: 18px; }
+  .team { font-family: Arial, sans-serif; font-size: 14px; color: var(--muted); }
+  .one-sentence { font-size: 22px; line-height: 1.45; border-left: 4px solid var(--warm); padding: 6px 0 6px 18px; margin: 28px 0; }
+  .questions { font-family: Arial, sans-serif; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 24px; }
+  .questions li { font-size: 16px; margin: 6px 0; }
+  figure { margin: 24px 0 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  figure img { width: 100%; height: auto; display: block; }
+  figure iframe { width: 100%; height: 640px; border: 0; display: block; }
+  figcaption { font-family: Arial, sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .takeaway { font-family: Arial, sans-serif; font-size: 16px; background: #eef5fb; border-radius: 6px; padding: 10px 14px; margin: 6px 0 20px; }
+  .takeaway b { color: var(--accent); }
+  table.outline { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 14px; background: #fff; }
+  table.outline th, table.outline td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.outline th { background: #f1f1f1; }
+  .conclusion { background: #fff; border: 2px solid var(--accent); border-radius: 8px; padding: 6px 22px; }
+  ol.limits li { font-size: 16px; margin-bottom: 8px; }
+  footer { font-family: Arial, sans-serif; font-size: 13px; color: var(--muted); padding: 32px 24px 60px; }
+  a { color: var(--accent); }
 </style>
 </head>
 <body>
-<h1>Disposable Hits, Global Sounds: Music Under Platform Capitalism</h1>
-<p><strong>Team byte-me</strong> · IE 421 Data Science for Engineers · Theme T4: Culture by the Numbers</p>
-<p class="note">Status: Milestone 2 (Data &amp; EDA checkpoint). This page will grow into the full data story.</p>
 
-<h2>Our questions</h2>
-<ol>
-  <li>How has the lifespan of a hit song on the Billboard Hot 100 changed over time?</li>
-  <li>How similar are music tastes across countries, and which countries diverge?</li>
-  <li>Does being on the charts in many countries make a song more successful and longer-lived?</li>
-</ol>
+<header>
+  <div class="kicker">IE 421 Term Project · Team byte-me · Theme T4: Culture by the Numbers</div>
+  <h1>Disposable Hits, Global Sounds: Music Under Platform Capitalism</h1>
+  <p class="team">Aleyna Cingiler (123203093) · Meryem Öncü (125203106) · Hakan Yıldırım (122203040) · Abdüssamet Tutal (123203085)</p>
+</header>
 
-<h2>Question 1: Are hits becoming disposable?</h2>
+<main>
 
-<figure>
-  <img src="visuals/fig1_lifespan_trend.png" alt="Line chart of median weeks on the Billboard Hot 100 by debut year, 1958 to 2020, with the middle 50 percent shaded.">
-  <figcaption class="takeaway">Takeaway: the typical song's Hot 100 run grew from about 7 weeks in the 1960s to a peak of 20 weeks around 2001, then fell to just 2 weeks for songs debuting in 2020.</figcaption>
-  <p class="note">The upper edge of the band stays flat at 20 weeks from the 1990s on. This looks like a chart rule rather than listener behaviour: Billboard removes older songs that have fallen down the chart after about 20 weeks. We will document this in the data card and check it before the final draft.</p>
-</figure>
+  <p class="one-sentence">Streaming polarized the Billboard Hot 100 rather than making hits disposable: in 2015–2020, Top-10 songs lasted a median of 28 weeks (up from 23 in 1990–2004), while songs peaking at No. 51–100 lasted just one week.</p>
 
-<figure>
-  <img src="visuals/fig2_lifespan_distribution.png" alt="Step histogram comparing total weeks on the Hot 100 for songs debuting 1990-2004 and 2015-2020.">
-  <figcaption class="takeaway">Takeaway: only 3% of songs that debuted in 1990–2004 left the chart within two weeks; for 2015–2020 debuts it was 43%, and about one in three lasted a single week.</figcaption>
-  <p class="note">Next step: test whether this comes from streaming-era album releases, where many tracks from one album enter the chart for a single week, rather than from shorter lives of the biggest hits.</p>
-</figure>
+  <p>In 2001 the typical song that entered the Billboard Hot 100 stayed on the chart for 20 weeks. A song that entered in 2020 stayed for two. At the same time, streaming platforms made almost every song available in almost every country. Did platforms make hits disposable, and did they make the world listen to the same songs?</p>
+
+  <div class="questions">
+    <ol>
+      <li><b>Q1.</b> How has the typical lifespan of a hit song on the Billboard Hot 100 changed historically?</li>
+      <li><b>Q2.</b> How similar are music tastes across countries, and which countries diverge?</li>
+      <li><b>Q3.</b> How does going global (multi-country presence) shape a song's success and longevity?</li>
+    </ol>
+  </div>
+
+  <h2>Story outline</h2>
+  <table class="outline">
+    <tr><th>Step</th><th>Claim</th><th>Evidence</th></tr>
+    <tr><td>Hook</td><td>The typical Hot 100 song went from 20 weeks (2001) to 2 weeks (2020).</td><td>Figure 1</td></tr>
+    <tr><td>Q1</td><td>Short runs exploded, but the top of the chart got more durable: lifespans polarized.</td><td>Figures 1, 2, 3</td></tr>
+    <tr><td>Q2</td><td>There is no single global taste: English-speaking markets follow the Global chart, while large markets such as Türkiye, Nigeria and India listen locally.</td><td>Figure 4 (map)</td></tr>
+    <tr><td>Q3</td><td>Reach is polarized too: most songs never leave one country, and the few that spread early last much longer.</td><td>Figure 5</td></tr>
+    <tr><td>Explore</td><td>Old Billboard hits that chart again on Spotify: past success does not predict global reach; Christmas songs do.</td><td>Figure 6 (interactive)</td></tr>
+    <tr><td>Conclusion</td><td>Platform capitalism polarizes rather than flattens.</td><td>All figures</td></tr>
+  </table>
+
+  <!-- ===================== Q1 ===================== -->
+  <h2>Q1. Did hits become disposable?</h2>
+  <p>We follow 29,134 songs that entered the Hot 100 between 1958 and 2020. A song's lifespan is the number of distinct weeks it spent on the chart. Songs that entered in 2021 are left out, because the data end in November 2021 and their runs were not finished.</p>
+
+  <figure>
+    <img src="visuals/fig1_lifespan_trend.png" alt="Line chart of the median weeks on the Billboard Hot 100 by debut year, 1958 to 2020, with a 95% confidence band. The median rises from about 7 weeks in the 1960s to 20 weeks in 2001 and falls to 2 weeks in 2020.">
+    <figcaption>Figure 1 · Trend over time. Source: Billboard Hot 100 weekly charts (Kaggle, dhruvildave).</figcaption>
+  </figure>
+  <p class="takeaway"><b>Takeaway:</b> The typical song's lifespan rose from 7 weeks in the 1960s to 20 weeks in 2001, then fell to 2 weeks for 2020 debuts.</p>
+
+  <p>The rise until 2001 is partly a measurement story. Since 1991 Billboard has used electronic sales data and removes older songs under "recurrent" rules; in the 1990–2004 data, 23% of songs stop at exactly 20 weeks, the threshold of that rule. The final fall, from 2015 on, follows Billboard's decision to count on-demand streams (2012) and YouTube plays (2013).</p>
+
+  <figure>
+    <img src="visuals/fig2_lifespan_distribution.png" alt="Step chart comparing the share of songs by weeks on the Hot 100 for 1990-2004 and 2015-2020 debuts. In 2015-2020, 32% of songs lasted one week; in 1990-2004 almost none did, and 23% stopped at week 20.">
+    <figcaption>Figure 2 · Distribution. Source: Billboard Hot 100 weekly charts (Kaggle, dhruvildave).</figcaption>
+  </figure>
+  <p class="takeaway"><b>Takeaway:</b> 43% of songs that debuted in 2015–2020 (n = 3,042) spent two weeks or less on the chart, against 3% of 1990–2004 debuts (n = 4,940).</p>
+
+  <p>Who are these two-week songs? In 2015–2020, 34% of all debuts arrived in an album drop, when three or more songs by the same lead artist entered in the same week. Album-drop songs lasted a median of 1 week; songs released on their own lasted 11.</p>
+
+  <figure>
+    <img src="visuals/fig3_tier_comparison.png" alt="Grouped bar chart of median weeks on the chart by highest position, for 1990-2004 and 2015-2020 debuts. Top 10: 23 to 28 weeks. No. 11-50: 20 to 14 weeks. No. 51-100: 9 to 1 week.">
+    <figcaption>Figure 3 · Comparison across categories. Source: Billboard Hot 100 weekly charts (Kaggle, dhruvildave).</figcaption>
+  </figure>
+  <p class="takeaway"><b>Takeaway:</b> Songs that reached the Top 10 now last longer than before (28 weeks, up from 23), while songs that peaked at No. 51–100 fell from 9 weeks to 1.</p>
+
+  <p><b>Answer to Q1:</b> The typical lifespan collapsed, but not because big hits died. The chart split into a durable top and a fast-turning bottom.</p>
+
+  <!-- ===================== Q2 ===================== -->
+  <h2>Q2. Does the world listen to the same songs?</h2>
+  <p>For 87 weeks (October 2023 to June 2025) we compared each of 72 national Spotify Top 50 charts with the Global Top 50 and with every other country. We use the Jaccard overlap: songs two charts share, divided by songs on either chart. 0% means nothing in common, 100% means identical charts.</p>
+
+  <figure>
+    <iframe src="visuals/fig4_overlap_map.html" title="Interactive world map of each country's Spotify chart overlap with the Global Top 50" loading="lazy"></iframe>
+    <figcaption>Figure 4 · Advanced figure: choropleth map (interactive). Hover a country for its details. <a href="visuals/fig4_overlap_map.html" target="_blank" rel="noopener">Open full screen</a>. Source: Top Spotify Songs in 73 Countries (Kaggle, asaniczka).</figcaption>
+  </figure>
+  <p class="takeaway"><b>Takeaway:</b> Canada and the UK share 41% of their chart with the Global Top 50 (about 29 of 50 songs a week); Türkiye and Nigeria share 0.4% (fewer than 1 song a week).</p>
+
+  <p>The map shows what a ranking cannot: the shared, global layer of music is a geographic block of English-speaking and North-Western European markets. Elsewhere, similarity is regional. The most similar pairs are neighbours that share a language: Honduras–El Salvador (69%), Canada–United States (63%) and the United Kingdom–Ireland (63%). Across all pairs of countries, the average overlap is only 6.4%. In Türkiye, 97% of the songs that reached the national chart reached no other country's chart.</p>
+  <p>Is taste converging? Within our 20-month window it is not: average overlap with the Global chart was 15.4% in the first three months and 11.6% in the last three. Twenty months are too short to judge a long-term trend.</p>
+
+  <p><b>Answer to Q2:</b> Taste is not global. It is organized in language blocs, and several large markets keep an almost entirely local chart.</p>
+
+  <!-- ===================== Q3 ===================== -->
+  <h2>Q3. Does going global make a song last?</h2>
+  <p>We follow 15,885 Spotify tracks for exactly 180 days after they first appear on a national chart. Reach is measured in the first 14 days only, so that a song cannot score high on reach simply because it stayed around long enough to spread.</p>
+
+  <figure>
+    <img src="visuals/fig5_reach_vs_longevity.png" alt="Scatter plot of national charts entered in the first 14 days against days on any national chart in the first 180 days, both on log scales, with group medians. Median days rise from 6 for one country to 40 for 21 or more countries.">
+    <figcaption>Figure 5 · Relationship. Source: Top Spotify Songs in 73 Countries (Kaggle, asaniczka).</figcaption>
+  </figure>
+  <p class="takeaway"><b>Takeaway:</b> 82% of tracks start in a single country and last a median of 6 days; the 171 tracks that reach more than 20 countries in two weeks last a median of 40 days.</p>
+
+  <p>Early reach also goes with success: 94% of the tracks that reached more than 20 countries hit a national Top 10, against 29% of single-country tracks. The relationship is clear at the extremes but weak overall (Spearman correlation 0.17), because most tracks never travel.</p>
+
+  <h3>Joining the two sources: which old hits travel today?</h3>
+  <p>The two datasets do not overlap in time, so we join them by song instead of by date: same normalized title and lead artist. 431 Hot 100 songs from 1958–2020 appear again on a national Spotify chart in 2023–2025. They had long Billboard runs (median 21 weeks, against 10 for all other songs), but most of them chart in only one or two countries today.</p>
+
+  <figure>
+    <iframe src="visuals/fig6_matched_songs.html" title="Interactive scatter plot of old Billboard hits by weeks on the Hot 100 and Spotify national charts entered in 2023-25" loading="lazy"></iframe>
+    <figcaption>Figure 6 · Interactive. Hover a dot to see the song; click the legend to hide a group. <a href="visuals/fig6_matched_songs.html" target="_blank" rel="noopener">Open full screen</a>. Source: Billboard Hot 100 joined with Top Spotify Songs in 73 Countries (Kaggle).</figcaption>
+  </figure>
+  <p class="takeaway"><b>Takeaway:</b> How long a song lasted on Billboard says almost nothing about how far it travels today (Spearman correlation 0.03); 10 of the 16 old songs on 40 or more national charts are Christmas songs.</p>
+
+  <p><b>Answer to Q3:</b> Multi-country presence goes with longer and more successful chart runs, but only a small minority of songs ever gets it. For old songs, global reach today is mostly seasonal.</p>
+
+  <!-- ===================== Conclusion ===================== -->
+  <h2>Conclusion</h2>
+  <div class="conclusion">
+    <p><b>Platform capitalism polarizes rather than flattens.</b> Streaming did not make every hit disposable: it made most chart entries disposable and a few hits more durable. It did not make the world listen to one playlist: a global layer exists for English-speaking markets, while other markets keep their own charts. And it concentrates reach: a small group of songs crosses borders early and stays, while four in five never leave home.</p>
+  </div>
+
+  <h2>Limitations and ethics</h2>
+  <ol class="limits">
+    <li><b>No common time window.</b> Billboard ends in November 2021 and Spotify starts in October 2023. We never compare weeks across sources; the join is at song level only.</li>
+    <li><b>Chart rules shape chart runs.</b> Billboard's recurrent rules (used since 1991; from 2015 to October 2025 a song left the chart after 20 weeks once it fell below No. 50), the admission of songs without a commercial single (December 1998) and the counting of streams (2007, on-demand from 2012) all change lifespans independently of listeners.</li>
+    <li><b>Censoring.</b> Billboard songs that debuted in 2021 are excluded. Spotify tracks already charting in the first 14 days of the data, or first seen less than 180 days before its end, are excluded from Q3.</li>
+    <li><b>One platform, top 50 only.</b> A national Spotify chart is not a nation's taste. Spotify's share of listening differs by country, and in markets such as Türkiye, India or Nigeria much listening happens on other services. The Global chart is weighted by stream volume, so it leans toward the largest markets.</li>
+    <li><b>Song matching.</b> Songs are matched by normalized title and lead artist. This misses versions with different titles and merges re-recordings with originals (for example Taylor Swift's 2023 re-recordings). Christmas songs are flagged by keywords in the title.</li>
+    <li><b>Association, not causation.</b> Early reach and long runs may both come from the same cause, such as a large label budget or an existing global fan base.</li>
+    <li><b>Ethics.</b> The data are aggregate charts with no personal information. Calling a market "local" or "global" describes chart overlap only; it is not a judgement of quality, and chart data reflect what platforms count and promote.</li>
+  </ol>
+
+  <h2>References</h2>
+  <ul>
+    <li>Dhruvil Dave, <a href="https://www.kaggle.com/datasets/dhruvildave/billboard-the-hot-100-songs">Billboard "The Hot 100" Songs</a>, Kaggle (accessed 17 November 2026).</li>
+    <li>Asaniczka, <a href="https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated">Top Spotify Songs in 73 Countries (Daily Updated)</a>, Kaggle (version ending 11 June 2025, accessed 17 November 2026).</li>
+    <li><a href="https://en.wikipedia.org/wiki/Billboard_Hot_100">Billboard Hot 100</a>, Wikipedia: chart methodology and rule changes.</li>
+    <li>NPR, <a href="https://www.npr.org/sections/therecord/2015/06/05/412037432/how-streaming-services-are-remaking-the-pop-charts">How Streaming Services Are Remaking the Pop Charts</a> (2015).</li>
+  </ul>
+
+</main>
 
 <footer>
-  Data: Billboard Hot 100 weekly charts, 1958-08-04 to 2021-11-06 (Kaggle, dhruvildave); Top Spotify Songs in 73 Countries (Kaggle, asaniczka).
-  Figures produced by <code>scripts/figures.py</code>.
+  <p><b>Reproduce:</b> from the repository root run <code>pip install -r requirements.txt</code>, <code>python scripts/download_data.py</code>, <code>python scripts/preprocess.py</code>, <code>python scripts/figures.py</code>. Every number on this page is written by <code>scripts/figures.py</code> to <code>data/site_numbers.json</code>.</p>
+  <p>See the <a href="data/README.md">data card</a>, the <a href="AI_USAGE.md">AI usage statement</a> and the <a href="https://github.com/BILGI-IE-421/ie421-2026-2027-1-termproject-byte-me">repository</a>.</p>
 </footer>
+
 </body>
 </html>
