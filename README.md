@@ -19,9 +19,11 @@ Popular music now circulates on streaming platforms that make almost every song 
 - `scripts/download_data.py`: Downloads both Kaggle datasets into `data/raw/`.
 - `scripts/preprocess.py`: Cleans both sources, reshapes them (song-level Billboard table, weekly country charts, track-level Spotify table) and joins them at song level.
 - `scripts/eda.ipynb`: Exploratory analysis: first contact, one variable at a time, relationships.
-- `scripts/figures.py`: Produces every figure in `visuals/` and the summary tables in `data/`.
-- `visuals/`: The six figures used on the site: four static PNGs (trend, distribution, comparison, relationship) and two interactive HTML figures (a choropleth map and a scatter plot).
-- `index.html`: The project website on GitHub Pages (styles are inside the file).
+- `scripts/figures.py`: Computes every number on the site, writes the summary tables in `data/` and the static PNG versions of the three Billboard figures.
+- `scripts/site_charts.py`: Turns the summary tables in `data/` into the interactive, site-themed charts (`visuals/site_charts.js`); needs no raw data.
+- `visuals/`: `site_charts.js` (the six interactive charts on the site: trend, distribution, comparison, choropleth map, scatter plot and the 40+ countries "tree", plus a small monthly line), static PNGs of Figures 1-3, and `topojson/world_110m.json` (country outlines for the map, from plotly.js).
+- `index.html`: The project website on GitHub Pages (styles and scripts are inside the file). The spinning record at the top right is the menu: each ring is one section, and the tonearm follows the reading position.
+- `assets/fonts/`: The two typefaces used on the site (Archivo and Figtree, SIL Open Font License), self-hosted.
 - `PROPOSAL.md`, `AI_USAGE.md`: Our project proposal and our AI usage declaration.
 - `requirements.txt`: Python libraries imported by the scripts and the notebook.
 - `.github/`: The automatic repository structure and script-compilation check (`structure-check.yml`).
@@ -33,9 +35,10 @@ pip install -r requirements.txt
 python scripts/download_data.py
 python scripts/preprocess.py
 python scripts/figures.py
+python scripts/site_charts.py
 ```
 
-`preprocess.py` takes about 15 seconds and `figures.py` about 10 seconds on a laptop. Open `scripts/eda.ipynb` after `preprocess.py` has run.
+`preprocess.py` takes about 15 seconds and `figures.py` about 10 seconds on a laptop; `site_charts.py` takes a second and can be run on its own after changing a chart. Open `scripts/eda.ipynb` after `preprocess.py` has run.
 
 ## Key findings
 

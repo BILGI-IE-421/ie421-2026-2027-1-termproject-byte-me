@@ -70,14 +70,15 @@
 
 ---
 
-## Aggregated files in `data/` (committed, made by `scripts/figures.py`)
+## Aggregated files in `data/` (committed, made by `scripts/figures.py`; `scripts/site_charts.py` draws the site charts from them)
 
 | File | What it holds | Figure |
 |---|---|---|
 | `q1_annual_median.csv` | Median weeks and 95% bootstrap CI by debut year | Figure 1 |
+| `q1_lifespan_distribution.csv` | Number and share of 1990-2004 and 2015-2020 debuts that lasted 1, 2, ... 52+ weeks | Figure 2 |
 | `q1_tier_medians.csv` | Median weeks by peak tier and era, with 95% CI | Figure 3 |
 | `q2_country_overlap.csv` | Each country's overlap with the Global Top 50, closest country, local-only share | Figure 4 |
 | `q2_monthly_overlap.csv` | Monthly average overlap with the Global Top 50 | text (Q2) |
-| `q3_reach_groups.csv` | Median days on chart by early reach group, with 95% CI | Figure 5 |
-| `q3_billboard_spotify_matches.csv` | The 431 joined songs | Figure 6 |
+| `q3_reach_groups.csv` | Median days on chart by early reach group, with 95% CI | table (Q3) |
+| `q3_billboard_spotify_matches.csv` | The 431 joined songs | Figures 5 and 6 |
 | `site_numbers.json` | Every number quoted on the website | all |

@@ -1,14 +1,17 @@
-"""Make every figure in visuals/ and the small summary tables behind them.
+"""Compute every number on the site, the small summary tables behind the charts,
+and static PNG versions of the three Billboard figures.
 
 Run from the repository root (after preprocess.py):  python scripts/figures.py
+Then run scripts/site_charts.py, which turns the tables in data/ into the
+interactive charts on the website (visuals/site_charts.js).
 
-Figures (one job each):
-    Q1  fig1_lifespan_trend.png        trend over time      (Billboard)
-    Q1  fig2_lifespan_distribution.png distribution         (Billboard)
-    Q1  fig3_tier_comparison.png       comparison of groups (Billboard)
-    Q2  fig4_overlap_map.html          advanced: choropleth (Spotify), interactive
-    Q3  fig5_reach_vs_longevity.png    relationship         (Spotify)
-    Q3  fig6_matched_songs.html        interactive scatter  (Billboard x Spotify join)
+Outputs:
+    Q1  fig1_lifespan_trend.png        trend over time      (+ data/q1_annual_median.csv)
+    Q1  fig2_lifespan_distribution.png distribution         (+ data/q1_lifespan_distribution.csv)
+    Q1  fig3_tier_comparison.png       comparison of groups (+ data/q1_tier_medians.csv)
+    Q2  data/q2_country_overlap.csv, data/q2_monthly_overlap.csv   (map on the site)
+    Q3  data/q3_reach_groups.csv                                   (table on the site)
+    Q3  data/q3_billboard_spotify_matches.csv                      (scatter and tree on the site)
 Every number quoted on the site is written to data/site_numbers.json.
 """
 import json
@@ -20,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 from common import (BILLBOARD_LAST_DEBUT_YEAR, BILLBOARD_SOURCE, BLUE, COUNTRIES, GREY,
-                    PROC, SPOTIFY_SOURCE, SUMMARY, VERMILION, VISUALS)
+                    PROC, SUMMARY, VERMILION, VISUALS)
 
 RNG = np.random.default_rng(421)           # fixed seed: same bootstrap result every run
 NUMBERS = {}                               # every number used in the site text
@@ -49,27 +52,6 @@ def finish(fig, title, subtitle, source, filename):
     fig.text(0.01, 0.01, source, ha="left", fontsize=8, color="#555555")
     fig.savefig(VISUALS / filename, dpi=180)
     plt.close(fig)
-    print(f"saved visuals/{filename}")
-
-
-def save_plotly_html(traces, layout, filename):
-    """Save an interactive Plotly figure as a stand-alone HTML page.
-
-    A Plotly figure is a list of traces plus a layout; plotly.js (loaded from
-    the Plotly CDN) draws it in the browser. index.html embeds the page in an iframe.
-    """
-    html = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{filename}</title>
-<script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
-<style>body{{margin:0;font-family:Arial,sans-serif}}#chart{{width:100%;height:100vh}}</style>
-</head><body><div id="chart"></div>
-<script>
-Plotly.newPlot("chart", {json.dumps(traces)}, {json.dumps(layout)},
-               {{"responsive": true, "displaylogo": false,
-                 "modeBarButtonsToRemove": ["select2d", "lasso2d", "toImage"]}});
-</script></body></html>
-"""
-    (VISUALS / filename).write_text(html, encoding="utf-8")
     print(f"saved visuals/{filename}")
 
 
@@ -129,12 +111,16 @@ def fig2_distribution(songs):
     fig, ax = plt.subplots(figsize=(10, 5.2))
     fig.subplots_adjust(top=0.85, bottom=0.16, left=0.07, right=0.97)
     bins = np.arange(0.5, 53.5, 1)                   # one bar per week, 1-52
+    table = pd.DataFrame({"weeks": np.arange(1, 53)})  # the same counts, saved for the site chart
     for era, colour in ERA_COLOURS.items():
         weeks = songs.loc[songs["era"] == era, "total_weeks"]
-        share = np.histogram(weeks.clip(upper=52), bins=bins)[0] / len(weeks) * 100
+        counts = np.histogram(weeks.clip(upper=52), bins=bins)[0]
+        share = counts / len(weeks) * 100
         ax.step(np.arange(1, 53), share, where="mid", color=colour, linewidth=2,
                 label=f"{era} debuts (n = {len(weeks):,})")
         key = era.replace("-", "_")
+        table[f"songs_{key}"] = counts
+        table[f"share_pct_{key}"] = share.round(2)
         NUMBERS[f"q1_n_{key}"] = len(weeks)
         NUMBERS[f"q1_pct_le2_{key}"] = round((weeks <= 2).mean() * 100, 1)
         NUMBERS[f"q1_pct_1wk_{key}"] = round((weeks == 1).mean() * 100, 1)
@@ -147,6 +133,7 @@ def fig2_distribution(songs):
     ax.annotate("Week 20: Billboard's recurrent rule removes songs\nafter 20 weeks once they fall below No. 50",
                 xy=(20, NUMBERS["q1_pct_20wk_1990_2004"]), xytext=(24, 20), fontsize=9,
                 arrowprops=dict(arrowstyle="-", color="#444444"))
+    table.to_csv(SUMMARY / "q1_lifespan_distribution.csv", index=False)
     ax.set_xlim(0, 53)
     ax.set_ylim(0, 35)
     ax.set_xlabel("Weeks on the Hot 100 per song (songs over 52 weeks shown at 52)")
@@ -174,25 +161,44 @@ def fig3_tiers(songs):
     NUMBERS["q1_album_drop_median"] = float(recent.loc[recent["album_drop"], "total_weeks"].median())
     NUMBERS["q1_single_release_median"] = float(recent.loc[~recent["album_drop"], "total_weeks"].median())
 
+    draw_fig3(table)
+
+
+def draw_fig3(table):
+    """Dot-and-arrow chart: for each peak tier, an arrow from the 1990-2004 median to the
+    2015-2020 median. The arrows point in opposite directions: the chart polarized."""
+    tiers = ["51-100", "11-50", "Top 10"]                        # bottom to top
+    labels = ["Peaked at\nNo. 51-100", "Peaked at\nNo. 11-50", "Peaked in\nthe Top 10"]
+    old = table[table["era"] == "1990-2004"].set_index("peak_tier").loc[tiers]
+    new = table[table["era"] == "2015-2020"].set_index("peak_tier").loc[tiers]
+    y = np.arange(len(tiers))
     fig, ax = plt.subplots(figsize=(10, 5.2))
-    fig.subplots_adjust(top=0.85, bottom=0.16, left=0.07, right=0.97)
-    width = 0.36
-    for i, (era, colour) in enumerate(ERA_COLOURS.items()):
-        part = table[table["era"] == era]
-        x = np.arange(len(tiers)) + (i - 0.5) * width
+    fig.subplots_adjust(top=0.80, bottom=0.16, left=0.13, right=0.97)
+    ax.axvspan(-0.5, 3.5, color="#F2F2F2", zorder=0)            # the two poles
+    ax.axvspan(25.5, 32, color="#F2F2F2", zorder=0)
+    ax.text(1.5, 2.55, "Gone in a week", ha="center", fontsize=9, color="#444444")
+    ax.text(28.75, 2.55, "Here for half a year", ha="center", fontsize=9, color="#444444")
+    for part, colour, name, face in [(old, BLUE, "1990-2004 debuts", "white"),
+                                     (new, VERMILION, "2015-2020 debuts", VERMILION)]:
         err = [part["median_weeks"] - part["ci_low"], part["ci_high"] - part["median_weeks"]]
-        ax.bar(x, part["median_weeks"], width=width - 0.03, color=colour, label=f"{era} debuts")
-        ax.errorbar(x, part["median_weeks"], yerr=err, fmt="none", ecolor="#333333",
-                    elinewidth=1, capsize=3)
-        for xi, (_, r) in zip(x, part.iterrows()):
-            ax.text(xi, r["ci_high"] + 0.6, f"{r['median_weeks']:.0f} wk", ha="center", fontsize=9)
-    ax.set_xticks(np.arange(len(tiers)),
-                  ["Peaked in the Top 10", "Peaked at No. 11-50", "Peaked at No. 51-100"])
-    ax.set_ylim(0, 32)
-    ax.set_ylabel("Median weeks on the chart")
-    ax.legend(loc="upper right", frameon=False, fontsize=9)
-    finish(fig, "Streaming split the chart: top hits last longer, lower-chart songs last one week",
-           "Median weeks on chart by highest position reached; error bars = 95% bootstrap CI",
+        ax.errorbar(part["median_weeks"], y, xerr=err, fmt="o", color=colour, markersize=11,
+                    markerfacecolor=face, markeredgewidth=2.2, elinewidth=1.2, capsize=4,
+                    label=name, zorder=3)
+    for yi, a, b in zip(y, old["median_weeks"], new["median_weeks"]):
+        ax.annotate("", xy=(b, yi), xytext=(a, yi), zorder=2,
+                    arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.4, shrinkA=9, shrinkB=9))
+        ax.text(b, yi + 0.2, f"{b:.0f} wk ({b - a:+.0f})", ha="center", fontsize=9, fontweight="bold")
+        ax.text(a, yi - 0.3, f"{a:.0f} wk", ha="center", fontsize=8.5, color="#555555")
+    ax.set_yticks(y, labels)
+    ax.set_ylim(-0.6, 2.8)
+    ax.set_xlim(-0.5, 32)
+    ax.set_xticks(range(0, 33, 4))
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Median weeks on the Hot 100")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, 1.13), ncol=2, frameon=False, fontsize=9)
+    finish(fig, "Streaming pulled the chart apart: top hits stay longer, the rest vanish",
+           "Median weeks on chart by highest position reached; arrows show the change; "
+           "error bars = 95% bootstrap CI",
            BILLBOARD_SOURCE, "fig3_tier_comparison.png")
 
 
@@ -269,52 +275,11 @@ def q2_table():
     return table
 
 
-# label positions (lat, lon) for the countries annotated on the map
-MAP_LABELS = {"TR": (39, 35), "NG": (9, 8), "JP": (37, 139), "IN": (22, 79),
-              "BR": (-10, -52), "US": (39, -98), "GB": (56, -22)}
-
-
-def fig4_map(table):
-    hover = [f"<b>{r.name}</b><br>Overlap with Global Top 50: {r.overlap_pct:.1f}%"
-             f"<br>Songs shared with Global, per week: {r.shared_songs:.1f} of 50"
-             f"<br>Most similar country: {COUNTRIES[r.closest_country][1]} ({r.closest_overlap_pct:.0f}%)"
-             f"<br>Songs charting only here: {r.local_only_pct:.0f}%"
-             for r in table.itertuples()]
-    choropleth = {"type": "choropleth", "locationmode": "ISO-3", "locations": list(table["iso3"]),
-                  "z": [round(v, 2) for v in table["overlap_pct"]], "text": hover,
-                  "hovertemplate": "%{text}<extra></extra>",
-                  # one hue, light = little overlap, dark = a lot (ColorBrewer Blues)
-                  "colorscale": [[0, "#eaf2fb"], [0.25, "#c6dbef"], [0.5, "#6baed6"],
-                                 [0.75, "#2171b5"], [1, "#08306b"]],
-                  "zmin": 0, "zmax": 45, "marker": {"line": {"color": "white", "width": 0.5}},
-                  "colorbar": {"title": {"text": "Overlap with<br>Global Top 50"},
-                               "ticksuffix": "%", "len": 0.7}}
-    labels = {"type": "scattergeo", "mode": "text", "hoverinfo": "skip", "showlegend": False,
-              "lat": [MAP_LABELS[c][0] for c in MAP_LABELS],
-              "lon": [MAP_LABELS[c][1] for c in MAP_LABELS],
-              "text": [f"<b>{COUNTRIES[c][1]} {table.loc[c, 'overlap_pct']:.1f}%</b>" for c in MAP_LABELS],
-              "textfont": {"size": 11, "color": "#111111",
-                           "shadow": "1px 1px 2px white, -1px -1px 2px white"}}
-    layout = {"title": {"text": "<b>English-speaking markets mirror the Global chart;<br>"
-                                "Türkiye, Nigeria and India barely share a song with it</b><br>"
-                                "<span style='font-size:12px'>Average weekly Jaccard overlap between "
-                                "each country's Spotify Top 50 and the Global Top 50. Hover a country "
-                                "for details; scroll to zoom.</span>",
-                        "x": 0.01, "font": {"size": 15}},
-              "geo": {"projection": {"type": "natural earth"}, "showframe": False,
-                      "showcoastlines": False, "showland": True, "landcolor": "#CFCFCF",
-                      "showcountries": True, "countrycolor": "white"},
-              "margin": {"l": 10, "r": 10, "t": 100, "b": 40},
-              "annotations": [{"text": SPOTIFY_SOURCE + " Grey: not among the 72 national charts.",
-                               "x": 0, "y": -0.04, "xref": "paper", "yref": "paper",
-                               "showarrow": False, "font": {"size": 10, "color": "#555555"}}]}
-    save_plotly_html([choropleth, labels], layout, "fig4_overlap_map.html")
-
-
 # --------------------------------------------------------------------------
 # Q3  How does multi-country presence shape success and longevity?
 # --------------------------------------------------------------------------
-def fig5_reach(tracks):
+def q3_reach(tracks):
+    """Q3 numbers: early reach (first 14 days) against days on chart (first 180 days)."""
     usable = tracks[~(tracks["left_censored"] | tracks["right_censored"])].copy()
     groups = ["1", "2", "3-5", "6-10", "11-20", "21+"]
     usable["reach_group"] = pd.cut(usable["early_countries"], [0, 1, 2, 5, 10, 20, 80], labels=groups)
@@ -338,39 +303,9 @@ def fig5_reach(tracks):
     one = usable[usable["early_countries"] == 1]
     NUMBERS["q3_pct_top10_1"] = round((one["best_rank"] <= 10).mean() * 100, 1)
 
-    fig, ax = plt.subplots(figsize=(10, 5.2))
-    fig.subplots_adjust(top=0.85, bottom=0.16, left=0.08, right=0.97)
-    jitter = np.exp(RNG.uniform(-0.12, 0.12, len(usable)))   # spread the integer columns a little
-    ax.scatter(usable["early_countries"] * jitter, usable["days_180"], s=6, color=GREY,
-               alpha=0.15, linewidths=0, label="One track")
-    err = [table["median_days"] - table["ci_low"], table["ci_high"] - table["median_days"]]
-    ax.errorbar(table["median_countries"], table["median_days"], yerr=err, color=BLUE,
-                linewidth=2, marker="o", markersize=6, capsize=3,
-                label="Median per reach group (95% CI)")
-    ax.annotate(f"1 country: median {NUMBERS['q3_median_days_1']:.0f} days",
-                xy=(1, NUMBERS["q3_median_days_1"]), xytext=(1.25, 2.2), fontsize=9,
-                arrowprops=dict(arrowstyle="-", color="#444444"))
-    ax.annotate(f"21+ countries: median {NUMBERS['q3_median_days_21plus']:.0f} days",
-                xy=(table.iloc[-1]["median_countries"], NUMBERS["q3_median_days_21plus"]),
-                xytext=(9, 3.2), fontsize=9, arrowprops=dict(arrowstyle="-", color="#444444"))
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xticks([1, 2, 3, 5, 10, 20, 40, 70], ["1", "2", "3", "5", "10", "20", "40", "70"])
-    ax.set_yticks([1, 2, 5, 10, 20, 50, 100, 180], ["1", "2", "5", "10", "20", "50", "100", "180"])
-    ax.minorticks_off()
-    ax.set_xlabel("National charts entered in the first 14 days (log scale)")
-    ax.set_ylabel("Days on any national chart in the\nfirst 180 days (log scale)")
-    legend = ax.legend(loc="lower right", frameon=False, fontsize=9)
-    legend.legend_handles[0].set_alpha(0.6)              # make the faint dot visible in the legend
-    finish(fig, f"Songs that cross borders early last longer: {NUMBERS['q3_median_days_1']:.0f} days "
-                f"for local songs, {NUMBERS['q3_median_days_21plus']:.0f} for 21+ countries",
-           f"{len(usable):,} Spotify tracks first seen {first_seen.min():%Y-%m-%d} to "
-           f"{first_seen.max():%Y-%m-%d}, each followed "
-           f"for 180 days; points jittered horizontally",
-           SPOTIFY_SOURCE, "fig5_reach_vs_longevity.png")
 
-
-def fig6_matches(songs):
+def q3_matches(songs):
+    """Q3 join: Billboard songs found again on national Spotify charts in 2023-25."""
     matches = pd.read_csv(PROC / "billboard_spotify_matches.csv")
     matches.to_csv(SUMMARY / "q3_billboard_spotify_matches.csv", index=False)
     unmatched = songs[~songs["song_key"].isin(matches["song_key"])]
@@ -384,43 +319,6 @@ def fig6_matches(songs):
     NUMBERS["q3_matches_40plus"] = len(wide)
     NUMBERS["q3_matches_40plus_holiday"] = int(wide["holiday"].sum())
 
-    traces = []
-    for is_holiday, colour, name in [(False, BLUE, "Other songs"), (True, VERMILION, "Christmas songs")]:
-        part = matches[matches["holiday"] == is_holiday]
-        jitter = np.exp(RNG.uniform(-0.05, 0.05, len(part)))   # separate identical points
-        traces.append({
-            "type": "scatter", "mode": "markers", "name": f"{name} ({len(part)})",
-            "x": [round(v, 3) for v in part["total_weeks"] * jitter],
-            "y": [round(v, 3) for v in part["spotify_countries"] * np.exp(RNG.uniform(-0.05, 0.05, len(part)))],
-            "marker": {"color": colour, "size": 9, "opacity": 0.75,
-                       "line": {"color": "white", "width": 1}},
-            "customdata": part[["song", "artist", "debut_year", "peak", "total_weeks",
-                                "spotify_countries"]].values.tolist(),
-            "hovertemplate": ("<b>%{customdata[0]}</b><br>%{customdata[1]}<br>"
-                              "First Hot 100 entry: %{customdata[2]} (peak No. %{customdata[3]})<br>"
-                              "Weeks on Hot 100: %{customdata[4]}<br>"
-                              "Spotify national charts 2023-25: %{customdata[5]}<extra></extra>")})
-    layout = {"title": {"text": "<b>Past Billboard success says little about global reach today:<br>"
-                                f"{NUMBERS['q3_matches_40plus_holiday']} of the {NUMBERS['q3_matches_40plus']} "
-                                "old songs on 40+ national charts are Christmas songs</b><br>"
-                                f"<span style='font-size:12px'>{len(matches)} Hot 100 songs (debut 1958-2020) "
-                                "found again on national Spotify charts in 2023-25.<br>Hover a dot to see the "
-                                "song; click the legend to hide a group.</span>",
-                        "x": 0.01, "font": {"size": 15}},
-              "xaxis": {"title": {"text": "Weeks on the Billboard Hot 100 (log scale)"}, "type": "log",
-                        "tickvals": [1, 2, 5, 10, 20, 50, 100], "gridcolor": "#E6E6E6"},
-              "yaxis": {"title": {"text": "Spotify national charts, 2023-25 (log)"},
-                        "type": "log", "tickvals": [1, 2, 5, 10, 20, 40, 70], "gridcolor": "#E6E6E6"},
-              "legend": {"orientation": "h", "y": -0.2, "x": 0, "xanchor": "left", "yanchor": "top"},
-              "plot_bgcolor": "white", "hovermode": "closest",
-              "margin": {"l": 70, "r": 20, "t": 150, "b": 130},
-              "annotations": [{"text": "Source: Billboard Hot 100 (Kaggle, dhruvildave) joined with Top Spotify "
-                                       "Songs in 73 Countries (Kaggle, asaniczka)<br>on normalised title + lead "
-                                       "artist. Points slightly jittered.",
-                               "x": 0, "y": -0.3, "yanchor": "top", "align": "left", "xref": "paper", "yref": "paper", "xanchor": "left",
-                               "showarrow": False, "font": {"size": 10, "color": "#555555"}}]}
-    save_plotly_html(traces, layout, "fig6_matched_songs.html")
-
 
 def main():
     VISUALS.mkdir(exist_ok=True)
@@ -428,9 +326,9 @@ def main():
     fig1_trend(songs)
     fig2_distribution(songs)
     fig3_tiers(songs)
-    fig4_map(q2_table())
-    fig5_reach(pd.read_csv(PROC / "spotify_tracks.csv"))
-    fig6_matches(songs)
+    q2_table()
+    q3_reach(pd.read_csv(PROC / "spotify_tracks.csv"))
+    q3_matches(songs)
     with open(SUMMARY / "site_numbers.json", "w", encoding="utf-8") as f:
         json.dump(NUMBERS, f, indent=2, ensure_ascii=False)
     print("saved data/site_numbers.json")
