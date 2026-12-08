@@ -20,10 +20,10 @@ Popular music now circulates on streaming platforms that make almost every song 
 - `scripts/preprocess.py`: Cleans both sources, reshapes them (song-level Billboard table, weekly country charts, track-level Spotify table) and joins them at song level.
 - `scripts/eda.ipynb`: Exploratory analysis: first contact, one variable at a time, relationships.
 - `scripts/figures.py`: Computes every number on the site, writes the summary tables in `data/` and the static PNG versions of the three Billboard figures.
-- `scripts/site_charts.py`: Turns the summary tables in `data/` into the interactive, site-themed charts (`visuals/site_charts.js`); needs no raw data.
-- `visuals/`: `site_charts.js` (the six interactive charts on the site: trend, distribution, comparison, choropleth map, scatter plot and the 40+ countries "tree", plus a small monthly line), static PNGs of Figures 1-3, and `topojson/world_110m.json` (country outlines for the map, from plotly.js).
+- `scripts/site_charts.py`: Turns the summary tables in `data/` into the interactive, site-themed charts (`visuals/site_charts.js`, plus each chart as a standalone HTML file in `visuals/`); needs no raw data.
+- `visuals/`: `site_charts.js` (the six interactive charts on the site: trend, distribution, comparison, choropleth map, scatter plot and the 40+ countries "tree", plus a small monthly line), the same charts as standalone HTML files (`fig1_lifespan_trend.html` to `fig6_christmas_tree.html`, `q2_monthly_overlap.html`), static PNGs of Figures 1-3, and `topojson/world_110m.json` (country outlines for the map, from plotly.js).
 - `index.html`: The project website on GitHub Pages (styles and scripts are inside the file). The spinning record at the top right is the menu: each ring is one section, and the tonearm follows the reading position.
-- `assets/fonts/`: The two typefaces used on the site (Archivo and Figtree, SIL Open Font License), self-hosted.
+- `css/fonts/`: The two typefaces used on the site (Archivo and Figtree, SIL Open Font License), self-hosted.
 - `PROPOSAL.md`, `AI_USAGE.md`: Our project proposal and our AI usage declaration.
 - `requirements.txt`: Python libraries imported by the scripts and the notebook.
 - `.github/`: The automatic repository structure and script-compilation check (`structure-check.yml`).
@@ -42,10 +42,9 @@ python scripts/site_charts.py
 
 ## Key findings
 
-- The median Hot 100 lifespan rose from 7 weeks (1960s) to 20 weeks (2001) and fell to 2 weeks (2020 debuts); 43% of 2015–2020 debuts spent two weeks or less on the chart, against 3% in 1990–2004.
-- The fall is a split, not a collapse: Top-10 songs lasted longer in 2015–2020 (28 weeks, up from 23), while songs peaking at No. 51–100 fell from 9 weeks to 1; 34% of 2015–2020 debuts came in album drops.
-- There is no single global taste: English-speaking markets share about 40% of their chart with the Global Top 50, Türkiye and Nigeria 0.4%; similarity follows language blocs (Honduras–El Salvador 69%, Canada–US 63%).
-- Reach is concentrated: 82% of Spotify tracks start in one country (median 6 days on chart); tracks in more than 20 countries within two weeks last a median of 40 days. Among old Billboard hits charting again on Spotify, global reach is mostly seasonal: 10 of the 16 on 40+ national charts are Christmas songs.
+- Streaming polarized the Hot 100 rather than making hits disposable: in 2015–2020, Top-10 songs lasted a median of 28 weeks (up from 23 in 1990–2004), while songs peaking at No. 51–100 lasted one week (down from 9).
+- There is no single global taste: Canada and the UK share 41% of their Spotify chart with the Global Top 50, Türkiye and Nigeria 0.4%, and the most similar charts are neighbours that share a language (Honduras and El Salvador, 69%).
+- Global reach is rare and concentrated: 82% of Spotify tracks start in one country and last a median of 6 days, while the tracks that reach more than 20 countries within two weeks last 40 days.
 
 ## Hosting
 

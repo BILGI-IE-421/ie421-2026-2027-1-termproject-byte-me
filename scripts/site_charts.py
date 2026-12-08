@@ -428,6 +428,30 @@ def main():
           f"window.BYTEME_FIGS = {json.dumps(figs, ensure_ascii=False, separators=(',', ':'))};\n")
     (VISUALS / "site_charts.js").write_text(js, encoding="utf-8")
     print(f"saved visuals/site_charts.js ({len(js) / 1024:.0f} KB, {len(figs)} charts)")
+    # The same charts as standalone HTML files in visuals/, so every figure on the site also
+    # exists as its own interactive HTML file (open one in a browser; needs internet for plotly.js).
+    for key, name in HTML_FILES.items():
+        page = HTML_PAGE.format(title=name.replace("_", " ")[:-5],
+                                fig=json.dumps(figs[key], ensure_ascii=False, separators=(",", ":")))
+        (VISUALS / name).write_text(page, encoding="utf-8")
+    print(f"saved {len(HTML_FILES)} standalone HTML charts in visuals/")
+
+
+HTML_FILES = {"fig1": "fig1_lifespan_trend.html", "fig2": "fig2_lifespan_distribution.html",
+              "fig3": "fig3_tier_comparison.html", "fig4": "fig4_overlap_map.html",
+              "spark": "q2_monthly_overlap.html", "fig5": "fig5_old_hits_scatter.html",
+              "fig6": "fig6_christmas_tree.html"}
+HTML_PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · byte-me</title>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@4.1.1/plotly.min.js"></script>
+<style>body {{ margin: 0; padding: 24px; background: #121212; }}</style></head>
+<body><div id="chart"></div>
+<script>
+var fig = {fig};
+Plotly.newPlot("chart", fig.data, fig.layout, {{responsive: true, displaylogo: false, topojsonURL: "topojson/"}});
+</script></body></html>
+"""
 
 
 if __name__ == "__main__":

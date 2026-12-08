@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#121212">
 <title>Disposable Hits, Global Sounds: Hit Songs in the Streaming Era · Team byte-me</title>
 <meta name="description" content="Did streaming make hits disposable and the world's taste the same? A data story from 63 years of the Billboard Hot 100 and 20 months of Spotify charts in 72 countries.">
-<link rel="preload" href="assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/fonts/figtree-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="css/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="css/fonts/figtree-var.woff" as="font" type="font/woff" crossorigin>
 <style>
 /* ===================================================================
-   Fonts (self-hosted, SIL Open Font License: see assets/fonts/)
+   Fonts (self-hosted, SIL Open Font License: see css/fonts/)
    =================================================================== */
-@font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-var.woff") format("woff");
+@font-face { font-family: "Archivo"; src: url("css/fonts/archivo-var.woff") format("woff");
   font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-var.woff") format("woff");
+@font-face { font-family: "Figtree"; src: url("css/fonts/figtree-var.woff") format("woff");
   font-weight: 300 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-italic-var.woff") format("woff");
+@font-face { font-family: "Figtree"; src: url("css/fonts/figtree-italic-var.woff") format("woff");
   font-weight: 300 900; font-style: italic; font-display: swap; }
 
 /* ===================================================================
@@ -680,7 +680,7 @@ section { position: relative; }
       <div class="fig-head"><span class="fig-no">Figure 1</span><h3>The typical song stayed longest in 2001, then its stay shrank to two weeks</h3></div>
       <p class="fig-sub">Median weeks on the chart for the songs that debuted in each year. The pale band is the 95% bootstrap interval of the median. Hover the line to read any year.</p>
       <div class="chart" data-fig="fig1" role="img" aria-label="Line chart: the median weeks on the Hot 100 rise from about 7 in the 1960s to 20 for 2001 debuts, then fall to 2 for 2020 debuts."></div>
-      <figcaption>Trend over time. Source: Billboard Hot 100 weekly charts, 1958–2021 (Kaggle, dhruvildave). Data behind the chart: <a href="data/q1_annual_median.csv">q1_annual_median.csv</a>.</figcaption>
+      <figcaption>Trend over time. Source: Billboard Hot 100 weekly charts, 1958–2021 (Kaggle, dhruvildave). Data behind the chart: <a href="data/q1_annual_median.csv">q1_annual_median.csv</a>. Chart as a standalone HTML file: <a href="visuals/fig1_lifespan_trend.html">fig1_lifespan_trend.html</a>.</figcaption>
     </figure>
 
     <p>For forty years the line climbs. A typical 1960s hit stayed 7 weeks; a typical 2001 debut stayed 20. Then the floor falls away, down to 2 weeks for the songs that debuted in 2020.</p>
@@ -691,7 +691,7 @@ section { position: relative; }
       <div class="fig-head"><span class="fig-no">Figure 2</span><h3>In the streaming era, two in five new songs were gone within two weeks</h3></div>
       <p class="fig-sub">How long the songs of two eras stayed on the chart. Each line shows the share of an era's debuts that lasted 1, 2, 3 … weeks. Click an era in the legend to hide it.</p>
       <div class="chart" data-fig="fig2" role="img" aria-label="Step chart comparing 1990-2004 and 2015-2020 debuts: in 2015-2020, 32% of songs lasted one week; in 1990-2004 almost none did, and 23% stopped at week 20."></div>
-      <figcaption>Distribution. Source: Billboard Hot 100 weekly charts (Kaggle, dhruvildave). Data: <a href="data/q1_lifespan_distribution.csv">q1_lifespan_distribution.csv</a>.</figcaption>
+      <figcaption>Distribution. Source: Billboard Hot 100 weekly charts (Kaggle, dhruvildave). Data: <a href="data/q1_lifespan_distribution.csv">q1_lifespan_distribution.csv</a>. Chart as a standalone HTML file: <a href="visuals/fig2_lifespan_distribution.html">fig2_lifespan_distribution.html</a>.</figcaption>
     </figure>
 
     <p>Line up the songs that debuted in 1990–2004 against those of 2015–2020. Back then, almost no song left after a week or two: 3% of them did (n = 4,940). In 2015–2020, 43% did (n = 3,042), and one song in three lasted a single week. The tall spike at week 20 in the older era is the recurrent rule leaving its fingerprint.</p>
@@ -703,7 +703,7 @@ section { position: relative; }
       <p class="fig-sub">Median weeks on the chart, by the highest position a song reached. Hollow dots: songs that debuted in 1990–2004. Filled dots: 2015–2020. Arrows show the change; whiskers are 95% bootstrap intervals.</p>
       <div class="fig-tools"><button class="pill ghost" type="button" id="replay3">Replay the split</button></div>
       <div class="chart" data-fig="fig3" role="img" aria-label="Dot and arrow chart: Top-10 songs went from 23 to 28 weeks, songs peaking at No. 11-50 from 20 to 14 weeks, songs peaking at No. 51-100 from 9 weeks to 1."></div>
-      <figcaption>Comparison across groups. Source: Billboard Hot 100 weekly charts (Kaggle, dhruvildave). Data: <a href="data/q1_tier_medians.csv">q1_tier_medians.csv</a>.</figcaption>
+      <figcaption>Comparison across groups. Source: Billboard Hot 100 weekly charts (Kaggle, dhruvildave). Data: <a href="data/q1_tier_medians.csv">q1_tier_medians.csv</a>. Chart as a standalone HTML file: <a href="visuals/fig3_tier_comparison.html">fig3_tier_comparison.html</a>.</figcaption>
     </figure>
 
     <p>Split the songs by how high they climbed, and the picture flips. Songs that reached the Top 10 now stay longer than before: 28 weeks, up from 23. Songs that peaked at No. 51–100 fell from 9 weeks to 1, and the middle sank too, from 20 weeks to 14. Instead of one shorter lifespan for everybody, the chart pulled apart into two poles.</p>
@@ -806,7 +806,7 @@ section { position: relative; }
         <button class="pill" type="button" data-view="local" aria-pressed="false">Songs that chart only here</button>
       </div>
       <div class="chart" data-fig="fig4" role="img" aria-label="World map of each country's average weekly overlap with the Spotify Global Top 50: about 40% in Canada, the UK, the US and Australia; under 1% in Türkiye, Nigeria, Egypt and India."></div>
-      <figcaption>Advanced figure: choropleth map (interactive). First view: average weekly Jaccard overlap between a country's Spotify Top 50 and the Global Top 50. Second view: share of the songs on a country's chart that reached no other national chart. Grey: not among the 72 national charts. Source: Top Spotify Songs in 73 Countries (Kaggle, asaniczka). Data: <a href="data/q2_country_overlap.csv">q2_country_overlap.csv</a>.</figcaption>
+      <figcaption>Advanced figure: choropleth map (interactive). First view: average weekly Jaccard overlap between a country's Spotify Top 50 and the Global Top 50. Second view: share of the songs on a country's chart that reached no other national chart. Grey: not among the 72 national charts. Source: Top Spotify Songs in 73 Countries (Kaggle, asaniczka). Data: <a href="data/q2_country_overlap.csv">q2_country_overlap.csv</a>. Chart as a standalone HTML file: <a href="visuals/fig4_overlap_map.html">fig4_overlap_map.html</a>.</figcaption>
     </figure>
 
     <p>Live in Canada or the United Kingdom, and 41% of your chart overlaps with the Global Top 50: about 29 of the 50 songs, every week. Live in Türkiye or Nigeria, and the overlap is 0.4%, less than one song a week. Switch the map to its second view and the same countries light up the other way: Türkiye, Nigeria, Japan and Brazil keep most of their charts to themselves.</p>
@@ -877,7 +877,7 @@ section { position: relative; }
           <b>Try</b><span>Click a group in the legend to hide it, double-click to see it alone. Hover a dot for the song.</span>
         </div>
         <div class="chart" data-fig="fig5" role="img" aria-label="Scatter plot of 431 old Hot 100 songs: weeks on the Hot 100 against the number of countries whose Spotify Top 50 they reached in 2023-25. There is no clear relationship; Christmas songs sit at the top."></div>
-        <figcaption>Relationship (interactive). Points are spread slightly so that songs with the same values do not hide each other. Source: Billboard Hot 100 (Kaggle, dhruvildave) joined with Top Spotify Songs in 73 Countries (Kaggle, asaniczka) on normalised title and lead artist. Data: <a href="data/q3_billboard_spotify_matches.csv">q3_billboard_spotify_matches.csv</a>.</figcaption>
+        <figcaption>Relationship (interactive). Points are spread slightly so that songs with the same values do not hide each other. Source: Billboard Hot 100 (Kaggle, dhruvildave) joined with Top Spotify Songs in 73 Countries (Kaggle, asaniczka) on normalised title and lead artist. Data: <a href="data/q3_billboard_spotify_matches.csv">q3_billboard_spotify_matches.csv</a>. Chart as a standalone HTML file: <a href="visuals/fig5_old_hits_scatter.html">fig5_old_hits_scatter.html</a>.</figcaption>
       </figure>
 
       <p>Mostly not. The typical matched song charts in only two countries now, and how long a song lasted on Billboard says almost nothing about how far it travels today (Spearman correlation 0.03). "Blinding Lights" spent 90 weeks on the Hot 100 and reached the charts of 15 countries; "All I Want For Christmas Is You" spent 43 and reached 63.</p>
@@ -887,7 +887,7 @@ section { position: relative; }
         <div class="fig-head"><span class="fig-no">Figure 6</span><h3>Ten of the sixteen old hits that went global again are Christmas songs</h3></div>
         <p class="fig-sub">The 16 old Hot 100 songs that reached the Spotify Top 50 in 40 or more countries in 2023–25. Each branch is one song, and its width is the number of countries. <span class="dot xr"></span>Green branches with peppermint ornaments are Christmas songs; <span class="dot o"></span>frosted branches are other songs. Hover a branch for details.</p>
         <div class="chart" data-fig="fig6" role="img" aria-label="Christmas-tree-shaped bar chart of the 16 old songs on 40 or more national Spotify charts, widest at the bottom: All I Want For Christmas Is You (63 countries), Style and Last Christmas (60), Jingle Bell Rock (57). Ten of the sixteen are Christmas songs."></div>
-        <figcaption>Comparison (interactive). Source and data as in Figure 5; the Christmas flag comes from keywords in the song title.</figcaption>
+        <figcaption>Comparison (interactive). Source and data as in Figure 5; the Christmas flag comes from keywords in the song title. Chart as a standalone HTML file: <a href="visuals/fig6_christmas_tree.html">fig6_christmas_tree.html</a>.</figcaption>
       </figure>
 
       <p>Of the 16 old songs on 40 or more national charts, 10 are Christmas songs, led by Mariah Carey's "All I Want For Christmas Is You" in 63 countries. Five of the other six are Taylor Swift songs, four of them from <em>1989</em>, an album she re-recorded and re-released in October 2023. Our title match counts a re-recording as the old hit (see the liner notes), so for these four songs the version that travels today may well be the 2023 one.</p>
