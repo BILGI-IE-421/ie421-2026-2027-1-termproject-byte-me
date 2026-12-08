@@ -35,9 +35,12 @@ MUTED = "#a9a9a6"        # secondary text
 GRID = "#2a2a2a"         # hairline grid
 OLD = "#8b7cf6"          # 1990-2004 debuts (radio and CD era)
 NEW = "#1db954"          # 2015-2020 debuts (streaming era)
-XMAS = "#ff5c5c"         # Christmas songs (Q3)
+XMAS = "#de8f05"         # Christmas songs (Q3): orange of seaborn's "colorblind" palette,
+                         # drawn as peppermint candies by the page (CSS pattern #mint)
 OTHER = "#9fb4c9"        # other songs (Q3)
 PINE = "#1e7a45"         # Christmas branches on the tree
+CANDY = "#d62828"        # red-and-white peppermint ornaments on the Christmas branches (decoration only:
+                         # the branch colour, PINE vs FROST, is what tells Christmas songs apart)
 FROST = "#c3d0de"        # other branches on the tree
 SURFACE = "#121212"      # page background, used for marker rings
 
@@ -259,8 +262,8 @@ def fig4_map():
                                [0.7, "#1ed760"], [1, "#b8f7cd"]],
                    colorbar=colorbar("Overlap with the Global Top 50", "%"))
     local = dict(common, z=t["local_only_pct"].round(2).tolist(), zmin=0, zmax=100, visible=False,
-                 colorscale=[[0, "#3b2410"], [0.25, "#7a3f12"], [0.5, "#c2611a"],
-                             [0.75, "#f59342"], [1, "#ffd3a8"]],
+                 colorscale=[[0, "#241a45"], [0.25, "#3f2f86"], [0.5, "#6a55d0"],
+                             [0.75, "#a191f7"], [1, "#e4dcff"]],          # one hue (purple), dark to light
                  colorbar=colorbar("Songs that chart only here", "%"))
 
     def labels(column, digits, visible):
@@ -287,18 +290,18 @@ def spark_monthly():
     m = pd.read_csv(SUMMARY / "q2_monthly_overlap.csv")
     first, last = m["overlap_pct"].iloc[:3].mean(), m["overlap_pct"].iloc[-3:].mean()
     line = {"type": "scatter", "mode": "lines+markers", "x": m["week"].tolist(),
-            "y": m["overlap_pct"].tolist(), "line": {"color": NEW, "width": 2},
-            "marker": {"size": 5, "color": NEW},
+            "y": m["overlap_pct"].tolist(), "line": {"color": NEW, "width": 3},
+            "marker": {"size": 8, "color": NEW},
             "hovertemplate": "%{x}: %{y:.1f}% average overlap<extra></extra>"}
     shades = [{"type": "rect", "xref": "x", "yref": "paper", "x0": x0, "x1": x1, "y0": 0, "y1": 1,
                "fillcolor": "#ffffff", "opacity": 0.06, "line": {"width": 0}, "layer": "below"}
               for x0, x1 in [(-0.5, 2.5), (len(m) - 3.5, len(m) - 0.5)]]
     notes = [{"x": 1, "y": 1, "yref": "paper", "yanchor": "bottom", "showarrow": False,
-              "text": f"first 3 months: {first:.1f}%", "font": {"size": 12, "color": INK}},
+              "text": f"first 3 months: {first:.1f}%", "font": {"size": 14, "color": INK}},
              {"x": len(m) - 2, "y": 1, "yref": "paper", "yanchor": "bottom", "showarrow": False,
-              "text": f"last 3 months: {last:.1f}%", "font": {"size": 12, "color": INK}}]
+              "text": f"last 3 months: {last:.1f}%", "font": {"size": 14, "color": INK}}]
     layout = base_layout(
-        190, {"l": 40, "r": 10, "t": 26, "b": 30},
+        340, {"l": 48, "r": 12, "t": 32, "b": 36},   # tall enough to read on a projector
         xaxis=axis(None, type="category", tickvals=[m["week"].iloc[i] for i in (0, 6, 12, 18)],
                    showgrid=False),
         yaxis=axis(None, range=[8, 20], ticksuffix="%", dtick=4),
@@ -319,22 +322,23 @@ SONG_COLS = ["song", "artist", "debut_year", "peak", "total_weeks", "spotify_cou
 def fig5_scatter():
     m = pd.read_csv(SUMMARY / "q3_billboard_spotify_matches.csv")
     traces = []
-    for is_xmas, colour, name, size in [(False, OTHER, "Other songs", 8), (True, XMAS, "Christmas songs", 10)]:
+    for is_xmas, colour, name, size in [(False, OTHER, "Other songs", 8), (True, XMAS, "Christmas songs", 15)]:
         part = m[m["holiday"] == is_xmas]
         # Many songs share the same whole-number values, so the points are spread
         # by up to 5% (multiplied, because both axes use a log scale).
         x = (part["total_weeks"] * np.exp(RNG.uniform(-0.05, 0.05, len(part)))).round(3).tolist()
         y = (part["spotify_countries"] * np.exp(RNG.uniform(-0.05, 0.05, len(part)))).round(3).tolist()
         group = "xmas" if is_xmas else "other"
-        if is_xmas:   # a soft halo under each Christmas dot: fairy lights on a winter night
+        if is_xmas:   # a soft glow under each Christmas dot: fairy lights on a winter night
             traces.append({"type": "scatter", "mode": "markers", "x": x, "y": y, "legendgroup": group,
                            "showlegend": False, "hoverinfo": "skip",
-                           "marker": {"size": 26, "color": "rgba(255,92,92,0.16)", "line": {"width": 0}}})
+                           "marker": {"size": 30, "color": "rgba(222,143,5,0.20)", "line": {"width": 0}}})
         traces.append({
             "type": "scatter", "mode": "markers", "name": f"{name} ({len(part)})", "legendgroup": group,
+            "uid": "mint" if is_xmas else "other",      # the page paints "mint" points as peppermints
             "x": x, "y": y, "customdata": part[SONG_COLS].values.tolist(), "hovertemplate": HOVER_SONG,
-            "marker": {"size": size, "color": colour, "opacity": 0.95 if is_xmas else 0.6,
-                       "line": {"color": "#0b1322", "width": 1.5}}})
+            "marker": {"size": size, "color": colour, "opacity": 1 if is_xmas else 0.6,
+                       "line": {"color": XMAS if is_xmas else "#0b1322", "width": 1.5}}})
     log = math.log10
     wide = m[m["spotify_countries"] >= 40]
     # Note: on a log axis, plotly.js 4 places shapes in data units but annotations in log10 units.
@@ -374,8 +378,9 @@ def fig6_tree():
             .reset_index(drop=True))
     wide["row"] = range(len(wide))              # row 0 = widest branch, at the bottom
     traces = []
-    for is_xmas, colour, text_colour, name, bulb in [(True, PINE, "#ffffff", "Christmas songs", XMAS),
+    for is_xmas, colour, text_colour, name, bulb in [(True, PINE, "#ffffff", "Christmas songs", CANDY),
                                                      (False, FROST, "#0d1626", "Other songs", OTHER)]:
+        # (Christmas ornaments are drawn as red-and-white peppermints by the page, pattern #mint-red)
         part = wide[wide["holiday"] == is_xmas]
         group = "xmas" if is_xmas else "other"
         # A branch is a bar centred on zero: its full width is the number of countries.
@@ -389,10 +394,12 @@ def fig6_tree():
             "textfont": {"color": text_colour, "size": 12.5, "family": FONT},
             "customdata": part[SONG_COLS].values.tolist(), "hovertemplate": HOVER_SONG})
         half = (part["spotify_countries"] / 2).tolist()
-        traces.append({   # a bulb at both tips of every branch
+        traces.append({   # an ornament at both tips of every branch
             "type": "scatter", "mode": "markers", "legendgroup": group, "showlegend": False,
+            "uid": "mint-red" if is_xmas else "bulb",
             "x": [-h for h in half] + half, "y": part["row"].tolist() * 2, "hoverinfo": "skip",
-            "marker": {"size": 11, "color": bulb, "line": {"color": "#0b1322", "width": 1.5}}})
+            "marker": {"size": 15 if is_xmas else 11, "color": bulb,
+                       "line": {"color": CANDY if is_xmas else "#0b1322", "width": 1.5}}})
     top = len(wide)
     traces.append({"type": "scatter", "mode": "markers", "x": [0], "y": [top - 0.15],
                    "hoverinfo": "skip", "showlegend": False,

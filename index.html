@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#121212">
-<title>Disposable Hits, Global Sounds: Music Under Platform Capitalism · Team byte-me</title>
+<title>Disposable Hits, Global Sounds: Hit Songs in the Streaming Era · Team byte-me</title>
 <meta name="description" content="Did streaming make hits disposable and the world's taste the same? A data story from 63 years of the Billboard Hot 100 and 20 months of Spotify charts in 72 countries.">
 <link rel="preload" href="assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-var.woff" as="font" type="font/woff" crossorigin>
@@ -34,7 +34,7 @@
   --green: #1db954;
   --green-hi: #1ed760;
   --violet: #8b7cf6;      /* 1990-2004 debuts in every chart */
-  --xmas: #ff5c5c;
+  --xmas: #de8f05;        /* Christmas songs: orange of seaborn's "colorblind" palette */
   --night: #0b1322;
   --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
@@ -137,7 +137,9 @@ h1 { font-size: clamp(3.4rem, 8.4vw, 7.4rem); font-weight: 850; font-stretch: 62
    Intro + tracklist
    =================================================================== */
 section { position: relative; }
-.intro { padding: 40px 0 30px; }
+.intro { padding: 72px 0 30px; }
+.kicker { font-size: 15px; font-weight: 700; color: var(--green-hi); margin: 0 0 12px; }
+.intro-title { font-size: clamp(2rem, 4.6vw, 3.3rem); margin: 0 0 22px; }
 .intro .lead { font-size: 21px; line-height: 1.6; color: var(--ink); }
 .tracklist { list-style: none; margin: 42px 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 860px; }
 .tracklist li { border-bottom: 1px solid var(--line); }
@@ -152,7 +154,7 @@ section { position: relative; }
 /* ===================================================================
    Sides
    =================================================================== */
-.side-head { padding: 120px 0 34px; }
+.side-head { padding: 120px 0 14px; }
 .side-a .side-head { background: linear-gradient(180deg, transparent 0%, rgba(92,72,190,.34) 22%, rgba(92,72,190,.10) 65%, transparent 100%); }
 .side-b .side-head { background: linear-gradient(180deg, transparent 0%, rgba(29,185,84,.24) 22%, rgba(29,185,84,.07) 65%, transparent 100%); }
 .side-tag { display: flex; align-items: center; gap: 14px; margin: 0 0 26px; }
@@ -161,7 +163,7 @@ section { position: relative; }
   box-shadow: 0 0 0 1px #333, inset 0 0 0 9px #161616, inset 0 0 0 10px #262626; }
 .side-tag strong { font-family: var(--display); font-size: 30px; font-stretch: 80%; font-weight: 800; display: block; line-height: 1; }
 .side-tag span { color: var(--muted); font-size: 15.5px; }
-.q-line { font-size: 17px; color: var(--muted); max-width: var(--measure); margin: -6px 0 28px; }
+.q-line { font-size: 17px; color: var(--muted); max-width: var(--measure); margin: -6px 0 20px; }
 .q-line b { color: var(--ink); }
 .side-body { padding-bottom: 40px; }
 
@@ -199,7 +201,10 @@ section { position: relative; }
 .pill.ghost { background: transparent; box-shadow: inset 0 0 0 1px #3a3a3a; color: var(--body); }
 
 /* Answer to each question */
-.answer { margin: 60px 0 20px; max-width: 900px; }
+.answer { margin: 64px 0 20px; max-width: 900px; position: relative; padding-top: 34px; }
+.answer::before { content: ""; position: absolute; top: 0; left: 0; width: 120px; height: 14px;
+  background: radial-gradient(circle at 7px 7px, var(--ink) 0 3px, transparent 3.5px),
+    linear-gradient(var(--line), var(--line)) 18px 6px / 102px 2px no-repeat; opacity: .8; }
 .answer .k { font-size: 15px; font-weight: 700; color: var(--green-hi); margin: 0 0 10px; }
 .answer p { font-family: var(--display); font-weight: 600; font-stretch: 92%; font-size: clamp(1.45rem, 2.8vw, 2.05rem);
   line-height: 1.22; color: var(--ink); margin: 0; }
@@ -230,7 +235,7 @@ section { position: relative; }
 .pl-meter i { display: block; height: 100%; width: var(--w); background: var(--green); }
 .pl-val { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; }
 .twins { max-width: 760px; margin: 26px 0 0; }
-.spark { max-width: 720px; margin: 10px 0 34px; }
+.spark { max-width: 940px; margin: 10px 0 34px; }
 .spark .fig-sub { margin: 0; }
 
 /* Reach table (Side B2) */
@@ -242,28 +247,45 @@ section { position: relative; }
   font-variant-numeric: tabular-nums; }
 .reach td.big { font-family: var(--display); font-size: 34px; font-weight: 850; font-stretch: 66%; line-height: 1; }
 .reach tr.wide td.big { color: var(--green-hi); }
+.table-note { font-size: 14px; color: var(--muted); max-width: 86ch; margin: -18px 0 30px; }
 .reach td small { display: block; color: var(--muted); font-size: 13.5px; font-family: var(--sans); font-weight: 500; }
 
 /* ===================================================================
    Winter panel (old hits on Spotify today)
    =================================================================== */
-.winter { position: relative; overflow: hidden; margin: 50px 0 0; padding: 74px 0 70px; color: #d7e0ea;
-  background: radial-gradient(90% 60% at 50% 0%, #1a2a48 0%, var(--night) 62%), var(--night); }
-.winter::before, .winter::after { content: ""; position: absolute; inset: -200px 0 0; pointer-events: none;
-  background-repeat: repeat; }
-.winter::before { opacity: .55; background-size: 190px 190px; animation: snow 46s linear infinite;
+/* The page fades into the winter night and back out of it (no hard edges); the snow fades with it. */
+.winter { position: relative; overflow: hidden; margin: 10px 0 0; padding: 250px 0 120px; color: #d7e0ea;
+  background:
+    radial-gradient(80% 420px at 50% 300px, rgba(36,58,100,.55) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg) 0px, #0f1726 120px, var(--night) 240px,
+      var(--night) calc(100% - 130px), #0f1726 calc(100% - 65px), var(--bg) 100%); }
+.winter::before, .winter::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-repeat: repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 260px, #000 calc(100% - 140px), transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 260px, #000 calc(100% - 140px), transparent 100%); }
+.winter::before { opacity: .55; background-size: 190px 190px; animation: snowA 46s linear infinite;
   background-image:
     radial-gradient(1.6px 1.6px at 20px 30px, #fff, transparent 70%),
     radial-gradient(1.2px 1.2px at 120px 80px, #fff, transparent 70%),
     radial-gradient(2px 2px at 70px 150px, rgba(255,255,255,.9), transparent 70%),
     radial-gradient(1.3px 1.3px at 160px 170px, #fff, transparent 70%); }
-.winter::after { opacity: .3; background-size: 310px 310px; animation: snow 80s linear infinite;
+.winter::after { opacity: .3; background-size: 310px 310px; animation: snowB 80s linear infinite;
   background-image:
     radial-gradient(2.6px 2.6px at 60px 60px, #fff, transparent 70%),
     radial-gradient(2px 2px at 240px 210px, #fff, transparent 70%); }
-@keyframes snow { to { background-position: 30px 760px, -20px 760px, 10px 760px, 0 760px; } }
+@keyframes snowA { to { background-position: 190px 760px, -190px 760px, 0 760px, 190px 760px; } }
+@keyframes snowB { to { background-position: 310px 930px, -310px 930px; } }
 .winter > * { position: relative; z-index: 1; }
-.lights { position: absolute; top: 0; left: 0; width: 100%; height: 40px; z-index: 1; }
+.lights { position: absolute; top: 168px; left: 0; width: 100%; height: 64px; z-index: 1; overflow: visible; }
+.lights .bulb ellipse.glass { fill: #2b3650; transition: fill .05s; }
+.lights .bulb ellipse.glow { opacity: 0; transition: opacity .05s; }
+.lights .bulb.on ellipse.glass { fill: var(--c); }
+.lights .bulb.on ellipse.glow { opacity: .22; }
+.lights .plug { transform: translateX(30px); transition: transform .35s cubic-bezier(.5,0,.3,1); }
+.lights.plugged .plug { transform: translateX(0); }
+.lights .spark { opacity: 0; }
+.lights .spark.flash { animation: spark .35s ease-out; }
+@keyframes spark { 0% { opacity: 1; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.6); } }
 .winter h2 { color: #fff; }
 .winter .fig-sub, .winter figcaption { color: #9fb0c4; }
 .winter .fig figcaption { border-color: #22324d; }
@@ -273,20 +295,47 @@ section { position: relative; }
   max-width: 760px; margin: 0 0 14px; padding: 14px 16px; background: rgba(255,255,255,.04); border-radius: 8px; }
 .read-hint b { color: #fff; }
 .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
-.dot.x { background: var(--xmas); box-shadow: 0 0 10px 3px rgba(255,92,92,.45); }
+.dot.x { width: 14px; height: 14px; vertical-align: -2px; box-shadow: 0 0 10px 3px rgba(222,143,5,.45);
+  background: conic-gradient(#de8f05 0 30deg, #fff7ec 30deg 60deg, #de8f05 60deg 90deg, #fff7ec 90deg 120deg,
+    #de8f05 120deg 150deg, #fff7ec 150deg 180deg, #de8f05 180deg 210deg, #fff7ec 210deg 240deg,
+    #de8f05 240deg 270deg, #fff7ec 270deg 300deg, #de8f05 300deg 330deg, #fff7ec 330deg 360deg); }
 .dot.o { background: #9fb4c9; }
+.dot.xr { box-shadow: 0 0 10px 3px rgba(214,40,40,.4);
+  background: conic-gradient(#d62828 0 30deg, #fffaf5 30deg 60deg, #d62828 60deg 90deg, #fffaf5 90deg 120deg,
+    #d62828 120deg 150deg, #fffaf5 150deg 180deg, #d62828 180deg 210deg, #fffaf5 210deg 240deg,
+    #d62828 240deg 270deg, #fffaf5 270deg 300deg, #d62828 300deg 330deg, #fffaf5 330deg 360deg); }
 
 /* ===================================================================
    Outro + liner notes
    =================================================================== */
-.outro { padding: 130px 0 80px; background: linear-gradient(180deg, transparent, rgba(29,185,84,.08) 40%, transparent); }
+.outro { padding: 64px 0 90px; background: radial-gradient(55% 40% at 50% 55%, rgba(29,185,84,.10), transparent 75%); }
 .outro h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); max-width: 14ch; }
-.verses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin: 46px 0 40px; }
-.verse .s { font-family: var(--display); font-size: 22px; font-weight: 800; font-stretch: 80%; color: var(--green); margin: 0 0 8px; }
-.verse p { font-size: 17.5px; color: var(--body); margin: 0; }
-.verse p b { display: block; color: var(--ink); font-size: 19px; margin-bottom: 6px; }
-.coda { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 500; font-stretch: 92%;
-  color: var(--ink); max-width: 40ch; line-height: 1.3; }
+.outro-lead { font-size: 20px; line-height: 1.6; color: var(--ink); max-width: 64ch; margin: 0 0 18px; }
+.singles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin: 40px 0 56px; }
+.single { position: relative; padding-top: 100px; }
+.single .vinyl { position: absolute; top: 0; left: 50%; width: 190px; height: 190px; margin-left: -95px; z-index: 0;
+  transform: translateY(70px) rotate(-90deg); transition: transform 1.3s cubic-bezier(.2,.7,.2,1); }
+.single.out .vinyl { transform: translateY(0) rotate(0deg); }
+.single:nth-child(2) .vinyl { transition-delay: .15s; }
+.single:nth-child(3) .vinyl { transition-delay: .3s; }
+.single:hover .vinyl svg { animation: spin 6s linear infinite; }
+.single .vinyl svg { display: block; width: 100%; height: 100%; }
+.sleeve { position: relative; z-index: 1; border-radius: 14px; padding: 34px 24px 26px; text-align: center;
+  background: linear-gradient(180deg, #1d1d1d, #161616); border: 1px solid #2e2e2e;
+  box-shadow: 0 -1px 0 rgba(255,255,255,.05) inset, 0 18px 40px rgba(0,0,0,.35); }
+.sleeve::before { content: ""; position: absolute; top: 0; left: 50%; width: 210px; margin-left: -105px; height: 10px;
+  border-radius: 0 0 10px 10px; background: #0f0f0f; }
+.sleeve .side { font-size: 14px; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
+.sleeve h3 { font-size: 26px; margin: 0 0 12px; }
+.sleeve .pair { font-family: var(--display); font-weight: 800; font-stretch: 70%; font-size: 38px; color: var(--ink);
+  line-height: 1; margin: 0 0 14px; }
+.sleeve .pair span { font-family: var(--sans); font-size: 16px; font-weight: 500; color: var(--muted); margin: 0 6px; }
+.sleeve p { font-size: 16px; color: var(--body); margin: 0; }
+.outro-mean { font-size: 19px; color: var(--body); max-width: 66ch; margin: 0 0 14px; }
+.outro-care { font-size: 15px; color: var(--muted); max-width: 70ch; margin: 0 0 36px; }
+.coda { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.95rem); font-weight: 600; font-stretch: 90%;
+  color: var(--ink); max-width: 36ch; line-height: 1.25; margin: 0; padding-top: 28px; border-top: 1px solid var(--line); }
+.thanks { margin-top: 18px; color: var(--muted); font-size: 15px; }
 
 .liner { padding: 100px 0 90px; border-top: 1px solid var(--line); background: #0e0e0e; }
 .liner h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
@@ -305,6 +354,71 @@ section { position: relative; }
   gap: 10px 40px; font-size: 15px; color: var(--muted); }
 .credits b { color: var(--ink); font-weight: 600; }
 
+
+/* ===================================================================
+   Scroll decorations in the empty right-hand column (wide screens only).
+   Pure decoration: no data, hidden from screen readers.
+   =================================================================== */
+.deco { display: none; position: absolute; z-index: 2; pointer-events: none; }
+.has-deco > .wrap { position: relative; }
+.has-deco > .wrap > :not(.deco) { position: relative; z-index: 1; }
+@media (min-width: 1080px) {
+  .deco { display: block; }
+}
+.deco svg { display: block; width: 100%; height: auto; overflow: visible; }
+.deco .cap { font: 600 13px var(--sans); fill: var(--muted); text-anchor: middle; }
+
+/* Side A: the CD, the cassette and the radio slide in, then a phone takes over */
+.deco-formats { width: clamp(230px, 21vw, 300px); right: 32px; top: 14px; }
+.deco-formats .obj, .deco-formats .phone { opacity: 0; transform: translateX(150px);
+  transition: transform 1s cubic-bezier(.2,.7,.2,1), opacity .6s; }
+.deco-formats.in .obj, .deco-formats.in .phone { opacity: 1; transform: none; }
+.deco-formats.in .o2 { transition-delay: .22s; }
+.deco-formats.in .o3 { transition-delay: .44s; }
+.deco-formats.in .phone { transition-delay: 1.7s; }
+.deco-formats .old { transition: opacity 1s 1.9s, filter 1s 1.9s; }
+.deco-formats.in .old { opacity: .45; filter: saturate(.35); }
+.deco-formats .cd { transform-box: fill-box; transform-origin: center; transform: rotate(-260deg);
+  transition: transform 1.5s cubic-bezier(.2,.7,.2,1) .22s; }
+.deco-formats.in .cd { transform: none; }
+.deco-formats .eq rect { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(.35); }
+.deco-formats.in .eq rect { animation: eq 1s ease-in-out 2.6s infinite alternate; }
+.deco-formats.in .eq rect:nth-child(2) { animation-delay: 2.85s; animation-duration: .8s; }
+.deco-formats.in .eq rect:nth-child(3) { animation-delay: 2.7s; animation-duration: 1.2s; }
+.deco-formats.in .eq rect:nth-child(4) { animation-delay: 3s; animation-duration: .9s; }
+@keyframes eq { to { transform: scaleY(1); } }
+.deco-formats .prog { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(.04); }
+.deco-formats.in .prog { animation: prog 16s linear 2.6s infinite; }
+@keyframes prog { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
+
+/* Flip: the record turns over, from the Hot 100 (Side A) to a world of charts (Side B) */
+.flipper { --size: clamp(200px, 19vw, 250px); width: var(--size); right: 32px; top: -64px; padding: 0 0 30px;
+  border: 0; background: none; color: inherit; cursor: pointer; pointer-events: auto; perspective: 1100px;
+  opacity: 0; transform: translateX(90px) rotate(25deg); transition: opacity .6s, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.flipper.in { opacity: 1; transform: none; }
+.flipper:focus-visible { outline: 2px solid var(--green-hi); outline-offset: 6px; border-radius: 12px; }
+.flip-card { position: relative; display: block; width: var(--size); height: var(--size); transform-style: preserve-3d;
+  transition: transform 1.6s cubic-bezier(.5,.05,.2,1); }
+.flipper.flipped .flip-card { transform: rotateY(180deg); }
+.flipper .face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.flipper .face.back { transform: rotateY(180deg); }
+.flipper .shadow { position: absolute; left: 12%; right: 12%; bottom: 14px; height: 18px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
+.flip-cap { position: absolute; left: 0; right: 0; bottom: 0; font-size: 13px; color: var(--muted); text-align: center; }
+.rec-label { font-family: var(--display); font-stretch: 72%; text-anchor: middle; fill: #0b0b0b; }
+
+/* Side B1: notes leave the globe in different directions; the English-language trio (one beam) travels together */
+.deco-globe { width: clamp(240px, 23vw, 310px); right: 0; top: 150px; z-index: 0; }
+.deco-globe .notes { filter: drop-shadow(0 0 5px rgba(255,255,255,.16)); }
+.deco-globe .trail { stroke: var(--green); stroke-opacity: .32; stroke-width: 1.2; stroke-dasharray: 2 5; fill: none;
+  opacity: 0; transition: opacity 1s; }
+.deco-globe .note { opacity: 0; transform: translate(165px, 175px) scale(.15);
+  transition: transform 1.7s cubic-bezier(.2,.7,.2,1), opacity .5s; }
+.deco-globe.in .note { opacity: .85; transform: translate(var(--x), var(--y)) scale(var(--s)); transition-delay: var(--d); }
+.deco-globe.in .trail { opacity: 1; transition-delay: calc(var(--d) + .9s); }
+.deco-globe.in .bob { animation: bob 3.4s ease-in-out infinite alternate; animation-delay: calc(var(--d) + 1.7s); }
+@keyframes bob { to { transform: translateY(-4px); } }
+
 /* ===================================================================
    Responsive
    =================================================================== */
@@ -312,7 +426,7 @@ section { position: relative; }
   :root { --deck-w: min(92vw, 440px); }
   .hero-copy { max-width: none; padding: 64px 0 64px; }
   .topbar { padding-right: 120px; }
-  .verses { grid-template-columns: 1fr; gap: 26px; }
+  .singles { grid-template-columns: 1fr; gap: 26px; max-width: 420px; }
   .liner-grid { grid-template-columns: 1fr; gap: 40px; }
   .deck-hint { display: none; }
 }
@@ -330,6 +444,10 @@ section { position: relative; }
   .reach th, .reach td { padding-left: 6px; padding-right: 6px; }
   .reach td.big { font-size: 26px; }
   .side-head { padding-top: 90px; }
+  .tl-row { height: 76px; }
+  .tl-bar { top: 50px; }
+  .tl-lab { white-space: normal; font-size: 13px; line-height: 1.35; }
+  .tl-lab span { display: block; }
 }
 
 /* ===================================================================
@@ -337,8 +455,10 @@ section { position: relative; }
    =================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .deck .disc, .winter::before, .winter::after { animation: none; }
+  .deck .disc, .winter::before, .winter::after, .single:hover .vinyl svg { animation: none; }
+  .single .vinyl { transform: none; transition: none; }
   .deck, .deck .arm, .deck .arm.is-dropping { transition: none; }
+  .deco *, .flipper, .flip-card { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
@@ -350,6 +470,45 @@ section { position: relative; }
      The record spins; hover it to stop it. The tonearm follows your
      reading position, from the outer edge (intro) to the label (notes).
      ================================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Peppermint candy: fills the Christmas dots of Figure 5 (see "mint" in section 4 of the script) -->
+    <pattern id="mint" patternContentUnits="objectBoundingBox" width="1" height="1">
+      <circle cx=".5" cy=".5" r=".5" fill="#fff7ec"/>
+      <g fill="#de8f05">
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(60 .5 .5)"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(120 .5 .5)"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(180 .5 .5)"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(240 .5 .5)"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(300 .5 .5)"/>
+      </g>
+      <circle cx=".5" cy=".5" r=".09" fill="#fff7ec"/>
+    </pattern>
+    <!-- Red-and-white peppermint: the ornaments on the Christmas branches of Figure 6 ("mint-red") -->
+    <pattern id="mint-red" patternContentUnits="objectBoundingBox" width="1" height="1">
+      <circle cx=".5" cy=".5" r=".5" fill="#fffaf5"/>
+      <g fill="#d62828">
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(60 .5 .5)"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(120 .5 .5)"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(180 .5 .5)"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(240 .5 .5)"/>
+        <path d="M.5,.5 C.40,.36 .42,.14 .55,.02 A.49,.49 0 0 1 .78,.10 C.62,.16 .55,.32 .5,.5 Z" transform="rotate(300 .5 .5)"/>
+      </g>
+      <circle cx=".5" cy=".5" r=".09" fill="#fffaf5"/>
+    </pattern>
+    <!-- A record, used by the three singles in the outro -->
+    <g id="vinyl-art">
+      <circle cx="100" cy="100" r="98" fill="#0d0d0d" stroke="#2c2c2c"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".07">
+        <circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/>
+        <circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="42"/>
+      </g>
+      <path d="M28,60 A80,80 0 0 1 60,28" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
 <div class="deck-scrim" id="deck-scrim"></div>
 <nav class="deck" id="deck" aria-label="Story sections">
   <button class="deck-open" id="deck-open" type="button" aria-label="Open the section menu"></button>
@@ -405,7 +564,7 @@ section { position: relative; }
     <div class="hero-copy">
       <p class="byline-top">A data story for IE 421, Data Science for Engineers (Theme T4: Culture by the Numbers)</p>
       <h1>Disposable Hits, Global Sounds</h1>
-      <p class="sub">Music under platform capitalism</p>
+      <p class="sub">Hit songs in the streaming era</p>
       <p class="dek">Did streaming make hits disposable, and did it make the whole world listen to the same songs? We played 63 years of the Billboard Hot 100 and 20 months of Spotify charts from 72 countries to find out.</p>
       <div class="verdict">
         <p><b>Short answer: platforms polarize rather than flatten.</b> In 2015–2020, Top-10 songs lasted a median of 28 weeks (up from 23 in 1990–2004), while songs peaking at No. 51–100 lasted just one week.</p>
@@ -419,6 +578,8 @@ section { position: relative; }
 <!-- ================================================================ INTRO -->
 <section class="intro" id="intro">
   <div class="wrap prose">
+    <p class="kicker">Intro</p>
+    <h2 class="intro-title">Two ideas about streaming</h2>
     <p class="lead">In 2001, a song that entered the Billboard Hot 100 typically stayed for 20 weeks, long enough to become the sound of a season. By 2020, the typical newcomer was gone after two.</p>
     <p>The easy explanation is that streaming made music disposable: endless choice, short attention, next song please. A second worry travels with it. If everyone streams from the same few platforms, everyone may end up hearing the same few songs.</p>
     <p>We tested both ideas with data, and each turned out to be only half true. The half that is false is the interesting one. The story plays like a record: Side A is the American chart, week by week since 1958; Side B is Spotify, in 72 countries at once.</p>
@@ -442,8 +603,61 @@ section { position: relative; }
 
 <!-- ================================================================ SIDE A: Q1 -->
 <section class="side-a" id="side-a">
-  <div class="side-head">
+  <div class="side-head has-deco">
     <div class="wrap">
+      <div class="deco deco-formats" aria-hidden="true">
+        <svg viewBox="0 0 330 280">
+          <defs>
+            <linearGradient id="cd-sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6e9ef"/><stop offset=".28" stop-color="#c9c2ff"/><stop offset=".5" stop-color="#f6f6f2"/>
+              <stop offset=".72" stop-color="#bfe6d2"/><stop offset="1" stop-color="#d3d7de"/>
+            </linearGradient>
+            <linearGradient id="art" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1ed760"/><stop offset="1" stop-color="#0f6b31"/></linearGradient>
+          </defs>
+          <g class="old">
+            <g class="obj o1"><g transform="translate(8 26)">
+              <path d="M30,9 V-4 H100 V9" fill="none" stroke="#5a5a5a" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="0" y="8" width="130" height="72" rx="10" fill="#2a2a2a" stroke="#444"/>
+              <circle cx="31" cy="45" r="21" fill="#161616" stroke="#4a4a4a"/><circle cx="31" cy="45" r="7" fill="#333"/>
+              <circle cx="99" cy="45" r="21" fill="#161616" stroke="#4a4a4a"/><circle cx="99" cy="45" r="7" fill="#333"/>
+              <rect x="54" y="20" width="22" height="12" rx="2" fill="#8b7cf6"/>
+              <rect x="56" y="42" width="18" height="4" rx="2" fill="#5a5a5a"/><rect x="56" y="52" width="18" height="4" rx="2" fill="#5a5a5a"/>
+            </g></g>
+            <g class="obj o3"><g transform="translate(20 166)">
+              <rect width="124" height="76" rx="7" fill="#262626" stroke="#444"/>
+              <rect x="8" y="7" width="108" height="42" rx="3" fill="#8b7cf6"/>
+              <rect x="14" y="11" width="56" height="3" rx="1.5" fill="#0b0b0b" fill-opacity=".35"/>
+              <rect x="28" y="19" width="68" height="24" rx="12" fill="#121212"/>
+              <circle cx="44" cy="31" r="8" fill="#d0d0cc"/><circle cx="44" cy="31" r="3" fill="#121212"/>
+              <circle cx="80" cy="31" r="8" fill="#d0d0cc"/><circle cx="80" cy="31" r="3" fill="#121212"/>
+              <path d="M24,76 L30,59 H94 L100,76" fill="#1c1c1c" stroke="#444"/>
+              <circle cx="46" cy="68" r="2.5" fill="#121212"/><circle cx="78" cy="68" r="2.5" fill="#121212"/>
+            </g></g>
+            <g class="obj o2"><g transform="translate(128 140)"><g class="cd">
+              <circle r="47" fill="url(#cd-sheen)" stroke="#8e949e" stroke-width=".8"/>
+              <circle r="18" fill="#d9dce2" stroke="#8e949e" stroke-width=".8"/>
+              <circle r="7" fill="#17131f"/>
+              <path d="M-30,-22 A37,37 0 0 1 -6,-36" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+            </g></g></g>
+            <text class="cap" x="88" y="274">CD, tape, radio: 1990–2004</text>
+          </g>
+          <g class="phone"><g transform="translate(222 28)">
+            <rect width="96" height="196" rx="17" fill="#0b0b0b" stroke="#3a3a3a" stroke-width="1.5"/>
+            <rect x="6" y="10" width="84" height="176" rx="11" fill="#181818"/>
+            <rect x="36" y="4" width="24" height="4" rx="2" fill="#262626"/>
+            <rect x="14" y="22" width="68" height="68" rx="6" fill="url(#art)"/>
+            <g class="eq" fill="#07130b"><rect x="31" y="56" width="6" height="26" rx="2"/><rect x="40" y="56" width="6" height="26" rx="2"/>
+              <rect x="49" y="56" width="6" height="26" rx="2"/><rect x="58" y="56" width="6" height="26" rx="2"/></g>
+            <rect x="14" y="100" width="54" height="6" rx="3" fill="#f4f4f1"/>
+            <rect x="14" y="112" width="36" height="5" rx="2.5" fill="#8a8a87"/>
+            <rect x="14" y="130" width="68" height="3" rx="1.5" fill="#3a3a3a"/>
+            <rect class="prog" x="14" y="130" width="68" height="3" rx="1.5" fill="#1db954"/>
+            <path d="M24,150 l8,-6 v12 z M72,150 l-8,-6 v12 z" fill="#c8c8c4"/>
+            <circle cx="48" cy="150" r="12" fill="#f4f4f1"/><path d="M45,144 l9,6 l-9,6 z" fill="#121212"/>
+          </g>
+          <text class="cap" x="270" y="274">streaming: 2015–2020</text></g>
+        </svg>
+      </div>
       <div class="side-tag"><i class="disc-ico" style="--c: var(--violet)" aria-hidden="true"></i>
         <div><strong>Side A</strong><span>The Billboard Hot 100, 1958–2021</span></div></div>
       <h2>Did hits become disposable?</h2>
@@ -496,15 +710,42 @@ section { position: relative; }
     <p>One song shows the top pole. The Weeknd's "Blinding Lights" entered the Hot 100 in 2019 and stayed for 90 weeks, in the same years in which one debut in three was gone after a single week.</p>
 
     <div class="answer">
-      <p class="k">Answer to Q1</p>
-      <p>The typical lifespan collapsed, but not because big hits died. The chart split into a durable top and a fast-turning bottom. Keep that shape in mind: it comes back on Side B.</p>
+      <p class="k">End of Side A</p>
+      <p>Hits did not become disposable, but most chart entries did. The biggest songs stay longer than ever, while a fast-turning bottom takes the rest. Keep that shape in mind as we flip the record.</p>
     </div>
   </div>
 </section>
 
 <!-- ================================================================ FLIP -->
-<section class="flip" id="flip" aria-labelledby="flip-title">
+<section class="flip has-deco" id="flip" aria-labelledby="flip-title">
   <div class="wrap prose">
+    <button class="deco flipper" id="flipper" type="button" aria-label="Flip the record between Side A, the Billboard Hot 100, and Side B, Spotify in 72 countries">
+      <span class="shadow" aria-hidden="true"></span>
+      <span class="flip-card" aria-hidden="true">
+        <svg class="face front" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" fill="#0d0d0d" stroke="#2c2c2c"/><g fill="none" stroke="#fff" stroke-opacity=".07"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="42"/></g><path d="M28,60 A80,80 0 0 1 60,28" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="41" fill="#8b7cf6"/><circle cx="100" cy="100" r="41" fill="none" stroke="#000" stroke-opacity=".3"/>
+          <text class="rec-label" x="100" y="77" font-size="9" font-weight="700">Side A</text>
+          <text class="rec-label" x="100" y="95" font-size="19" font-weight="850">Hot 100</text>
+          <circle cx="100" cy="102" r="2.6" fill="#0b0b0b"/>
+          <text class="rec-label" x="100" y="117" font-size="8.5" font-weight="600">United States</text>
+          <text class="rec-label" x="100" y="127" font-size="8.5" font-weight="600">1958–2021</text>
+        </svg>
+        <svg class="face back" viewBox="0 0 200 200">
+          <defs><clipPath id="rec-clip"><circle cx="100" cy="100" r="95"/></clipPath></defs>
+          <circle cx="100" cy="100" r="98" fill="#0d0d0d" stroke="#2c2c2c"/>
+          <path d="M147,73 144,74 143,76 141,77 139,78 138,76 139,74 141,73 143,73 146,73ZM115,103 114,106 112,107 109,107 108,105 109,103 108,101 110,100 112,101 114,102ZM61,110 63,111 65,113 66,112 65,114 64,116 64,118 63,120 61,122 59,124 59,126 57,127 55,128 55,126 56,124 55,121 56,119 57,117 56,114 57,112 58,110 61,110ZM189,103 189,105 191,107 193,109 194,111 195,112 195,115 194,117 193,119 191,120 189,120 187,118 186,116 183,116 181,116 179,116 177,117 174,117 172,118 172,115 171,113 171,111 173,109 175,108 176,107 178,105 180,105 182,104 184,104 185,106 187,107 188,105ZM120,64 118,64 115,64 116,62 119,61 120,63ZM61,110 59,110 57,108 57,105 57,103 59,102 60,104 62,105 64,107 62,108ZM64,115 66,113 66,111 64,110 64,107 62,105 60,104 59,102 57,103 55,102 54,100 56,99 57,96 58,95 61,95 62,93 63,95 65,94 67,94 68,96 70,96 72,97 75,98 77,99 78,101 77,103 76,105 76,107 75,109 73,110 70,111 70,114 68,116 66,115ZM118,110 116,111 114,112 112,110 113,108 115,107 117,109ZM114,89 116,91 117,93 115,93 112,93 110,94 109,92 112,91 113,90ZM19,61 17,60 15,59 13,59 12,53 15,53 17,53 19,52 22,53 24,53 27,53 29,53 31,54 34,53 36,54 39,54 41,54 40,52 42,52 44,54 47,54 49,53 48,55 46,55 44,56 42,58 42,60 45,61 47,62 49,63 51,64 51,62 51,59 51,57 54,57 56,58 58,60 60,58 61,60 63,62 65,63 63,64 61,65 58,65 56,66 59,65 60,67 58,68 56,68 53,68 51,69 49,70 49,68 46,66 44,66 42,66 36,66 24,66 22,65 20,63ZM46,52 49,50 51,51 53,51 56,52 58,52 60,54 62,55 60,55 57,56 55,56 52,56 55,54 53,53 50,52 48,52 45,52 46,50ZM29,51 31,51 34,50 36,52 33,53 30,53 28,53 30,52 28,52ZM59,44 62,45 59,45 57,46 55,46 52,47 50,49 48,48 45,49 47,47 49,46 46,46 44,45 46,45 49,45 52,44 55,44 59,44ZM25,50 27,50 25,51 22,51 25,50ZM40,48 43,48 45,49 47,49 50,49 48,50 45,50 43,50 41,49ZM42,45 45,46 47,46 44,47 41,47ZM58,110 57,112 56,114 56,117 56,119 55,121 55,124 55,126 55,128 57,129 55,129 54,127 54,125 55,123 54,120 55,118 55,116 56,113 56,111 56,108 58,110ZM146,73 147,71 150,70 151,68 153,67 155,65 157,67 158,68 160,69 163,69 165,70 168,70 170,68 172,68 174,67 172,66 174,65 175,63 178,63 179,65 181,66 184,66 183,68 181,69 179,70 177,71 175,71 176,73 174,74 176,76 176,78 174,80 172,82 170,82 168,83 166,82 164,82 161,81 161,79 159,78 157,79 154,79 152,78 150,77 149,75 147,73ZM110,91 109,93 107,95 105,93 107,91 108,89 110,91ZM115,103 114,101 111,101 109,100 110,98 111,95 112,93 114,93 116,93 119,93 119,96 118,98 118,100 118,102 119,104 116,103ZM108,99 109,97 110,95 110,97 109,99ZM58,95 57,97 55,97 53,96 51,95 52,93 53,90 54,89 55,91 57,92 58,94ZM49,82 51,82 53,83 51,83 49,82ZM109,66 107,66 104,65 104,63 106,62 109,62 108,65ZM105,73 105,75 106,78 106,80 105,83 103,84 101,83 97,80 95,79 96,78 98,76 99,74 101,73 104,73ZM121,82 117,82 116,78 118,77 120,77 121,79 122,81ZM127,88 125,87 123,87 124,85 125,87ZM95,79 93,80 92,82 89,83 91,81 92,79 95,79ZM126,88 127,90 130,91 128,93 126,94 123,93 121,92 121,89 123,87 125,87ZM118,53 119,55 118,58 116,58 113,58 115,56 115,54 116,52ZM99,69 99,67 100,65 103,65 105,66 105,69 102,69 100,69ZM98,60 99,62 101,63 99,64 97,65 98,63 97,61 98,60ZM80,44 83,44 86,44 83,45 80,45 83,45 86,45 88,45 91,45 89,46 87,47 88,50 86,50 84,52 86,52 83,53 81,54 79,55 76,55 74,56 73,58 71,58 69,57 67,55 68,53 66,52 65,50 63,49 61,48 58,49 55,47 58,47 60,46 64,45 66,45 69,45 72,45 75,44 77,44 80,44ZM65,95 63,94 62,92 64,92 65,95ZM168,95 170,95 172,93 174,95 172,97 170,98 168,97ZM167,100 169,100 171,101 169,101 166,101ZM188,98 188,100 186,99 183,98 185,97 188,98ZM178,95 176,96 176,98 174,100 174,97 176,95ZM160,93 162,94 164,96 166,97 165,100 163,98 162,96 161,94ZM128,73 129,75 130,77 128,78 126,76 126,74 128,73ZM90,55 89,57 86,56 88,55 90,55ZM158,82 156,80 155,82 153,84 151,86 150,88 149,90 147,89 146,87 145,84 143,82 144,80 145,78 146,76 149,76 150,78 152,79 154,80 157,79 159,78 159,81ZM138,74 138,76 139,78 138,80 136,79 133,79 132,78 130,76 128,74 128,72 130,71 131,73 134,73 136,72 138,73ZM107,67 108,69 110,70 110,72 109,71 107,69 104,68 106,67ZM188,70 188,73 186,74 184,75 182,75 184,74 186,73 187,70ZM154,65 152,67 150,68 148,69 146,69 143,70 141,70 139,69 136,68 135,70 133,70 131,68 133,67 131,67 129,66 131,64 133,64 136,64 138,64 139,62 141,62 144,62 146,63 149,64 151,64 154,65ZM122,93 125,94 126,96 125,99 121,97 122,94ZM150,70 148,71 145,72 144,69 147,69 149,69ZM99,74 98,76 95,78 92,79 94,77 95,75 96,74 99,74ZM163,83 165,83 166,85 164,85 162,83ZM107,81 106,80 106,77 107,75 109,76 112,77 114,76 116,76 116,82 112,83 110,81 107,81ZM131,103 131,106 130,109 130,111 128,112 127,109 127,107 129,105 131,104ZM45,84 43,86 41,86 38,86 36,85 34,83 33,81 32,79 30,78 31,80 29,79 28,77 31,76 34,76 36,78 38,79 39,80 39,83 41,84 43,84 45,83ZM100,87 98,88 97,90 95,89 92,87 94,86 97,86 96,80 99,82 101,83 103,85 101,87ZM157,83 159,81 160,79 161,81 162,83 161,84 161,87 162,89 161,87 159,86 158,84ZM173,65 175,67 172,67 170,68 168,70 165,70 163,70 160,69 158,68 157,67 155,66 157,65 159,65 161,64 164,64 166,65 168,65 170,65 173,65ZM120,113 120,111 121,108 120,106 122,105 122,103 124,103 125,105 124,107 122,108 122,111 120,113ZM95,79 97,80 97,86 94,86 92,86 90,84 92,83 93,80 95,79ZM107,107 111,107 115,107 113,110 112,114 110,114 109,112 108,109 107,107ZM102,89 100,87 102,86 103,84 106,82 108,82 110,83 109,86 108,88 105,88 103,87ZM102,92 102,90 103,88 105,88 107,88 109,89 108,91 106,92 104,93 102,92ZM118,53 115,53 113,53 111,54 109,55 108,57 107,59 105,60 103,59 105,57 107,56 109,54 111,53 113,52 116,52 119,52ZM150,77 153,78 155,79 153,79 150,78ZM134,82 137,81 136,84 134,85 132,84 135,82ZM138,77 140,78 142,76 144,75 146,73 146,75 146,78 144,79 144,81 142,81 139,80 138,78ZM57,103 57,105 57,107 54,106 53,104 51,102 50,100 51,98 53,97 55,97 54,100 55,102 57,103ZM118,69 116,69 113,68 114,66 117,66 118,68ZM132,81 134,82 132,84 130,85 128,85 126,84 124,82 123,80 122,78 124,77 126,77 129,78 131,79 132,81ZM188,102 188,99 190,99 192,101 193,102 191,101 189,101ZM112,65 110,64 110,62 113,62 115,64 113,65ZM66,112 64,113 63,111 61,109 63,108 65,110 66,112ZM115,91 114,88 115,86 115,84 117,82 120,82 123,82 124,84 123,87 122,89 120,90 117,90 115,91ZM110,46 113,47 111,48 109,48 107,46 109,46ZM127,89 129,89 131,89 131,91 130,93 128,95 126,97 126,94 127,93 130,91 127,90ZM117,93 116,91 118,90 120,89 121,91 121,94 119,93ZM113,53 115,54 113,56 111,57 110,60 109,61 107,60 108,57 109,55 110,54 113,53ZM114,89 112,90 110,91 109,89 109,87 110,84 109,82 112,83 115,84 115,86 114,88ZM165,87 164,89 162,89 163,91 161,90 162,87 161,85 162,83 164,85 166,86ZM147,73 144,72 142,73 143,71 146,71ZM141,73 139,74 137,73 135,72 133,71 135,70 138,70 140,72ZM106,77 105,75 106,73 106,75 106,77ZM127,70 128,73 125,73 123,73 120,74 118,73 117,72 119,70 122,70 124,71 126,70ZM118,99 119,97 121,97 123,98 124,100 125,102 123,103 121,102 119,100ZM118,97 119,95 122,94 121,97 119,97ZM115,64 117,64 119,64 122,64 124,65 122,67 120,67 118,68 116,66 114,66ZM142,73 140,72 138,70 135,70 135,68 137,68 140,69 142,70 144,70 143,71ZM62,93 60,93 59,96 58,94 56,92 55,90 56,89 59,89 61,89 62,91ZM164,82 166,82 166,84 167,86 168,88 166,90 167,87 166,85 165,83ZM146,73 148,74 149,76 147,76 146,74ZM132,84 132,86 130,87 128,88 127,86 129,85 131,84ZM112,111 115,112 117,111 119,110 120,112 120,114 118,116 116,117 114,117 111,117 111,115 112,111ZM115,107 114,104 116,103 118,104 118,102 121,102 121,104 119,106 117,107 115,107ZM118,110 117,108 118,106 120,106 121,108 119,110ZM99,69 101,70 100,71 98,73 95,73 96,70 98,69ZM24,66 36,66 41,66 43,66 46,66 48,67 48,70 51,69 53,68 55,68 58,67 57,69 55,70 53,72 52,74 50,76 50,78 50,80 49,78 47,77 44,77 42,77 40,78 37,78 35,78 33,76 30,76 27,76 25,75 24,73 23,70 23,68 24,66ZM12,53 12,58 14,59 17,60 19,61 17,60 14,60 12,59 9,58 7,59 5,59 3,60 1,61 -1,62 1,61 2,59 -1,60 -3,58 -1,57 -3,56 -1,55 -4,53 -2,53 1,52 3,52 6,52 8,52 11,52ZM143,48 139,49 136,50 134,50 136,49 139,49 142,48ZM212,53 215,54 217,54 215,56 213,55 211,56 209,58 206,58 204,58 202,59 202,61 200,62 198,64 197,62 198,60 200,59 202,58 200,58 197,58 195,59 193,59 191,59 188,59 186,61 187,63 187,65 186,67 184,69 182,69 183,67 181,66 179,65 178,63 175,63 174,65 172,65 169,65 167,65 164,65 162,64 160,65 157,64 155,65 152,65 150,64 148,62 145,62 143,62 141,62 138,62 138,64 135,64 133,64 130,64 130,67 130,69 127,70 125,69 123,68 125,66 123,65 121,63 119,62 117,61 119,59 119,57 118,54 120,53 122,53 125,54 122,55 124,56 126,55 128,53 131,54 133,53 136,53 138,53 140,53 143,54 143,51 145,51 145,53 143,54 145,55 147,53 146,52 148,52 151,51 153,50 156,49 158,49 161,49 163,48 166,48 169,48 168,50 170,50 173,50 175,51 177,50 180,51 182,51 185,52 188,51 191,51 193,51 196,52 199,52 201,53 204,53 206,53 210,53 212,53Z" fill="#dfe6e2" fill-opacity=".16" clip-path="url(#rec-clip)"/>
+          <g fill="none" stroke="#fff" stroke-opacity=".07"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="42"/></g><path d="M28,60 A80,80 0 0 1 60,28" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="41" fill="#1db954"/><circle cx="100" cy="100" r="41" fill="none" stroke="#000" stroke-opacity=".3"/>
+          <text class="rec-label" x="100" y="77" font-size="9" font-weight="700">Side B</text>
+          <text class="rec-label" x="100" y="95" font-size="15" font-weight="850">72 countries</text>
+          <circle cx="100" cy="102" r="2.6" fill="#0b0b0b"/>
+          <text class="rec-label" x="100" y="117" font-size="8.5" font-weight="600">+ Global Top 50</text>
+          <text class="rec-label" x="100" y="127" font-size="8.5" font-weight="600">2023–2025</text>
+        </svg>
+      </span>
+      <span class="flip-cap">Click the record to flip it</span>
+    </button>
     <h2 id="flip-title">Flip the record</h2>
     <p>Side A covers one country and ends in November 2021. To ask whether the world listens to the same songs, we need a different chart: Spotify's daily Top 50 for 72 countries, plus a Global Top 50, from October 2023 to June 2025.</p>
     <div class="timeline" role="img" aria-label="Timeline: Billboard data run from August 1958 to November 2021; Spotify data from October 2023 to June 2025; the two do not overlap.">
@@ -524,8 +765,29 @@ section { position: relative; }
 
 <!-- ================================================================ SIDE B1: Q2 -->
 <section class="side-b" id="side-b1">
-  <div class="side-head">
+  <div class="side-head has-deco">
     <div class="wrap">
+      <div class="deco deco-globe" aria-hidden="true">
+        <svg viewBox="0 0 330 340">
+          <defs>
+            <clipPath id="note-head"><ellipse rx="8.6" ry="6.3" transform="rotate(-22)"/></clipPath>
+            <radialGradient id="globe-glow"><stop offset=".5" stop-color="#1db954" stop-opacity=".14"/><stop offset="1" stop-color="#1db954" stop-opacity="0"/></radialGradient>
+            <radialGradient id="globe-sea" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#1b3a2a" stop-opacity=".6"/><stop offset=".65" stop-color="#0f2118" stop-opacity=".45"/><stop offset="1" stop-color="#08120d" stop-opacity=".35"/></radialGradient>
+          </defs>
+          <path class="trail" style="--x:196px;--y:72px;--d:0.3s;--s:1.45" d="M165,175 L196,72"/><path class="trail" style="--x:40px;--y:98px;--d:0.75s;--s:1.55" d="M165,175 L40,98"/><path class="trail" style="--x:282px;--y:204px;--d:1.0s;--s:1.55" d="M165,175 L282,204"/><path class="trail" style="--x:44px;--y:268px;--d:1.25s;--s:1.55" d="M165,175 L44,268"/><path class="trail" style="--x:168px;--y:322px;--d:1.5s;--s:1.55" d="M165,175 L168,322"/>
+          <circle cx="165" cy="175" r="116" fill="url(#globe-glow)"/>
+          <circle cx="165" cy="175" r="76" fill="url(#globe-sea)"/>
+          <path transform="translate(89 99) scale(.76)" d="M165,61 163,64 164,67 164,69 164,72 162,75 162,77 159,78 157,77 155,74 154,72 154,69 156,67 157,64 159,64 161,62 163,63 165,61ZM107,154 107,157 104,157 103,162 106,164 102,164 98,164 91,163 88,163 87,160 88,157 90,154 88,152 88,149 89,147 94,147 96,150 99,150 103,149 103,152 104,155 107,154ZM153,87 153,90 153,93 150,93 148,91 151,91 153,87ZM8,140 10,143 11,146 12,148 14,150 15,152 17,156 19,158 20,160 22,163 24,165 26,167 28,169 30,171 32,173 34,175 36,177 34,175 32,173 29,171 27,169 25,166 23,164 21,161 19,159 18,157 16,154 13,150 12,147 11,145 10,143 8,140 7,138ZM135,68 132,67 130,65 133,66 135,68ZM96,55 95,58 92,58 90,57 93,55 95,55ZM135,68 133,66 133,63 136,63 138,66 135,67ZM72,116 72,120 71,123 70,125 69,121 68,118 70,117ZM70,116 68,117 65,117 62,116 62,119 59,118 58,115 60,113 62,111 65,110 67,112 70,115ZM96,55 93,55 92,53 94,52 96,53ZM200,97 200,100 200,104 200,107 199,111 199,113 199,116 198,120 197,123 197,126 196,129 195,132 194,135 193,138 191,141 190,143 188,147 187,150 185,152 183,155 185,152 187,150 188,147 190,144 188,147 190,144 188,147 187,149 186,152 187,149 189,146 190,144 191,141 192,139 193,136 194,133 196,130 196,127 197,123 198,121 198,118 199,115 199,112 200,110 200,107 200,104 200,107 200,110 199,112 200,109 200,106 200,103 200,100 200,97ZM181,158 179,161 177,164 179,162 180,159ZM188,76 186,77 185,75 184,72 187,71 187,74ZM111,63 110,66 108,67 105,67 103,64 106,63 109,62ZM113,49 110,51 106,50 103,50 105,47 107,45 109,44 111,46 113,47ZM8,140 7,137 6,133 5,131 4,128 3,125 3,123 2,120 3,123 3,125 4,128 5,132 6,135 8,138ZM16,154 14,151 12,148 11,144 9,142 8,139 7,137 6,134 5,130 4,127 3,125 2,122 2,119 1,115 1,113 0,110 0,107 0,102 0,99 0,102 1,99 2,102 2,105 4,106 6,109 6,112 7,114 8,116 10,119 12,122 14,124 16,127 18,129 19,133 19,136 17,138 17,141 17,143 18,146 19,149 19,152 16,152 17,155 18,157 20,160 18,158 17,155ZM115,169 112,171 110,173 107,174 104,174 102,175 100,173 100,169 102,165 105,164 108,164 110,166 113,167 115,169ZM105,119 106,122 108,124 110,126 112,128 110,128 106,130 103,130 101,130 98,130 94,132 91,131 91,127 92,125 96,124 98,123 101,122 103,119ZM72,4 75,3 78,2 82,2 89,1 86,1 83,2 80,2 78,3 75,4 72,5 70,6 67,7 65,8 68,8 70,7 67,8 65,10 62,12 60,11 57,11 54,12 52,13 50,15 47,16 45,18 43,20 40,22 38,24 41,22 43,21 46,20 49,18 52,17 54,15 52,18 50,20 48,22 51,21 49,23 47,25 45,27 44,29 42,31 39,33 37,32 34,31 31,32 35,31 33,33 31,36 30,38 28,38 30,37 31,34 32,32 30,34 27,33 29,30 31,28 34,26 37,23 39,21 41,19 44,17 59,9 62,7 65,6 67,5 70,5ZM69,9 71,8 70,11 67,12 65,13 63,15 61,17 58,18 56,18 53,19 55,17 57,15 59,14 62,13 65,12 67,10 69,8 71,8 69,9ZM79,4 75,5 72,6 70,6 72,5 75,4 78,3ZM88,8 85,9 82,9 79,9 77,8 79,7 81,7 84,7 87,6ZM40,33 37,35 36,37 35,40 34,37 36,35 38,34ZM80,6 77,7 75,9 77,7 79,6ZM7,138 9,141 10,143 11,146 13,149 15,152 16,155 18,158 20,160 22,162 24,165 26,167 28,169 30,171 32,174 34,176 37,178 35,176 33,174 31,173 29,170 27,168 25,166 23,164 21,162 19,159 18,157 16,154 15,152 13,149 11,146 9,142 8,140 7,137 6,134 5,131 4,128 5,132 6,135 7,137ZM165,61 163,59 163,56 164,53 164,50 162,48 161,45 162,42 160,40 163,40 166,42 169,42 171,44 173,41 174,39 173,36 171,34 169,31 168,29 164,26 162,24 160,22 158,20 160,21 164,23 166,25 168,27 170,29 173,32 175,34 176,36 174,34 176,36 177,38 180,40 181,42 183,44 185,47 186,49 188,52 189,54 190,57 191,59 192,62 193,65 194,68 191,66 192,69 192,72 190,69 188,66 187,64 185,63 184,65 183,68 181,70 178,69 176,69 173,68 172,65 171,63 168,63 165,61ZM58,116 60,118 62,120 61,123 62,126 56,125 54,124 53,121 54,118 56,116ZM92,125 91,127 91,130 93,133 90,134 87,133 83,133 82,131 81,128 82,126 85,126 87,123 89,120 91,117 92,120 91,122 92,124ZM107,154 104,155 103,152 103,149 101,148 97,150 95,149 91,147 88,147 90,144 93,143 94,140 96,138 97,135 98,132 98,129 102,130 105,130 108,129 110,129 113,129 116,130 119,131 120,133 117,136 117,139 116,142 116,144 117,147 119,150 115,150 115,153 115,156 112,155 109,155 107,154ZM88,145 85,143 87,141 90,141 90,138 90,135 93,134 94,132 97,132 97,134 96,137 95,139 93,143 91,145 88,145ZM0,100 0,97 0,100 0,107 0,103 0,100 0,97 0,95 0,92 1,89 1,85 2,82 2,79 2,82 1,85 1,88 1,91 0,94 0,97 0,100ZM10,57 9,59 7,62 7,65 7,62 9,59 10,56ZM93,55 90,57 88,56 86,54 85,51 86,48 88,47 91,47 94,47 94,50 92,52 93,55ZM84,74 84,76 82,79 83,81 84,85 85,88 84,91 84,94 87,96 84,99 80,101 77,103 74,104 71,101 66,96 62,92 60,89 57,87 59,84 62,84 65,82 67,81 69,80 69,77 71,74 74,73 78,73 81,73 84,74ZM123,99 119,99 113,100 108,100 108,87 108,85 111,83 114,84 116,83 119,84 122,85 122,89 120,87 121,89 123,93 124,95 124,98ZM138,113 136,112 133,111 130,111 128,108 130,106 132,108 134,110 137,112ZM58,86 57,89 52,88 51,92 49,96 44,94 46,91 48,88 51,86 58,86ZM137,114 136,116 139,118 145,120 142,125 140,127 137,128 134,129 131,130 128,129 126,126 124,124 124,121 125,118 126,115 128,112 131,111 134,111 137,114ZM106,27 106,29 108,32 108,36 105,38 103,38 101,36 103,33 103,30 102,28 104,26ZM73,62 75,58 74,55 72,54 75,53 78,53 80,51 83,52 85,53 86,56 83,58 84,61 81,63 79,64 76,63 73,62ZM85,133 88,133 90,136 90,139 89,141 85,141 82,141 81,138 82,136 85,135ZM80,39 79,41 79,44 80,47 80,50 76,50 73,50 76,49 76,46 77,44 76,41 78,39ZM132,64 129,64 127,63 130,62 133,63ZM62,119 62,116 65,117 67,120 67,123 68,125 65,126 61,126 61,123 62,121ZM185,68 184,65 185,63 185,65 185,68ZM54,116 54,119 52,121 50,118 49,115 46,116 44,113 46,111 49,111 52,112 53,115ZM100,70 102,68 105,67 108,67 105,68 104,70 106,73 103,75 102,72 104,72 102,72ZM91,10 89,12 92,13 90,14 87,15 85,16 83,18 80,19 78,21 75,21 72,23 69,23 67,24 64,23 61,25 59,26 56,28 55,25 57,23 60,21 62,19 64,18 67,18 68,16 72,14 74,13 76,11 79,10 82,9 85,9 87,9 90,10ZM9,59 7,62 6,65 8,62 9,59ZM3,106 2,103 2,100 2,96 2,93 3,96 3,100 3,103 3,106ZM99,61 96,61 97,64 94,63 93,60 96,59 98,60ZM95,58 98,57 101,55 103,56 102,59 99,59 96,59ZM200,97 200,94 200,91 200,94 200,97 200,99 200,102 200,105 200,102 200,99ZM198,83 199,86 199,90 200,95 200,92 199,89 199,86 199,89 199,85 198,83ZM199,88 200,91 200,94 200,97 200,100 200,98 200,101 200,98 200,95 200,92 199,89ZM197,100 199,103 199,105 200,108 199,112 199,109 198,107 198,104 196,101ZM133,71 135,73 136,76 138,78 140,80 141,82 139,84 136,84 132,82 130,81 127,79 129,77 129,74 131,71ZM77,27 74,30 71,30 72,27 75,27ZM188,76 187,73 185,72 185,75 186,77 186,80 186,82 185,85 185,88 185,91 184,94 184,96 185,100 185,103 184,105 181,102 179,99 177,96 176,92 175,89 174,86 173,89 170,88 169,86 170,83 169,81 168,78 169,75 170,73 169,70 170,67 173,67 175,69 176,72 178,72 181,72 182,70 185,69 185,66 187,68 188,72 188,74ZM74,43 74,46 72,47 69,47 71,45 72,43ZM154,69 154,72 155,74 157,76 157,79 160,80 161,83 160,86 156,86 154,85 151,86 148,85 145,83 142,82 140,80 138,78 136,76 136,73 133,71 132,68 135,68 137,68 140,69 142,70 145,69 147,66 149,67 152,68ZM122,86 121,83 122,80 122,83 122,86ZM89,58 92,58 90,60 92,63 93,66 96,68 96,71 94,72 94,69 92,67 89,65 88,62 85,62 84,60 87,59ZM127,79 125,82 125,85 123,84 123,81 127,79ZM165,24 167,25 169,27 171,29 173,31 175,34 177,36 174,33 173,31 171,29 168,27 165,24ZM160,20 162,22 164,23 162,21 160,20ZM160,39 162,42 161,45 161,48 163,50 161,52 159,53 157,56 157,58 154,57 152,55 149,56 145,55 142,56 144,62 142,60 139,60 137,58 138,56 136,54 133,55 131,54 129,51 131,49 133,47 136,48 138,47 141,46 140,44 139,42 141,40 143,38 145,38 148,38 153,39 156,39 158,39ZM127,128 131,130 134,129 137,128 136,136 135,139 134,142 130,142 125,138 125,135 126,132 124,130 127,129ZM164,52 164,54 162,57 160,59 161,57 158,57 158,54 161,53 163,51ZM197,78 198,82 198,85 196,82 197,79ZM69,75 69,78 67,80 66,82 63,83 60,83 58,86 52,85 55,83 57,81 58,79 62,76 64,73 67,74ZM176,35 177,37 179,39 177,37 176,35ZM192,71 194,73 195,75 197,78 197,80 196,78 194,75 194,78 193,75 192,72ZM53,120 54,124 51,124 48,121 50,119 52,121ZM87,97 85,95 84,92 84,90 85,87 86,84 88,81 90,81 93,82 95,84 98,85 100,84 102,81 105,82 107,83 107,86 108,100 108,103 100,101 94,97 91,99 87,97ZM187,108 186,106 186,103 187,105 187,108ZM108,44 105,44 102,43 104,41 107,42ZM148,151 149,154 148,157 147,159 145,163 143,166 142,169 139,171 137,169 137,166 139,164 139,161 141,158 144,157 146,155 147,153ZM9,59 8,62 9,59 10,56 11,54 13,51 14,49 16,46 17,44 19,41 21,39 23,36 25,34 27,31 30,29 33,26 35,24 33,26 31,28 28,30 26,33 24,35 26,33 28,31 30,28 33,26 35,24 37,22 34,25 32,27 30,29 28,31 26,33 24,35 22,38 20,40 19,42 17,44 15,47 14,49 12,52 11,55 10,57 8,60ZM67,110 64,110 62,112 59,114 58,116 55,116 53,113 50,112 49,110 48,107 51,106 58,108 59,91 66,96 70,100 73,102 74,107 73,110 69,110ZM189,77 188,74 188,72 187,69 186,65 186,63 188,65 188,68 190,70 192,73 192,76 193,79 194,81 195,84 196,88 196,90 196,87 195,85 194,82 193,84 192,81 191,79ZM164,26 166,28 169,30 171,33 172,35 174,38 174,41 172,42 169,42 167,43 165,41 162,40 160,37 161,35 161,32 164,32 165,30 164,27ZM120,174 119,172 118,169 120,167 121,164 121,162 119,161 120,158 124,158 124,161 126,159 124,156 126,154 129,154 133,152 134,154 134,157 133,159 130,161 128,163 126,164 124,166 125,169 124,171 121,172ZM57,87 60,89 62,92 59,106 53,107 51,107 48,106 46,103 43,103 44,99 45,96 49,96 50,93 52,88 57,89ZM125,154 125,157 126,160 124,158 122,158 122,155 123,152 125,153ZM199,90 199,87 199,85 199,87 200,91 200,93 200,96 200,93 200,91ZM198,95 199,98 199,101 198,98 198,96ZM86,163 89,163 97,163 100,164 106,164 109,164 106,165 103,165 102,169 100,173 100,177 97,178 93,176 92,174 91,170 89,168 87,165ZM72,116 70,115 68,112 69,110 73,110 74,107 74,104 77,103 80,101 84,99 87,97 90,98 92,101 93,104 93,109 90,111 89,114 87,115 83,115 80,115 78,114 75,113 73,115ZM70,125 71,123 72,120 72,117 73,114 76,113 79,115 82,115 85,115 88,115 90,116 89,119 88,121 86,125 83,125 81,127 78,129 75,128 72,125ZM85,51 82,50 84,48 87,48 85,50ZM170,171 169,173 166,175 164,177 162,179 164,177 166,175 169,172ZM182,157 181,159 178,163 176,165 174,168 171,170 169,172 167,174 169,172 172,170 174,167 176,165 179,162 181,158 183,156ZM106,27 103,27 100,28 98,29 96,31 94,33 94,36 93,39 90,40 88,40 87,38 88,35 91,34 93,33 95,31 96,29 98,27 101,26 103,25 106,25ZM176,69 178,69 181,70 183,71 180,72 178,72 175,70ZM153,92 153,88 156,90 159,91 159,94 158,97 157,100 155,102 152,103 150,100 154,97 154,93ZM157,78 160,78 163,76 163,74 164,72 164,69 164,66 163,63 166,64 167,67 169,68 170,72 170,75 169,78 169,81 171,82 169,84 166,84 163,85 160,86 160,83 160,80 157,79ZM2,118 2,121 3,124 4,126 4,129 4,127 3,124 2,120 2,118 1,111 0,108 0,105 0,102 0,100 0,102 0,99 0,97 0,100 0,103 0,105 0,108 1,111 1,114 2,117ZM111,63 108,62 105,63 103,62 101,60 102,57 105,56 108,56 110,58 110,60ZM193,64 194,66 195,69 194,66 193,64ZM197,75 197,78 198,81 198,78 197,75ZM148,91 150,93 153,93 154,97 150,100 146,101 144,104 141,105 138,105 135,104 133,102 131,100 130,97 129,95 127,93 124,89 122,87 125,86 127,84 128,81 131,81 136,84 139,84 142,85 144,87 145,89 147,91ZM200,95 200,92 199,86 198,83 199,85 199,89 200,92 199,89 200,92 200,95ZM197,76 198,79 198,82 198,79 197,76ZM99,54 96,52 94,50 94,47 97,46 100,46 103,46 104,49 104,52 103,54 100,54ZM174,33 172,31 170,28 173,31 175,33ZM13,149 12,147 10,144 9,141 8,138 9,141 10,144 12,146 13,149ZM107,123 106,120 104,116 104,114 105,111 107,104 108,100 113,100 118,99 121,99 127,98 128,102 129,104 129,107 128,110 127,113 126,116 124,119 122,117 120,119 117,120 114,121 111,121 108,122ZM49,111 47,110 43,110 46,109 43,108 41,105 43,103 46,103 47,105 49,108 49,111ZM46,116 49,115 50,118 47,119 46,116ZM138,116 141,117 143,116 146,115 149,113 151,116 149,120 148,123 147,126 145,128 142,131 139,135 137,138 136,130 138,128 141,126 146,120 140,119 138,118ZM101,66 99,63 99,60 102,61 103,63 101,66ZM113,129 111,127 109,125 108,122 110,120 114,121 116,120 119,120 121,118 124,119 124,122 125,125 126,127 124,129 122,130 119,131 116,129 114,130ZM4,106 3,104 3,101 4,104 4,106ZM100,27 102,29 101,31 100,34 98,36 99,39 97,40 96,43 94,45 93,42 92,39 93,37 94,34 96,31 98,29 100,28ZM130,72 130,74 127,79 124,81 124,78 122,75 124,73 127,73 130,72ZM105,119 102,121 99,122 96,124 93,125 91,123 90,121 92,118 91,115 89,113 91,110 93,106 93,103 92,98 100,101 107,104 107,111 105,113 104,115 104,118ZM68,117 69,121 69,124 67,122 67,118ZM197,80 196,83 197,86 197,89 197,92 198,95 196,90 196,88 195,85 194,82 193,79 192,77 192,74 194,76 196,78ZM165,61 163,63 161,61 160,63 158,61 158,58 160,59 163,59 165,61ZM158,64 156,67 155,69 153,67 150,67 147,66 145,68 143,65 141,63 144,62 146,59 148,60 152,62 155,63 158,64ZM84,85 84,82 82,80 84,76 84,74 87,74 87,77 86,79 88,81 85,83ZM130,65 132,67 132,70 130,72 127,73 124,73 122,75 119,74 117,74 114,75 110,74 109,72 108,69 112,68 114,67 117,65 120,65 123,66 126,66 129,64ZM116,144 119,142 119,139 124,138 130,141 133,143 132,146 133,148 134,151 131,153 128,154 125,154 124,152 120,151 118,148 116,144ZM117,139 117,136 120,133 119,131 122,130 124,129 126,132 125,135 124,137 120,138 118,139ZM104,51 108,50 111,50 113,49 116,50 118,52 121,52 123,54 121,56 118,58 118,61 115,60 113,58 112,60 111,57 109,56 107,56 104,56 104,53ZM18,157 16,154 17,156 19,159 21,161 19,159ZM159,64 156,63 153,62 150,60 148,59 145,60 142,56 144,54 147,55 151,55 153,57 156,58 157,55 160,56 158,58 157,61 159,62ZM2,98 1,100 0,97 0,94 1,91 1,88 1,86 1,83 2,80 1,84 2,81 2,84 2,87 2,90 2,92 2,95 2,98ZM192,69 192,66 193,69 194,71 195,74 196,76 197,79 198,82 198,85 198,87 198,85 198,82 197,78 196,75 194,73 193,70ZM164,62 167,63 170,63 172,65 170,67 167,67 166,64ZM150,100 152,103 151,106 148,108 146,110 144,111 141,113 138,112 138,109 138,106 141,105 143,105 145,102 148,101ZM100,173 101,175 104,174 107,174 110,173 112,171 115,169 118,169 119,172 117,174 120,174 118,177 116,179 113,181 109,182 106,183 104,183 101,183 98,183 97,180 95,177 98,178 100,173ZM106,164 103,162 103,157 106,157 107,155 110,156 113,156 115,158 114,155 115,151 119,150 122,151 122,154 122,157 119,159 117,160 114,162 112,164 109,164 106,164ZM115,169 113,168 110,166 113,163 115,161 119,161 121,162 121,164 120,167 118,169 116,169ZM0,92 0,95 0,98 0,102 0,99 0,96 0,93ZM73,62 76,63 78,64 75,66 73,68 72,71 69,72 66,72 63,70 65,67 66,65 64,62 66,60 68,60 72,61ZM64,62 67,64 65,66 64,69 62,70 62,68 63,65 64,62ZM59,9 44,17 41,20 38,21 35,24 33,27 29,30 27,32 29,34 32,32 31,34 29,36 26,37 23,39 21,41 23,38 21,41 19,43 17,45 15,48 13,50 11,54 13,51 14,48 16,46 17,44 19,41 21,39 23,36 25,34 27,32 29,30 32,27 34,25 36,23 39,21 42,19 44,17 46,16 49,14 51,13 54,11 57,10 60,8ZM89,1 84,1 80,2 76,3 74,4 71,4 74,4 77,3 80,2 83,1 86,1 89,1 91,0 95,0 97,0 100,0 103,0 100,0 98,0 100,0 103,0 101,0 103,0 100,0 97,0 95,0 92,0 89,1ZM104,200 101,200 98,200 95,200 98,200 96,200 93,200 90,199 87,199 84,199 81,198 78,198 76,197 73,196 70,195 68,195 64,193 61,192 59,191 56,190 59,191 61,192 64,193 66,194 69,195 71,196 75,197 77,197 80,198 83,198 80,198 82,198 85,199 82,198 85,199 88,199 91,200 94,200 97,200 100,200 103,200 107,200 109,200 112,199 115,199 118,198 121,198 124,197 127,196 129,196 126,196 129,196 133,195 135,194 138,193 140,192 143,190 140,192 138,193 135,194 132,195 129,196 126,196 124,197 121,198 118,198 115,199 113,199 109,200 106,200 104,200ZM149,13 151,14 154,16 156,17 159,19 157,18 154,16 152,15 149,13ZM112,1 110,0 107,0 110,0 113,1 116,1 118,2 121,2 124,3 127,4 130,5 132,5 135,6 138,7 140,8 143,10 140,8 137,7 134,6 131,5 128,4 131,5 133,6 136,7 138,8 141,9 143,10 146,11 149,13 151,14 154,16 156,17 159,19 161,21 164,23 166,25 168,26 165,24 162,22 159,20 160,22 163,25 164,28 165,30 163,31 163,34 160,35 161,38 158,39 156,39 153,39 151,38 148,38 145,38 143,39 141,40 140,43 141,45 139,46 137,48 134,47 131,48 129,51 130,53 133,55 132,58 134,61 135,64 133,63 130,62 127,62 124,61 120,60 121,57 123,55 121,52 118,52 116,50 113,49 112,46 110,44 108,43 107,41 108,38 109,35 107,32 106,29 106,26 108,26 112,27 114,28 112,30 109,29 111,31 113,33 115,29 115,27 118,28 119,26 122,25 124,23 127,23 124,21 123,19 125,19 128,21 131,24 130,21 133,22 129,21 126,19 128,17 130,19 128,17 125,17 124,14 123,12 125,10 128,11 128,9 131,8 128,7 126,6 124,4 121,3 119,2 116,2 113,1Z" fill="#1db954" fill-opacity=".36"/>
+          <circle cx="165" cy="175" r="76" fill="none" stroke="#1db954" stroke-opacity=".3"/>
+          <g class="notes">
+            <g class="note" style="--x:196px;--y:72px;--d:0.3s;--s:1.45"><g class="bob"><rect x="6.8" y="-35" width="1.8" height="34" fill="#fff" fill-opacity=".55"/><rect x="26.8" y="-38" width="1.8" height="34" fill="#fff" fill-opacity=".55"/><rect x="46.8" y="-41" width="1.8" height="34" fill="#fff" fill-opacity=".55"/><path d="M6.8,-36 L48.6,-42.4 V-37.6 L6.8,-31.2 Z" fill="#fff" fill-opacity=".55"/><g transform="translate(0 0)"><g clip-path="url(#note-head)" opacity=".9"><g transform="translate(-10 -7.5) scale(1.334 1.5)"><rect width="15" height="10" fill="#fff"/><rect y="0.00" width="15" height="1.43" fill="#b22234"/><rect y="2.86" width="15" height="1.43" fill="#b22234"/><rect y="5.71" width="15" height="1.43" fill="#b22234"/><rect y="8.57" width="15" height="1.43" fill="#b22234"/><rect width="6.5" height="5.7" fill="#3c3b6e"/></g></g><ellipse rx="8.6" ry="6.3" transform="rotate(-22)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g><g transform="translate(20 -3)"><g clip-path="url(#note-head)" opacity=".9"><g transform="translate(-10 -7.5) scale(1.334 1.5)"><rect width="15" height="10" fill="#012169"/><path d="M0,0 L15,10 M15,0 L0,10" stroke="#fff" stroke-width="2.4"/><path d="M0,0 L15,10 M15,0 L0,10" stroke="#c8102e" stroke-width=".9"/><path d="M7.5,0 V10 M0,5 H15" stroke="#fff" stroke-width="3.2"/><path d="M7.5,0 V10 M0,5 H15" stroke="#c8102e" stroke-width="1.8"/></g></g><ellipse rx="8.6" ry="6.3" transform="rotate(-22)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g><g transform="translate(40 -6)"><g clip-path="url(#note-head)" opacity=".9"><g transform="translate(-10 -7.5) scale(1.334 1.5)"><rect width="15" height="10" fill="#fff"/><rect width="3.75" height="10" fill="#d52b1e"/><rect x="11.25" width="3.75" height="10" fill="#d52b1e"/><polygon points="7.5,2 8.5,4.1 10.3,3.6 9.6,5.9 10.6,6.5 8,7.4 8,8.6 7,8.6 7,7.4 4.4,6.5 5.4,5.9 4.7,3.6 6.5,4.1" fill="#d52b1e"/></g></g><ellipse rx="8.6" ry="6.3" transform="rotate(-22)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g></g></g>
+            <g class="note" style="--x:40px;--y:98px;--d:0.75s;--s:1.55"><g class="bob"><rect x="6.8" y="-36" width="1.8" height="35" fill="#fff" fill-opacity=".55"/><path d="M7.7,-36 C8.6,-27 17.4,-25 16.4,-14 C16,-11 15,-9 13.7,-7.4 C15,-13 12.4,-20 7.7,-23 Z" fill="#fff" fill-opacity=".55"/><g transform="translate(0 0)"><g clip-path="url(#note-head)" opacity=".9"><g transform="translate(-10 -7.5) scale(1.334 1.5)"><rect width="15" height="10" fill="#e30a17"/><circle cx="6" cy="5" r="3" fill="#fff"/><circle cx="6.8" cy="5" r="2.4" fill="#e30a17"/><polygon points="9.80,6.35 10.13,5.46 11.08,5.42 10.34,4.82 10.59,3.91 9.80,4.43 9.01,3.91 9.26,4.82 8.52,5.42 9.47,5.46" fill="#fff"/></g></g><ellipse rx="8.6" ry="6.3" transform="rotate(-22)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g></g></g>
+            <g class="note" style="--x:282px;--y:204px;--d:1.0s;--s:1.55"><g class="bob"><rect x="6.8" y="-36" width="1.8" height="35" fill="#fff" fill-opacity=".55"/><path d="M7.7,-36 C8.6,-27 17.4,-25 16.4,-14 C16,-11 15,-9 13.7,-7.4 C15,-13 12.4,-20 7.7,-23 Z" fill="#fff" fill-opacity=".55"/><g transform="translate(0 0)"><g clip-path="url(#note-head)" opacity=".9"><g transform="translate(-10 -7.5) scale(1.334 1.5)"><rect width="15" height="10" fill="#fff"/><circle cx="7.5" cy="5" r="3" fill="#bc002d"/></g></g><ellipse rx="8.6" ry="6.3" transform="rotate(-22)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g></g></g>
+            <g class="note" style="--x:44px;--y:268px;--d:1.25s;--s:1.55"><g class="bob"><rect x="6.8" y="-36" width="1.8" height="35" fill="#fff" fill-opacity=".55"/><path d="M7.7,-36 C8.6,-27 17.4,-25 16.4,-14 C16,-11 15,-9 13.7,-7.4 C15,-13 12.4,-20 7.7,-23 Z" fill="#fff" fill-opacity=".55"/><g transform="translate(0 0)"><g clip-path="url(#note-head)" opacity=".9"><g transform="translate(-10 -7.5) scale(1.334 1.5)"><rect width="15" height="10" fill="#008751"/><rect x="5" width="5" height="10" fill="#fff"/></g></g><ellipse rx="8.6" ry="6.3" transform="rotate(-22)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g></g></g>
+            <g class="note" style="--x:168px;--y:322px;--d:1.5s;--s:1.55"><g class="bob"><rect x="6.8" y="-36" width="1.8" height="35" fill="#fff" fill-opacity=".55"/><path d="M7.7,-36 C8.6,-27 17.4,-25 16.4,-14 C16,-11 15,-9 13.7,-7.4 C15,-13 12.4,-20 7.7,-23 Z" fill="#fff" fill-opacity=".55"/><g transform="translate(0 0)"><g clip-path="url(#note-head)" opacity=".9"><g transform="translate(-10 -7.5) scale(1.334 1.5)"><rect width="15" height="10" fill="#009c3b"/><polygon points="7.5,1.2 13.6,5 7.5,8.8 1.4,5" fill="#ffdf00"/><circle cx="7.5" cy="5" r="2.2" fill="#002776"/></g></g><ellipse rx="8.6" ry="6.3" transform="rotate(-22)" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".9"/></g></g></g>
+            </g>
+        </svg>
+      </div>
       <div class="side-tag"><i class="disc-ico" style="--c: var(--green)" aria-hidden="true"></i>
         <div><strong>Side B</strong><span>Spotify Top 50s in 72 countries, 2023–2025</span></div></div>
       <h2>Does the world listen to the same songs?</h2>
@@ -533,7 +795,8 @@ section { position: relative; }
     </div>
   </div>
   <div class="wrap side-body prose">
-    <p>Every week for 87 weeks, we laid each country's Top 50 next to the Global Top 50, and next to every other country's, and measured how much they overlap. We use the Jaccard overlap: the songs two charts share, divided by all the songs on either chart. 0% means nothing in common; 100% means identical charts.</p>
+    <p>Open Spotify's Top 50 in Istanbul, and almost every song on it is one you will not find on any other country's chart: in 2023–25, 97% of the songs that reached Türkiye's Top 50 charted nowhere else. Open it in Toronto instead, and much of the list is what New York is playing too. Which of the two is the exception?</p>
+    <p>To find out, every week for 87 weeks we laid each country's Top 50 next to the Global Top 50, and next to every other country's, and measured how much they overlap. We use the Jaccard overlap: the songs two charts share, divided by all the songs on either chart. 0% means nothing in common; 100% means identical charts.</p>
 
     <figure class="fig" id="fig-4">
       <div class="fig-head"><span class="fig-no">Figure 4</span><h3>English-speaking markets mirror the Global chart; Türkiye and Nigeria barely share a song with it</h3></div>
@@ -546,7 +809,7 @@ section { position: relative; }
       <figcaption>Advanced figure: choropleth map (interactive). First view: average weekly Jaccard overlap between a country's Spotify Top 50 and the Global Top 50. Second view: share of the songs on a country's chart that reached no other national chart. Grey: not among the 72 national charts. Source: Top Spotify Songs in 73 Countries (Kaggle, asaniczka). Data: <a href="data/q2_country_overlap.csv">q2_country_overlap.csv</a>.</figcaption>
     </figure>
 
-    <p>Live in Canada or the United Kingdom, and 41% of your chart overlaps with the Global Top 50: about 29 of the 50 songs, every week. Live in Türkiye or Nigeria, and the overlap is 0.4%, less than one song a week. Switch the map to its second view and the same countries light up the other way: in Türkiye, 97% of the songs that reached the national chart reached no other country's chart.</p>
+    <p>Live in Canada or the United Kingdom, and 41% of your chart overlaps with the Global Top 50: about 29 of the 50 songs, every week. Live in Türkiye or Nigeria, and the overlap is 0.4%, less than one song a week. Switch the map to its second view and the same countries light up the other way: Türkiye, Nigeria, Japan and Brazil keep most of their charts to themselves.</p>
     <p>So the shared, global layer of music is real, but it is a place on the map: English-speaking and north-western European markets. If taste is not global, what shape does it have? Look at which charts resemble each other most.</p>
 
     <div class="twins" role="table" aria-label="The five most similar pairs of national charts">
@@ -567,8 +830,8 @@ section { position: relative; }
     </div>
 
     <div class="answer">
-      <p class="k">Answer to Q2</p>
-      <p>Taste is not global. It is organized in language blocs, and several large markets keep an almost entirely local chart.</p>
+      <p class="k">Between the tracks</p>
+      <p>So the world does not share one chart. Taste travels in language blocs, and some of the largest markets keep almost all of their chart to themselves. If most songs never leave home, what happens to the few that do?</p>
     </div>
   </div>
 </section>
@@ -584,7 +847,7 @@ section { position: relative; }
     </div>
   </div>
   <div class="wrap side-body prose">
-    <p>If most charts are local, the songs that cross borders are rare, and the question is what crossing does for them. We followed 15,885 Spotify tracks for exactly 180 days after they first appeared on a national chart, and counted how many national charts each one entered in its first 14 days. Measuring reach early stops a song from scoring high on reach just because it stayed around long enough to spread.</p>
+    <p>If most charts stay at home, the songs that do cross borders are rare. What does the trip do for them? We sorted 15,885 Spotify tracks by how many national charts they reached in their first two weeks, then followed each one for half a year.</p>
 
     <table class="reach">
       <caption class="vh">Spotify tracks by reach in their first 14 days</caption>
@@ -594,6 +857,7 @@ section { position: relative; }
         <tr class="wide"><td>More than 20 countries<small>about 1% of all tracks</small></td><td>171</td><td class="big">40</td><td>94%</td></tr>
       </tbody>
     </table>
+    <p class="table-note">Reach is counted in the first 14 days after a track first appears on a national chart, and days on a chart over its first 180 days. Counting reach early means a song cannot score high on reach just by staying around long enough to spread.</p>
 
     <p>Four in five tracks never travel: 82% start in a single country and last a median of 6 days. The 171 tracks that reach more than 20 countries within two weeks last a median of 40 days, and 94% of them hit a national Top 10, against 29% of single-country tracks. The link is clear at the extremes but weak overall (Spearman correlation 0.17), because most tracks never leave home.</p>
     <p>Reach, too, is polarized. Which songs get to travel? Side A and Side B share no weeks, but they do share songs. We matched them by title and lead artist: 431 Hot 100 songs from 1958–2020 appear again on a national Spotify chart in 2023–2025.</p>
@@ -609,6 +873,7 @@ section { position: relative; }
         <div class="fig-head"><span class="fig-no">Figure 5</span><h3>A long Billboard run does not buy a trip around the world today</h3></div>
         <div class="read-hint">
           <b>How to read</b><span>Each dot is one old Hot 100 song. Further right: more weeks on the Billboard chart back then. Higher up: more countries' Spotify Top 50s in 2023–25.</span>
+          <b>Colours</b><span><span class="dot x"></span>orange peppermints are Christmas songs; <span class="dot o"></span>pale dots are all other songs.</span>
           <b>Try</b><span>Click a group in the legend to hide it, double-click to see it alone. Hover a dot for the song.</span>
         </div>
         <div class="chart" data-fig="fig5" role="img" aria-label="Scatter plot of 431 old Hot 100 songs: weeks on the Hot 100 against the number of countries whose Spotify Top 50 they reached in 2023-25. There is no clear relationship; Christmas songs sit at the top."></div>
@@ -620,7 +885,7 @@ section { position: relative; }
 
       <figure class="fig" id="fig-6">
         <div class="fig-head"><span class="fig-no">Figure 6</span><h3>Ten of the sixteen old hits that went global again are Christmas songs</h3></div>
-        <p class="fig-sub">The 16 old Hot 100 songs that reached the Spotify Top 50 in 40 or more countries in 2023–25. Each branch is one song, and its width is the number of countries. <span class="dot x"></span>Green branches with red lights are Christmas songs; <span class="dot o"></span>frosted branches are other songs. Hover a branch for details.</p>
+        <p class="fig-sub">The 16 old Hot 100 songs that reached the Spotify Top 50 in 40 or more countries in 2023–25. Each branch is one song, and its width is the number of countries. <span class="dot xr"></span>Green branches with peppermint ornaments are Christmas songs; <span class="dot o"></span>frosted branches are other songs. Hover a branch for details.</p>
         <div class="chart" data-fig="fig6" role="img" aria-label="Christmas-tree-shaped bar chart of the 16 old songs on 40 or more national Spotify charts, widest at the bottom: All I Want For Christmas Is You (63 countries), Style and Last Christmas (60), Jingle Bell Rock (57). Ten of the sixteen are Christmas songs."></div>
         <figcaption>Comparison (interactive). Source and data as in Figure 5; the Christmas flag comes from keywords in the song title.</figcaption>
       </figure>
@@ -628,8 +893,8 @@ section { position: relative; }
       <p>Of the 16 old songs on 40 or more national charts, 10 are Christmas songs, led by Mariah Carey's "All I Want For Christmas Is You" in 63 countries. Five of the other six are Taylor Swift songs, four of them from <em>1989</em>, an album she re-recorded and re-released in October 2023. Our title match counts a re-recording as the old hit (see the liner notes), so for these four songs the version that travels today may well be the 2023 one.</p>
 
       <div class="answer">
-        <p class="k" style="color:#ffd166">Answer to Q3</p>
-        <p style="color:#fff">Multi-country presence goes with longer and more successful chart runs, but only a small minority of songs ever gets it. For old songs, global reach today is mostly seasonal.</p>
+        <p class="k" style="color:#ffd166">End of Side B</p>
+        <p style="color:#fff">The few songs that cross borders early also have longer, stronger runs, but very few ever make the trip. And for old hits, the ticket abroad is mostly a seasonal one: it comes with Christmas.</p>
       </div>
     </div>
   </div>
@@ -638,13 +903,50 @@ section { position: relative; }
 <!-- ================================================================ OUTRO -->
 <section class="outro" id="outro">
   <div class="wrap">
+    <p class="kicker">Outro</p>
     <h2>Platforms polarize rather than flatten</h2>
-    <div class="verses">
-      <div class="verse"><p class="s">A</p><p><b>Not every hit became disposable.</b> Streaming made most chart entries disposable and a few hits more durable.</p></div>
-      <div class="verse"><p class="s">B1</p><p><b>The world does not play one playlist.</b> A global layer exists for English-speaking markets, while other markets keep their own charts.</p></div>
-      <div class="verse"><p class="s">B2</p><p><b>Reach is concentrated.</b> A small group of songs crosses borders early and stays, while four in five never leave home.</p></div>
+    <p class="outro-lead">We started with a song that stayed for a whole season in 2001 and a newcomer that was gone after two weeks in 2020, and with two worries about streaming: that it makes hits disposable, and that it makes the whole world hear the same songs. Played side by side, the data answer both worries the same way.</p>
+    <div class="singles">
+      <article class="single">
+        <div class="vinyl" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#vinyl-art"/>
+          <circle cx="100" cy="100" r="33" fill="#8b7cf6"/><circle cx="100" cy="100" r="33" fill="none" stroke="#000" stroke-opacity=".3"/>
+          <text x="100" y="94" text-anchor="middle" font-size="20" font-weight="800" fill="#0b0b0b" font-family="Archivo, Arial, sans-serif">A</text>
+          <circle cx="100" cy="100" r="3" fill="#0b0b0b" transform="translate(0 6)"/></svg></div>
+        <div class="sleeve">
+          <p class="side">Side A</p>
+          <h3>Two speeds</h3>
+          <p class="pair">28 wk<span>vs</span>1 wk</p>
+          <p>Songs that reach the Top 10 now stay longer than ever, while songs that peak at No. 51–100 are gone after a week.</p>
+        </div>
+      </article>
+      <article class="single">
+        <div class="vinyl" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#vinyl-art"/>
+          <circle cx="100" cy="100" r="33" fill="#1db954"/><circle cx="100" cy="100" r="33" fill="none" stroke="#000" stroke-opacity=".3"/>
+          <text x="100" y="94" text-anchor="middle" font-size="20" font-weight="800" fill="#0b0b0b" font-family="Archivo, Arial, sans-serif">B1</text>
+          <circle cx="100" cy="100" r="3" fill="#0b0b0b" transform="translate(0 6)"/></svg></div>
+        <div class="sleeve">
+          <p class="side">Side B1</p>
+          <h3>Two layers</h3>
+          <p class="pair">41%<span>vs</span>0.4%</p>
+          <p>Canada and the UK share 41% of their chart with the Global Top 50; Türkiye and Nigeria share 0.4%.</p>
+        </div>
+      </article>
+      <article class="single">
+        <div class="vinyl" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#vinyl-art"/>
+          <circle cx="100" cy="100" r="33" fill="#de8f05"/><circle cx="100" cy="100" r="33" fill="none" stroke="#000" stroke-opacity=".3"/>
+          <text x="100" y="94" text-anchor="middle" font-size="20" font-weight="800" fill="#0b0b0b" font-family="Archivo, Arial, sans-serif">B2</text>
+          <circle cx="100" cy="100" r="3" fill="#0b0b0b" transform="translate(0 6)"/></svg></div>
+        <div class="sleeve">
+          <p class="side">Side B2</p>
+          <h3>Two kinds of reach</h3>
+          <p class="pair">40<span>vs</span>6 days</p>
+          <p>Tracks that reach more than 20 countries in two weeks last 40 days; the 82% that start in one country last 6.</p>
+        </div>
+      </article>
     </div>
-    <p class="coda">So when a new song drops off the chart after a week, it is not a sign that the hit is dead. It is a sign that the chart now runs at two speeds.</p>
+    <p class="outro-mean">Put together, the three sides tell one story. A small group of songs climbs high, travels early and stays, while a long tail is gone by next week or never leaves home. That is what we mean by polarization: streaming has not made the chart shorter or more global for everyone; it has pulled it apart.</p>
+    <p class="outro-care">These are patterns in charts, not proof of what causes them. The liner notes list what our data cannot tell you.</p>
+    <p class="coda">So the next time a new song drops off the chart after a week, the hit is not dead. The chart simply runs at two speeds now.</p>
   </div>
 </section>
 
@@ -744,11 +1046,17 @@ section { position: relative; }
     a.appendChild(el("circle", { cx: C.x, cy: C.y, r: inner, fill: "none", stroke: "#000", "stroke-opacity": ".9", "stroke-width": "2.4", "pointer-events": "none" }));
     var pathId = "ring-path-" + i;
     rings.appendChild(el("path", { id: pathId, d: arc2(mid - 5), fill: "none" }));
+    // Each name is written twice, on opposite sides of its ring, and every ring starts at the same
+    // angle, so the names stack like a tracklist; a reader who misses one copy finds the other.
+    var reps = 2, step = 50 / reps, base = 0;
     var text = el("text", { "pointer-events": "none" });
-    var tp = el("textPath", { href: "#" + pathId, startOffset: (i * 9) % 50 + "%" });
-    tp.textContent = t.label;
-    text.appendChild(tp);
+    for (var k = 0; k < reps; k++) {
+      var tp = el("textPath", { href: "#" + pathId, startOffset: (base + k * step).toFixed(2) + "%" });
+      tp.textContent = t.label;
+      text.appendChild(tp);
+    }
     a.appendChild(text);
+    t.text = text; t.reps = reps; t.circ = 2 * Math.PI * (mid - 5);
     a.addEventListener("click", close);
     a.addEventListener("mouseenter", function () { nowTitle.textContent = t.short; });
     a.addEventListener("focus", function () { nowTitle.textContent = t.short; });
@@ -756,6 +1064,18 @@ section { position: relative; }
     rings.appendChild(a);
     t.el = a;
   });
+
+  // If the copies of a name would not fit around their ring, shrink that ring's text a little.
+  function fitLabels() {
+    TRACKS.forEach(function (t) {
+      t.text.style.fontSize = "";
+      var one = t.text.firstChild.getComputedTextLength();
+      var room = t.circ * 0.88 / t.reps;
+      if (one > room) t.text.style.fontSize = (14.5 * room / one).toFixed(2) + "px";
+    });
+  }
+  fitLabels();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLabels);
 
   // Where is the needle when the arm is turned by phi degrees?
   function tipAt(phi) {
@@ -790,6 +1110,7 @@ section { position: relative; }
     nowTitle.textContent = TRACKS[idx].short;
     var outer = OUTER - idx * W;
     if (ready) arm.style.transform = "rotate(" + angleFor(outer - 4 - f * (W - 8)).toFixed(2) + "deg)";
+    if (deck.classList.contains("is-open") && Math.abs(window.scrollY - openedAt) > 60) close();   // scrolling away closes the menu
     var compact = window.scrollY > 120 || window.innerWidth <= 900;
     deck.classList.toggle("is-compact", compact);
     if (!compact) close();
@@ -800,7 +1121,8 @@ section { position: relative; }
     deck.style.setProperty("--s", (target / base).toFixed(3));
   }
 
-  function open() { deck.classList.add("is-open"); scrim.classList.add("on"); }
+  var openedAt = 0;
+  function open() { deck.classList.add("is-open"); scrim.classList.add("on"); openedAt = window.scrollY; }
   function close() { deck.classList.remove("is-open"); scrim.classList.remove("on"); }
   document.getElementById("deck-open").addEventListener("click", open);
   scrim.addEventListener("click", close);
@@ -840,25 +1162,93 @@ section { position: relative; }
 
 /* =====================================================================
    3. String of lights on the winter panel (decoration)
+   The plug is pushed into the socket when the lights scroll into view;
+   the bulbs crackle on one by one and then stay on.
    ===================================================================== */
 (function () {
   var svg = document.getElementById("lights");
   var colours = ["#ff5c5c", "#ffd166", "#1db954", "#6fb7ff"];
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lit = false;
   function draw() {
-    var w = svg.clientWidth || 1200, step = 64, n = Math.ceil(w / step) + 1, d = "M0,6", bulbs = "";
-    for (var i = 0; i < n; i++) {
-      var x0 = i * step, x1 = x0 + step, xm = x0 + step / 2;
-      d += " Q" + xm + ",30 " + x1 + ",6";
-      var by = 18.5;
-      bulbs += '<g transform="translate(' + xm + ' ' + by + ')"><rect x="-2.5" y="-3" width="5" height="5" fill="#556"/>' +
-        '<ellipse cx="0" cy="7" rx="4.6" ry="7" fill="' + colours[i % 4] + '"/>' +
-        '<ellipse cx="0" cy="7" rx="11" ry="13" fill="' + colours[i % 4] + '" opacity=".16"/></g>';
+    var w = svg.clientWidth || 1200, step = 64, x = 70, d = "M58,18", bulbs = "", i = 0;
+    while (x < w + step) {
+      var xm = x + step / 2;
+      d += " Q" + xm + ",44 " + (x + step) + ",18";
+      bulbs += '<g class="bulb' + (lit ? ' on' : '') + '" style="--c:' + colours[i % 4] + '" transform="translate(' + xm + ' 30)">' +
+        '<rect x="-2.5" y="-3" width="5" height="5" fill="#556"/>' +
+        '<ellipse class="glass" cx="0" cy="7" rx="4.6" ry="7"/>' +
+        '<ellipse class="glow" cx="0" cy="7" rx="12" ry="14" fill="' + colours[i % 4] + '"/></g>';
+      x += step; i++;
     }
-    svg.setAttribute("viewBox", "0 0 " + w + " 40");
-    svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#3a4660" stroke-width="1.5"/>' + bulbs;
+    svg.setAttribute("viewBox", "0 0 " + w + " 64");
+    svg.innerHTML =
+      // socket on the left edge
+      '<rect x="4" y="4" width="26" height="28" rx="6" fill="#d9dee8"/><rect x="9" y="12" width="3" height="10" rx="1" fill="#556"/>' +
+      '<rect x="20" y="12" width="3" height="10" rx="1" fill="#556"/>' +
+      '<g class="spark"><path d="M31,8 l5,8 l-4,1 l6,9" fill="none" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/></g>' +
+      // plug and the wire that runs from it
+      '<g class="plug"><rect x="10" y="13" width="2" height="8" fill="#9aa4b5"/><rect x="21" y="13" width="2" height="8" fill="#9aa4b5"/>' +
+      '<rect x="30" y="8" width="20" height="20" rx="5" fill="#3a4660"/><path d="M50,18 L58,18" stroke="#3a4660" stroke-width="2"/></g>' +
+      '<path d="' + d + '" fill="none" stroke="#3a4660" stroke-width="1.5"/>' + bulbs;
+    if (lit) svg.classList.add("plugged");
+  }
+  function switchOn() {
+    if (lit) return;
+    lit = true;
+    if (reduce) { svg.classList.add("plugged"); draw(); return; }
+    svg.classList.add("plugged");
+    setTimeout(function () {
+      var spark = svg.querySelector(".spark");
+      if (spark) spark.classList.add("flash");
+      var all = Array.prototype.slice.call(svg.querySelectorAll(".bulb"));
+      all.forEach(function (b, i) {
+        var t = 120 + i * 28, n = 2 + Math.floor(Math.random() * 3);   // a few crackles, then on for good
+        for (var k = 0; k < n; k++) {
+          setTimeout(function () { b.classList.add("on"); }, t);
+          t += 40 + Math.random() * 90;
+          setTimeout(function () { b.classList.remove("on"); }, t);
+          t += 40 + Math.random() * 120;
+        }
+        setTimeout(function () { b.classList.add("on"); }, t);
+      });
+    }, 380);
   }
   draw();
   window.addEventListener("resize", draw);
+  if ("IntersectionObserver" in window) {
+    var watch = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { watch.disconnect(); switchOn(); }
+    }, { threshold: 1, rootMargin: "0px 0px -18% 0px" });
+    watch.observe(svg);
+  } else switchOn();
+})();
+
+/* The three singles in the outro slide out of their sleeves once, when they come into view. */
+(function () {
+  var singles = document.querySelectorAll(".single");
+  if (!("IntersectionObserver" in window)) { singles.forEach(function (n) { n.classList.add("out"); }); return; }
+  var watch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("out"); watch.unobserve(e.target); } });
+  }, { threshold: 0.45 });
+  singles.forEach(function (n) { watch.observe(n); });
+})();
+
+/* The decorations in the right-hand column come in once, when they scroll into view.
+   The record in "Flip the record" turns over by itself the first time; click it to flip it again. */
+(function () {
+  var decos = document.querySelectorAll(".deco-formats, .deco-globe, .flipper");
+  var flipper = document.getElementById("flipper");
+  flipper.addEventListener("click", function () { flipper.classList.toggle("flipped"); });
+  function show(n) {
+    n.classList.add("in");
+    if (n === flipper) setTimeout(function () { flipper.classList.add("flipped"); }, 1400);
+  }
+  if (!("IntersectionObserver" in window)) { decos.forEach(show); return; }
+  var watch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { watch.unobserve(e.target); show(e.target); } });
+  }, { threshold: 0.5 });
+  decos.forEach(function (n) { watch.observe(n); });
 })();
 
 /* =====================================================================
@@ -895,6 +1285,7 @@ section { position: relative; }
     Plotly.newPlot(node, data, layout, cfg).then(function () {
       if (id === "fig3" && fig.animate && !reduce) watchSplit(node, fig);
       if (id === "fig4") wireMap(node, fig);
+      if (id === "fig5" || id === "fig6") { mint(node); node.on("plotly_afterplot", function () { mint(node); }); }
     });
   }
 
@@ -916,6 +1307,26 @@ section { position: relative; }
     }
     if (layout.xaxis && layout.xaxis.title) layout.xaxis.title.font.size = 12;
     if (layout.yaxis && layout.yaxis.title) layout.yaxis.title.font.size = 12;
+  }
+
+  // Figures 5 and 6: traces with uid "mint" (Christmas dots, orange) or "mint-red" (tree
+  // ornaments) are filled with the peppermint patterns defined at the top of the page.
+  var PAT = { "mint": "url(#mint)", "mint-red": "url(#mint-red)" };
+  function mint(node) {
+    var data = node.data || [], legendIndex = 0;
+    var groups = node.querySelectorAll(".scatterlayer .trace");
+    var legend = node.querySelectorAll(".legend .traces");
+    var scatterIndex = 0;
+    data.forEach(function (t) {
+      if (t.type === "scatter") {
+        var g = groups[scatterIndex++];
+        if (g && PAT[t.uid]) g.querySelectorAll("path.point").forEach(function (p) { p.style.setProperty("fill", PAT[t.uid], "important"); });
+      }
+      if (t.showlegend !== false) {
+        var item = legend[legendIndex++];
+        if (item && PAT[t.uid]) item.querySelectorAll("path.scatterpts").forEach(function (p) { p.style.setProperty("fill", PAT[t.uid], "important"); });
+      }
+    });
   }
 
   function setMoves(annotations, on) {
