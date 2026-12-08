@@ -1,16 +1,3 @@
-İstediğin üç değişiklik yapılmış güncel `index.html` dosyası aşağıda:
-
-* **Font:** `--display` ve `--sans` değişkenleri `"Helvetica Neue", Helvetica, Arial, sans-serif` olarak güncellendi.
-
-
-* **"Capitalism" kaldırıldı:** Sayfa başlığındaki (`<title>`) ve hero alt başlığındaki (`Music under platform`) "capitalism" ifadesi silindi.
-
-
-* **Menü daha az küçülüyor:** Scroll yapıldığında plak menüsünün kompakt boyutu `150px` yerine masaüstünde `240px` (tablet/mobilde de orantılı olarak daha büyük) olacak şekilde ayarlandı.
-
-
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,9 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#121212">
-<title>Disposable Hits, Global Sounds: Music Under Platform · Team byte-me</title>
+<title>Disposable Hits, Global Sounds: Music Under Platform Capitalism · Team byte-me</title>
 <meta name="description" content="Did streaming make hits disposable and the world's taste the same? A data story from 63 years of the Billboard Hot 100 and 20 months of Spotify charts in 72 countries.">
+<link rel="preload" href="assets/fonts/archivo-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-var.woff" as="font" type="font/woff" crossorigin>
 <style>
+/* ===================================================================
+   Fonts (self-hosted, SIL Open Font License: see assets/fonts/)
+   =================================================================== */
+@font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-var.woff") format("woff");
+  font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-var.woff") format("woff");
+  font-weight: 300 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-italic-var.woff") format("woff");
+  font-weight: 300 900; font-style: italic; font-display: swap; }
+
 /* ===================================================================
    Tokens
    =================================================================== */
@@ -37,8 +36,8 @@
   --violet: #8b7cf6;      /* 1990-2004 debuts in every chart */
   --xmas: #ff5c5c;
   --night: #0b1322;
-  --display: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
   --measure: 66ch;
   --wrap: 1120px;
   --deck-w: clamp(380px, 37vw, 540px);
@@ -65,9 +64,9 @@ code { font-size: .88em; color: var(--ink); background: var(--raise-2); padding:
 p { margin: 0 0 1.1em; }
 
 h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(2.2rem, 5.4vw, 4.1rem); font-weight: 800; line-height: 1.0;
-  letter-spacing: -.02em; margin: 0 0 22px; }
-h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.15; }
+h2 { font-size: clamp(2.2rem, 5.4vw, 4.1rem); font-weight: 850; font-stretch: 66%; line-height: .98;
+  letter-spacing: -.01em; margin: 0 0 22px; }
+h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; font-stretch: 88%; line-height: 1.15; }
 
 /* ===================================================================
    The record menu (top right). The rings are the tracks = sections.
@@ -77,7 +76,7 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.
   transition: transform .45s cubic-bezier(.3,.7,.2,1); pointer-events: none; }
 .deck svg { display: block; width: 100%; height: auto; overflow: visible; }
 .deck .hit, .deck .track { pointer-events: auto; }
-.deck.is-compact { transform: scale(var(--s, .45)); }
+.deck.is-compact { transform: scale(var(--s, .3)); }
 @media (hover: hover) {
   .deck.is-compact:hover { transform: scale(1); transition-delay: .12s; }
 }
@@ -99,7 +98,7 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.
 .track.is-active text { fill: var(--green-hi); }
 .now { font-family: var(--sans); fill: #07130b; text-anchor: middle; pointer-events: none; }
 .now .k { font-size: 11px; font-weight: 600; }
-.now .t { font-family: var(--display); font-size: 19px; font-weight: 800; }
+.now .t { font-family: var(--display); font-size: 19px; font-weight: 800; font-stretch: 85%; }
 .deck-hint { margin: -6px 8% 0 0; text-align: right; font-size: 13.5px; line-height: 1.4; color: var(--muted);
   transition: opacity .2s; }
 .deck.is-compact .deck-hint { opacity: 0; }
@@ -123,9 +122,9 @@ h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.
 .topbar span { color: var(--muted); font-weight: 500; }
 .hero-copy { max-width: min(640px, calc(100vw - var(--deck-w) - 64px)); padding: 76px 0 88px; }
 .byline-top { font-size: 15px; color: var(--muted); margin: 0 0 18px; }
-h1 { font-size: clamp(3.4rem, 8.4vw, 7.2rem); font-weight: 800; line-height: .98;
-  letter-spacing: -.025em; margin: 0 0 18px; }
-.sub { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 500;
+h1 { font-size: clamp(3.4rem, 8.4vw, 7.4rem); font-weight: 850; font-stretch: 62%; line-height: .97;
+  letter-spacing: -.012em; margin: 0 0 18px; }
+.sub { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-stretch: 90%; font-weight: 500;
   color: var(--ink); margin: 0 0 30px; line-height: 1.2; }
 .dek { font-size: 20px; line-height: 1.55; color: var(--body); margin: 0 0 30px; }
 .verdict { border-top: 1px solid rgba(255,255,255,.16); padding-top: 18px; margin: 0 0 26px; }
@@ -145,7 +144,7 @@ section { position: relative; }
 .tracklist a { display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: baseline;
   padding: 16px 12px; text-decoration: none; border-radius: 6px; transition: background .2s; }
 .tracklist a:hover { background: rgba(255,255,255,.05); color: inherit; }
-.tl-side { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--green); }
+.tl-side { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: 26px; color: var(--green); }
 .tl-title { color: var(--ink); font-weight: 650; font-size: 19px; display: block; }
 .tl-q { color: var(--muted); font-size: 15.5px; display: block; margin-top: 2px; }
 .tl-src { color: var(--muted); font-size: 14px; text-align: right; }
@@ -160,7 +159,7 @@ section { position: relative; }
 .side-tag .disc-ico { width: 46px; height: 46px; border-radius: 50%; flex: none;
   background: radial-gradient(circle, var(--c, var(--green)) 0 27%, #0c0c0c 28% 100%);
   box-shadow: 0 0 0 1px #333, inset 0 0 0 9px #161616, inset 0 0 0 10px #262626; }
-.side-tag strong { font-family: var(--display); font-size: 30px; font-weight: 800; display: block; line-height: 1; }
+.side-tag strong { font-family: var(--display); font-size: 30px; font-stretch: 80%; font-weight: 800; display: block; line-height: 1; }
 .side-tag span { color: var(--muted); font-size: 15.5px; }
 .q-line { font-size: 17px; color: var(--muted); max-width: var(--measure); margin: -6px 0 28px; }
 .q-line b { color: var(--ink); }
@@ -172,11 +171,11 @@ section { position: relative; }
 .cs-head { font-size: 13px; color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--line); }
 .cs-head span:last-child, .cs-val { text-align: right; }
 .cs-row { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.cs-year { font-family: var(--display); font-weight: 800; font-size: 38px; color: var(--ink); line-height: 1; }
+.cs-year { font-family: var(--display); font-weight: 850; font-stretch: 66%; font-size: 40px; color: var(--ink); line-height: 1; }
 .cs-bar { height: 10px; background: #222; border-radius: 6px; overflow: hidden; }
 .cs-bar i { display: block; height: 100%; width: var(--w); background: #e9e9e4; border-radius: 6px; }
 .cs-row.peak .cs-bar i { background: var(--green); }
-.cs-val { font-family: var(--display); font-weight: 700; font-size: 30px; color: var(--ink); line-height: 1; }
+.cs-val { font-family: var(--display); font-weight: 700; font-stretch: 85%; font-size: 30px; color: var(--ink); line-height: 1; }
 .cs-val small { display: block; font-family: var(--sans); font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 4px; }
 .cs-note { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
 
@@ -202,7 +201,7 @@ section { position: relative; }
 /* Answer to each question */
 .answer { margin: 60px 0 20px; max-width: 900px; }
 .answer .k { font-size: 15px; font-weight: 700; color: var(--green-hi); margin: 0 0 10px; }
-.answer p { font-family: var(--display); font-weight: 600; font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+.answer p { font-family: var(--display); font-weight: 600; font-stretch: 92%; font-size: clamp(1.45rem, 2.8vw, 2.05rem);
   line-height: 1.22; color: var(--ink); margin: 0; }
 
 /* Flip interlude */
@@ -241,7 +240,7 @@ section { position: relative; }
 .reach th:first-child, .reach td:first-child { text-align: left; }
 .reach td { padding: 16px 12px; text-align: right; color: var(--ink); border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums; }
-.reach td.big { font-family: var(--display); font-size: 34px; font-weight: 800; line-height: 1; }
+.reach td.big { font-family: var(--display); font-size: 34px; font-weight: 850; font-stretch: 66%; line-height: 1; }
 .reach tr.wide td.big { color: var(--green-hi); }
 .reach td small { display: block; color: var(--muted); font-size: 13.5px; font-family: var(--sans); font-weight: 500; }
 
@@ -283,10 +282,10 @@ section { position: relative; }
 .outro { padding: 130px 0 80px; background: linear-gradient(180deg, transparent, rgba(29,185,84,.08) 40%, transparent); }
 .outro h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); max-width: 14ch; }
 .verses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin: 46px 0 40px; }
-.verse .s { font-family: var(--display); font-size: 22px; font-weight: 800; color: var(--green); margin: 0 0 8px; }
+.verse .s { font-family: var(--display); font-size: 22px; font-weight: 800; font-stretch: 80%; color: var(--green); margin: 0 0 8px; }
 .verse p { font-size: 17.5px; color: var(--body); margin: 0; }
 .verse p b { display: block; color: var(--ink); font-size: 19px; margin-bottom: 6px; }
-.coda { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 500;
+.coda { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 500; font-stretch: 92%;
   color: var(--ink); max-width: 40ch; line-height: 1.3; }
 
 .liner { padding: 100px 0 90px; border-top: 1px solid var(--line); background: #0e0e0e; }
@@ -374,7 +373,7 @@ section { position: relative; }
       <circle cx="270" cy="280" r="74" fill="#1db954"/>
       <circle cx="270" cy="280" r="74" fill="none" stroke="#0a0a0a" stroke-opacity=".35" stroke-width="2"/>
       <path id="label-edge" d="M270,216 a64,64 0 1,1 0,128 a64,64 0 1,1 0,-128" fill="none"/>
-      <text font-size="9.5" font-weight="600" fill="#07130b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" letter-spacing=".4">
+      <text font-size="9.5" font-weight="600" fill="#07130b" font-family="Figtree, Arial, sans-serif" letter-spacing=".4">
         <textPath href="#label-edge">IE 421 Data Science for Engineers · Bilgi 2026 · team byte-me · side A and side B ·</textPath>
       </text>
       <circle cx="270" cy="280" r="4.5" fill="#0a0a0a"/>
@@ -406,7 +405,7 @@ section { position: relative; }
     <div class="hero-copy">
       <p class="byline-top">A data story for IE 421, Data Science for Engineers (Theme T4: Culture by the Numbers)</p>
       <h1>Disposable Hits, Global Sounds</h1>
-      <p class="sub">Music under platform</p>
+      <p class="sub">Music under platform capitalism</p>
       <p class="dek">Did streaming make hits disposable, and did it make the whole world listen to the same songs? We played 63 years of the Billboard Hot 100 and 20 months of Spotify charts from 72 countries to find out.</p>
       <div class="verdict">
         <p><b>Short answer: platforms polarize rather than flatten.</b> In 2015–2020, Top-10 songs lasted a median of 28 weeks (up from 23 in 1990–2004), while songs peaking at No. 51–100 lasted just one week.</p>
@@ -795,9 +794,9 @@ section { position: relative; }
     deck.classList.toggle("is-compact", compact);
     if (!compact) close();
   }
-  function setScale() {   // compact record stays larger on scroll
+  function setScale() {   // the compact record is about 150 px wide (smaller on phones)
     var base = parseFloat(getComputedStyle(deck).width);
-    var target = window.innerWidth <= 640 ? 130 : window.innerWidth <= 900 ? 165 : 240;
+    var target = window.innerWidth <= 640 ? 92 : window.innerWidth <= 900 ? 118 : 150;
     deck.style.setProperty("--s", (target / base).toFixed(3));
   }
 
@@ -984,5 +983,3 @@ section { position: relative; }
 </script>
 </body>
 </html>
-
-```
