@@ -15,6 +15,4 @@ List every use of an AI assistant (ChatGPT, Claude, Copilot, Gemini, etc.) in th
 
 Readability check (no AI): three of us shared the page with students from other departments and asked whether they could follow the story without help.
 
-Sections written entirely in our own words: none.
-
 Generated text declaration: Claude drafted the website text, the README abstract, the data card, the limitations and the conclusions from our three research questions, our two datasets and our results. We reviewed them, asked for changes over several rounds (for example the softer subtitle and section endings after the instructor's feedback) and checked every number against `data/site_numbers.json`. The design decisions on the final site were ours; the record (vinyl) idea came from our own draft.
